@@ -648,17 +648,267 @@ function buildMainMenuKeyboard() {
     inline_keyboard: [
       [
         { text: "🔴 실시간 라이브 · 슈팅분석", callback_data: "menu:live" },
+        { text: "🎯 두폴 · 조합 추천", callback_data: "menu:combo" },
+      ],
+      [
         { text: "🏀 오늘 경기 목록", callback_data: "menu:today" },
-      ],
-      [
         { text: "🔥 A등급 핵심 픽", callback_data: "menu:tierA" },
-        { text: "📊 누적 적중률", callback_data: "menu:stats" },
       ],
       [
-        { text: "🧮 배당 EV 질문 예시", callback_data: "menu:aihelp" },
+        { text: "📊 누적 적중률", callback_data: "menu:stats" },
         { text: "📱 웹 대시보드", url: dashUrl },
       ],
     ],
+  };
+}
+
+async function buildComboRecommendation(mode, count, data, liveGames, patterns) {
+  const legs = count === 3 ? 3 : 2;
+  const labelN = legs === 3 ? "세폴(3폴더)" : "두폴(2폴더)";
+  const preGames = data.today_predictions || [];
+  const liveByPair = new Map();
+  for (const lg of liveGames || []) liveByPair.set(`${lg.away_team}@${lg.home_team}`, lg);
+
+  // 1) LIVE COMBO MODE
+  if (mode === "live") {
+    const active = (liveGames || []).filter((g) => g.state === "in");
+    if (!active.length) {
+      return {
+        text: `🔴 현재 진행 중인 라이브 경기가 없어 <b>예정 경기 기준 ${labelN} 추천</b>으로 대신 보여드립니다!\n\n` +
+          (await buildComboRecommendation("pre", legs, data, liveGames, patterns)).text,
+        markup: buildMainMenuKeyboard(),
+      };
+    }
+
+    // Fetch live boxscores in parallel for all active games (up to 8)
+    const targetActive = active.slice(0, 8);
+    const boxes = await Promise.all(
+      targetActive.map((lg) => {
+        const pg = preGames.find((x) => x.away_team === lg.away_team && x.home_team === lg.home_team);
+        return fetchLiveBoxscore(lg, pg);
+      })
+    );
+
+    const candidates = [];
+    for (let i = 0; i < targetActive.length; i++) {
+      const lg = targetActive[i];
+      const box = boxes[i];
+      const pg = preGames.find((x) => x.away_team === lg.away_team && x.home_team === lg.home_team);
+      const pair = `${lg.away_ko}@${lg.home_ko}`;
+
+      // Target next period name
+      const nextPeriod = lg.period <= 1 ? "2Q" : (lg.is_halftime || lg.period === 2) ? "3Q" : lg.period === 3 ? "4Q" : "잔여구간";
+
+      // Evaluate Live Shooting Regression / Pace Total spot
+      if (box) {
+        const totalSignal = box.reg_total_next_q; // negative => UNDER, positive => OVER
+        const sideSignal = box.reg_home_margin_next_q; // positive => HOME, negative => AWAY
+        const baseQ = lg.period <= 1 ? (pg?.quarters?.q2?.total || 56.5) : lg.period === 2 ? (pg?.quarters?.q3?.total || 56.5) : (pg?.quarters?.q4?.total || 54.5);
+        const projNextTot = (baseQ + totalSignal).toFixed(1);
+
+        if (Math.abs(totalSignal) >= 0.8) {
+          const dir = totalSignal < 0 ? "언더" : "오버";
+          const prob = Math.min(0.68, 0.52 + Math.abs(totalSignal) * 0.045);
+          const why =
+            totalSignal < 0
+              ? `라이브 페이스 ${box.live_pace}(사전 ${box.pre_pace}) + 슈팅 과열(eFG ${lg.away_ko} ${box.away.efg_pct}% / ${lg.home_ko} ${box.home.efg_pct}%) → ${nextPeriod} 평균회귀 예상(약 ${projNextTot}점)`
+              : `라이브 페이스 ${box.live_pace}(+${box.pace_diff} 빠름) + 저효율 슈팅 반등 여지 → ${nextPeriod} 다득점 흐름(약 ${projNextTot}점)`;
+          candidates.push({
+            game_key: `${lg.away_team}@${lg.home_team}`,
+            score: Math.abs(totalSignal) * 2.2 + (prob - 0.5) * 10,
+            prob,
+            title: `${pair} <b>${nextPeriod} ${dir} 경향</b> (예상 ${projNextTot}점)`,
+            live_status: `${lg.away_ko} ${lg.away_score}-${lg.home_score} ${lg.home_ko} (${lg.detail})`,
+            reason: why,
+          });
+        }
+
+        if (Math.abs(sideSignal) >= 0.7) {
+          const pickKo = sideSignal > 0 ? lg.home_ko : lg.away_ko;
+          const hotOpp = sideSignal > 0 ? `${lg.away_ko} eFG ${box.away.efg_pct}% 과열` : `${lg.home_ko} eFG ${box.home.efg_pct}% 과열`;
+          const prob = Math.min(0.66, 0.52 + Math.abs(sideSignal) * 0.05);
+          candidates.push({
+            game_key: `${lg.away_team}@${lg.home_team}`,
+            score: Math.abs(sideSignal) * 2.0 + (prob - 0.5) * 10,
+            prob,
+            title: `${pair} <b>${nextPeriod} ${pickKo} 플핸/사이드 우세</b>`,
+            live_status: `${lg.away_ko} ${lg.away_score}-${lg.home_score} ${lg.home_ko} (${lg.detail})`,
+            reason: `상대 슈팅 과열(${hotOpp}) 대비 슈팅 회귀 반격 시그널 (+${Math.abs(sideSignal).toFixed(1)}점 보정)`,
+          });
+        }
+      }
+
+      // Evaluate 7,013-game empirical conditional quarter bounceback (e.g. 3Q blowout -> 4Q trailing 60%!)
+      if (patterns && lg.home_q.length >= 1) {
+        if (lg.period === 3 || lg.period === 4) {
+          const cumMgn = lg.home_score - lg.away_score;
+          if (Math.abs(cumMgn) >= 10) {
+            const mb = matchBucket(patterns.q3_to_q4?.by_cum_margin, cumMgn);
+            if (mb && mb.trailing_bounceback_pct >= 54.0) {
+              const trailKo = cumMgn > 0 ? lg.away_ko : lg.home_ko;
+              const prob = mb.trailing_bounceback_pct / 100.0;
+              candidates.push({
+                game_key: `${lg.away_team}@${lg.home_team}`,
+                score: (mb.trailing_bounceback_pct - 50) * 0.45,
+                prob,
+                title: `${pair} <b>4Q ${trailKo} 사이드(플핸) 반격</b>`,
+                live_status: `${lg.away_ko} ${lg.away_score}-${lg.home_score} ${lg.home_ko} (${lg.detail})`,
+                reason: `7,013경기 실증 [${mb.label}]: 뒤진 팀 4Q 반격 승률 ${mb.trailing_bounceback_pct}% (표본 ${mb.games}G)`,
+              });
+            }
+          }
+        } else if (lg.period === 2 && lg.home_q.length >= 1) {
+          const q1Tot = (lg.home_q[0] || 0) + (lg.away_q[0] || 0);
+          const tb = matchBucket(patterns.q1_to_q2?.by_total, q1Tot);
+          if (tb && Math.abs(tb.delta_vs_league) >= 1.2) {
+            const dir = tb.delta_vs_league > 0 ? "오버(기준선 58↓)" : "언더(기준선 56↑)";
+            const prob = Math.max(tb.over_league_avg_pct, tb.under_league_avg_pct) / 100.0;
+            candidates.push({
+              game_key: `${lg.away_team}@${lg.home_team}`,
+              score: Math.abs(tb.delta_vs_league) * 1.4,
+              prob,
+              title: `${pair} <b>2Q ${dir}</b> (역대 2Q평균 ${tb.avg_next_total}점)`,
+              live_status: `${lg.away_ko} ${lg.away_score}-${lg.home_score} ${lg.home_ko} (${lg.detail})`,
+              reason: `1Q ${q1Tot}점 [${tb.label}] 표본 ${tb.games}G 실증 (1Q 대비 하락 ${tb.drop_below_prev_pct}%)`,
+            });
+          }
+        }
+      }
+    }
+
+    // Deduplicate to 1 best pick per game, sorted by signal strength
+    candidates.sort((a, b) => b.score - a.score);
+    const chosen = [];
+    const seenGames = new Set();
+    for (const c of candidates) {
+      if (seenGames.has(c.game_key)) continue;
+      seenGames.add(c.game_key);
+      chosen.push(c);
+      if (chosen.length >= legs) break;
+    }
+
+    // If fewer than requested live edges, pad with strongest unstarted pre-game A-tier pick
+    if (chosen.length < legs) {
+      const preOnly = preGames
+        .filter((g) => {
+          const lg = liveByPair.get(`${g.away_team}@${g.home_team}`);
+          return !lg || lg.state === "pre";
+        })
+        .sort((a, b) => (b.moneyline?.pick_prob || 0) - (a.moneyline?.pick_prob || 0));
+      for (const g of preOnly) {
+        const key = `${g.away_team}@${g.home_team}`;
+        if (seenGames.has(key)) continue;
+        seenGames.add(key);
+        chosen.push({
+          game_key: key,
+          prob: g.moneyline.pick_prob,
+          title: `${g.away_ko}@${g.home_ko} <b>${g.moneyline.pick_ko} 승</b> (경기 전 코어픽)`,
+          live_status: `시작 예정 (${g.tipoff_kst})`,
+          reason: `사전 AI 모델 승률 ${(g.moneyline.pick_prob * 100).toFixed(1)}% (${tierBadge(g.moneyline.tier)})`,
+        });
+        if (chosen.length >= legs) break;
+      }
+    }
+
+    const combProb = chosen.reduce((acc, x) => acc * x.prob, 1.0);
+    const lines = [
+      `🔴 <b>실시간 라이브 ${labelN} AI 추천 조합</b>`,
+      `*(진행 중 ${active.length}경기 실시간 페이스·야투율·7,013경기 실증 통합 스캔)*\n`,
+    ];
+    chosen.forEach((c, i) => {
+      lines.push(
+        `<b>${i + 1}폴.</b> ${c.title}\n` +
+          `   ⏱️ ${c.live_status}\n` +
+          `   💡 ${c.reason} (추정 확률 <b>${(c.prob * 100).toFixed(1)}%</b>)\n`
+      );
+    });
+    lines.push(`📊 <b>조합 합산 추정 확률</b>: <b>${(combProb * 100).toFixed(1)}%</b> (적정 합산배당 ${(1 / Math.max(combProb, 0.05)).toFixed(2)}+)`);
+    lines.push(`⚠️ 라이브 배당/기준선은 실시간 변동되므로, 진입 전 <code>팀명 2쿼+5.5 1.85 어때?</code>로 최종 EV 체크 추천!`);
+
+    return {
+      text: lines.join("\n"),
+      markup: {
+        inline_keyboard: [
+          [
+            { text: "🔄 실시간 조합 재스캔", callback_data: "menu:livecombo" },
+            { text: "🎯 사전 경기 두폴", callback_data: "menu:combo" },
+          ],
+          [{ text: "🔴 전체 라이브 경기 보기", callback_data: "menu:live" }],
+        ],
+      },
+    };
+  }
+
+  // 2) PRE-GAME COMBO MODE (only upcoming/unstarted games)
+  const upcoming = preGames.filter((g) => {
+    const lg = liveByPair.get(`${g.away_team}@${g.home_team}`);
+    return !lg || lg.state === "pre";
+  });
+  const pool = upcoming.length >= legs ? upcoming : preGames;
+
+  // Safe combo: highest calibrated Moneyline probabilities
+  const safeSorted = [...pool].sort((a, b) => (b.moneyline?.pick_prob || 0) - (a.moneyline?.pick_prob || 0)).slice(0, legs);
+  const safeProb = safeSorted.reduce((acc, g) => acc * (g.moneyline?.pick_prob || 0.5), 1.0);
+
+  // Value combo: highest Spread/Total edges (1 per game)
+  const valCands = [];
+  for (const g of pool) {
+    if (g.spread?.pick_ko && g.spread.edge_pts != null) {
+      valCands.push({
+        key: g.game_key,
+        edge: g.spread.edge_pts,
+        prob: g.spread.cover_prob || 0.55,
+        text: `${g.away_ko}@${g.home_ko} → <b>${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)}</b> (커버 ${fmtPct(g.spread.cover_prob)}, 엣지 ${g.spread.edge_pts}점)`,
+      });
+    }
+    if (g.total?.pick && g.total.edge_pts != null) {
+      const dir = g.total.pick === "OVER" ? "오버" : "언더";
+      valCands.push({
+        key: g.game_key,
+        edge: g.total.edge_pts,
+        prob: g.total.hit_prob || 0.55,
+        text: `${g.away_ko}@${g.home_ko} → <b>${dir} ${g.total.market_total_line}</b> (예상 ${g.total.pred_total}, 확률 ${fmtPct(g.total.hit_prob)})`,
+      });
+    }
+  }
+  valCands.sort((a, b) => b.prob - a.prob || b.edge - a.edge);
+  const valChosen = [];
+  const seen = new Set();
+  for (const v of valCands) {
+    if (seen.has(v.key)) continue;
+    seen.add(v.key);
+    valChosen.push(v);
+    if (valChosen.length >= legs) break;
+  }
+  const valProb = valChosen.reduce((acc, v) => acc * v.prob, 1.0);
+
+  const lines = [
+    `🎯 <b>오늘의 NBA ${labelN} AI 추천 조합</b> (${upcoming.length ? `미시작 ${upcoming.length}경기 기준` : `전체 ${pool.length}경기 기준`})`,
+    `\n🛡️ <b>[안정형 ${labelN} — 승패 코어]</b>`,
+  ];
+  safeSorted.forEach((g, i) => {
+    const ml = g.moneyline;
+    lines.push(`${i + 1}폴. ${g.away_ko}@${g.home_ko} → <b>${ml.pick_ko} 승</b> (${fmtPct(ml.pick_prob)}, ${tierBadge(ml.tier)})`);
+  });
+  lines.push(`• 합산 추정 적중률: <b>${(safeProb * 100).toFixed(1)}%</b> (적정 합산배당 ${(1 / Math.max(safeProb, 0.05)).toFixed(2)}+)`);
+
+  if (valChosen.length) {
+    lines.push(`\n🔥 <b>[밸류형 ${labelN} — 핸디·언오버 최고 엣지]</b>`);
+    valChosen.forEach((v, i) => lines.push(`${i + 1}폴. ${v.text}`));
+    lines.push(`• 합산 추정 적중률: <b>${(valProb * 100).toFixed(1)}%</b> (적정 합산배당 ${(1 / Math.max(valProb, 0.05)).toFixed(2)}+)`);
+  }
+
+  return {
+    text: lines.join("\n"),
+    markup: {
+      inline_keyboard: [
+        [
+          { text: "🔴 실시간 라이브 두폴", callback_data: "menu:livecombo" },
+          { text: "🔥 A등급 픽 전체", callback_data: "menu:tierA" },
+        ],
+        [{ text: "🏀 오늘 경기 목록", callback_data: "menu:today" }],
+      ],
+    },
   };
 }
 
@@ -1012,7 +1262,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI Live Boxscore + EV Bot" });
+    return res.status(200).json({ ok: true, service: "NBA AI Live Boxscore + EV + Combo Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
@@ -1034,6 +1284,19 @@ module.exports = async function handler(req, res) {
       if (cbData === "menu:live") {
         const liveGames = await fetchLiveScoreboard();
         const out = buildLiveListMessage(liveGames);
+        await sendMsg(token, chatId, out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
+
+      if (cbData === "menu:combo" || cbData === "menu:livecombo") {
+        await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+        const [data, liveGames, patterns] = await Promise.all([
+          loadNbaData(),
+          fetchLiveScoreboard(),
+          loadQuarterPatterns(),
+        ]);
+        const mode = cbData === "menu:livecombo" ? "live" : "pre";
+        const out = await buildComboRecommendation(mode, 2, data, liveGames, patterns);
         await sendMsg(token, chatId, out.text, out.markup);
         return res.status(200).json({ ok: true });
       }
@@ -1159,6 +1422,16 @@ module.exports = async function handler(req, res) {
     }
     if (["/stats", "/적중", "/전적", "적중률", "전적"].includes(low)) {
       const out = formatStats(data); await sendMsg(token, chatId, out.text, out.markup); return res.status(200).json({ ok: true });
+    }
+
+    // 2.0) Parlay / Combo recommendation ("실시간 두폴 추천", "두폴", "세폴", "라이브 추천", "조합 추천")
+    if (/두폴|2폴|투폴|세폴|3폴|쓰리폴|조합|라이브\s*추천|실시간\s*추천/i.test(text)) {
+      await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+      const isLiveCombo = /실시간|라이브|지금|현재|진행/i.test(text);
+      const legCount = /세폴|3폴|쓰리폴/i.test(text) ? 3 : 2;
+      const out = await buildComboRecommendation(isLiveCombo ? "live" : "pre", legCount, data, liveGames, patterns);
+      await sendMsg(token, chatId, out.text, out.markup);
+      return res.status(200).json({ ok: true });
     }
 
     const matches = findMatchingGames(text, games);
