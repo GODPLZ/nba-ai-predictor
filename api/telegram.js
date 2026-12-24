@@ -1052,6 +1052,154 @@ function buildLiveListMessage(liveGames) {
   return { text: title, markup: { inline_keyboard: rows } };
 }
 
+/**
+ * Automatically compute live actionable side (마핸/플핸) & over/under recommendations
+ * for the exact current game clock, score differential, live pace, shooting regression, and 7,013-game patterns.
+ */
+function buildLiveAutoRecommendation(lg, preGame, patterns, liveBox) {
+  if (!lg || lg.state !== "in") return null;
+
+  const hKo = lg.home_ko;
+  const aKo = lg.away_ko;
+  const elapsed = calcElapsedMinutes(lg);
+  const remMin = Math.max(1.0, 48.0 - Math.min(47.0, elapsed));
+  const remFrac = remMin / 48.0;
+
+  const curHomeMgn = lg.home_score - lg.away_score;
+  const curTot = lg.home_score + lg.away_score;
+
+  const preHomeMgn = Number(preGame?.pred_margin_home || 0);
+  const preTot = Number(preGame?.pred_total || 222.0);
+  const preLineTot = Number(preGame?.total?.market_total_line || preTot);
+  const preLineHomeSpread = preGame?.spread?.market_home_spread != null ? Number(preGame.spread.market_home_spread) : -preHomeMgn;
+
+  // Shooting regression & live pace adjustments for remaining game
+  const regHomeMgnRem = liveBox ? liveBox.reg_home_margin_next_q * (remFrac * 3.0) : 0;
+  const regTotRem = liveBox ? liveBox.reg_total_next_q * (remFrac * 3.0) : 0;
+
+  // Model's live fair full-game final margin (Home - Away) & final total
+  const fairFinalHomeMgn = curHomeMgn + preHomeMgn * remFrac + regHomeMgnRem;
+  const fairFinalTot = curTot + preTot * remFrac + regTotRem;
+
+  // Naive linear market expectation (what live lines tend to anchor around)
+  const naiveLinearTot = elapsed >= 6 ? curTot + (curTot / elapsed) * remMin : preLineTot;
+  const marketProxyTot = 0.45 * naiveLinearTot + 0.55 * (curTot + preLineTot * remFrac);
+  const marketProxyHomeMgn = curHomeMgn + (-preLineHomeSpread) * remFrac;
+
+  // Edge vs naive live market
+  const sideEdgeHome = fairFinalHomeMgn - marketProxyHomeMgn; // >0 favors HOME, <0 favors AWAY
+  const totEdgeOver = fairFinalTot - marketProxyTot; // >0 favors OVER, <0 favors UNDER
+
+  // Determine next quarter target & conditional pattern
+  let nextQLabel = "2Q";
+  let nextQFairTot = Number(preGame?.quarters?.q2?.total || 56.5);
+  let nextQFairHomeMgn = Number(preGame?.quarters?.q2?.margin_home || preHomeMgn * 0.25);
+  let nextQPatternNote = "";
+
+  if (lg.is_halftime || (lg.period === 2 && remMin <= 25)) {
+    nextQLabel = "3Q";
+    nextQFairTot = Number(preGame?.quarters?.q3?.total || 56.5);
+    nextQFairHomeMgn = Number(preGame?.quarters?.q3?.margin_home || preHomeMgn * 0.25);
+    if (patterns && lg.home_q.length >= 2) {
+      const h1Tot = (lg.home_q[0] || 0) + (lg.away_q[0] || 0) + (lg.home_q[1] || 0) + (lg.away_q[1] || 0);
+      const h1Mgn = ((lg.home_q[0] || 0) - (lg.away_q[0] || 0)) + ((lg.home_q[1] || 0) - (lg.away_q[1] || 0));
+      const tb = matchBucket(patterns.h1_to_q3?.by_total, h1Tot);
+      const mb = matchBucket(patterns.h1_to_q3?.by_margin, h1Mgn);
+      if (tb) nextQFairTot = 0.5 * nextQFairTot + 0.5 * tb.avg_next_total;
+      if (mb) nextQFairHomeMgn = 0.55 * nextQFairHomeMgn + 0.45 * mb.avg_next_margin_home;
+    }
+  } else if (lg.period >= 3) {
+    nextQLabel = "4Q";
+    nextQFairTot = Number(preGame?.quarters?.q4?.total || 54.5);
+    nextQFairHomeMgn = Number(preGame?.quarters?.q4?.margin_home || preHomeMgn * 0.25);
+    if (patterns) {
+      const mb = matchBucket(patterns.q3_to_q4?.by_cum_margin, curHomeMgn);
+      if (mb && Math.abs(curHomeMgn) >= 10) {
+        nextQFairHomeMgn = 0.35 * nextQFairHomeMgn + 0.65 * mb.avg_next_margin_home;
+        nextQPatternNote = `역대 7,013경기 [${mb.label}] 뒤진팀 4Q 반격률 ${mb.trailing_bounceback_pct}%`;
+      }
+    }
+  } else if (lg.period === 2 || (lg.period === 1 && (lg.clock === "0.0" || lg.clock === "0:00"))) {
+    nextQLabel = "2Q";
+    if (patterns && lg.home_q.length >= 1) {
+      const q1Tot = (lg.home_q[0] || 0) + (lg.away_q[0] || 0);
+      const q1Mgn = (lg.home_q[0] || 0) - (lg.away_q[0] || 0);
+      const tb = matchBucket(patterns.q1_to_q2?.by_total, q1Tot);
+      const mb = matchBucket(patterns.q1_to_q2?.by_margin, q1Mgn);
+      if (tb) nextQFairTot = 0.5 * nextQFairTot + 0.5 * tb.avg_next_total;
+      if (mb) nextQFairHomeMgn = 0.55 * nextQFairHomeMgn + 0.45 * mb.avg_next_margin_home;
+    }
+  }
+  if (liveBox) {
+    nextQFairTot += liveBox.reg_total_next_q;
+    nextQFairHomeMgn += liveBox.reg_home_margin_next_q;
+  }
+
+  // 1) Side recommendation text (마핸 vs 플핸)
+  const favorHome = sideEdgeHome >= 0;
+  const sideTeamKo = favorHome ? hKo : aKo;
+  const sideAbsEdge = Math.abs(sideEdgeHome);
+  // Is sideTeam currently leading (마핸) or trailing (플핸)?
+  const sideTeamCurMgn = favorHome ? curHomeMgn : -curHomeMgn;
+  const sideTeamFairFinalMgn = favorHome ? fairFinalHomeMgn : -fairFinalHomeMgn;
+  const handiType = sideTeamCurMgn > 0 ? "마핸(-)" : sideTeamCurMgn < 0 ? "플핸(+)" : "승/사이드";
+
+  // Entry cutoff line for sideTeam (need at least ~1.5pt margin of safety)
+  const fairSideLine = -sideTeamFairFinalMgn; // e.g., if fairFinalMgn = +10, fair line is -10.0
+  const entryCutoffSide = Math.round((fairSideLine + 1.5) * 2) / 2; // better than fair line
+  const sideTier = sideAbsEdge >= 3.2 ? "🔥A" : sideAbsEdge >= 1.6 ? "✅B" : "⚪관망";
+
+  let sideWhy = "";
+  if (liveBox) {
+    const oppOver = favorHome ? liveBox.away_efg_over : liveBox.home_efg_over;
+    const myOver = favorHome ? liveBox.home_efg_over : liveBox.away_efg_over;
+    if (oppOver >= 6.0) sideWhy = `상대 슈팅 과열(eFG +${oppOver}%) 하락 회귀 기대`;
+    else if (myOver <= -6.0) sideWhy = `${sideTeamKo} 슈팅 난조(eFG ${myOver}%) 반등 여지`;
+  }
+  if (!sideWhy && nextQPatternNote) sideWhy = nextQPatternNote;
+  if (!sideWhy) sideWhy = `잔여 ${remMin.toFixed(0)}분 전력·사전모델 대비 ${sideTeamKo} 쪽 +${sideAbsEdge.toFixed(1)}점 우위`;
+
+  // 2) Over / Under recommendation text
+  const leanOver = totEdgeOver >= 0;
+  const ouDir = leanOver ? "오버" : "언더";
+  const ouAbsEdge = Math.abs(totEdgeOver);
+  const ouTier = ouAbsEdge >= 4.5 ? "🔥A" : ouAbsEdge >= 2.2 ? "✅B" : "⚪관망";
+  const fairTotRounded = Math.round(fairFinalTot * 2) / 2;
+  const entryCutoffTot = leanOver ? fairTotRounded - 1.5 : fairTotRounded + 1.5;
+  const nextQRounded = Math.round(nextQFairTot * 2) / 2;
+
+  let ouWhy = "";
+  if (liveBox) {
+    if (!leanOver && (liveBox.home_efg_over + liveBox.away_efg_over) >= 10) {
+      ouWhy = `페이스 ${liveBox.live_pace} 대비 양팀 슈팅 과열(eFG ${liveBox.away.efg_pct}%/${liveBox.home.efg_pct}%) → 득점 속도 하락 예상`;
+    } else if (leanOver && liveBox.pace_diff >= 3.5) {
+      ouWhy = `실제 라이브 페이스 ${liveBox.live_pace}(+${liveBox.pace_diff})로 템포 매우 빠름 → 고득점 지속`;
+    } else if (!leanOver && liveBox.pace_diff <= -3.5) {
+      ouWhy = `실제 라이브 페이스 ${liveBox.live_pace}(${liveBox.pace_diff})로 느린 템포 → 언더 유리`;
+    }
+  }
+  if (!ouWhy) {
+    ouWhy = `현재 페이스·사전모델 합산 적정 최종총점 ${fairFinalTot.toFixed(1)}점 (단순추세 대비 ${fmtSign(totEdgeOver)}점)`;
+  }
+
+  // 3) Top #1 single best live play right now
+  let topPlay = "";
+  if (ouAbsEdge < 2.2 && sideAbsEdge < 1.6) {
+    topPlay = `⚪ <b>현재 뚜렷한 거품 없음 (관망 추천)</b> — 기준선 왜곡이 작아 무리한 진입보다 쿼터 종료 후 재체크 권장`;
+  } else if (ouAbsEdge / 1.4 >= sideAbsEdge) {
+    topPlay = `${ouTier} <b>최우선 추천: 풀게임 ${ouDir} (기준선 ${entryCutoffTot.toFixed(1)}${leanOver ? " 이하" : " 이상"} 진입)</b> · ${nextQLabel} 예상 ${nextQRounded.toFixed(1)}점`;
+  } else {
+    topPlay = `${sideTier} <b>최우선 추천: ${sideTeamKo} ${handiType} (라인 ${fmtSign(entryCutoffSide)} 이상 유리할 때 진입)</b>`;
+  }
+
+  return [
+    `🎯 <b>[지금 바로 진입 추천 · 경과 ${elapsed.toFixed(0)}분 / ${curHomeMgn > 0 ? `${hKo} +${curHomeMgn}` : curHomeMgn < 0 ? `${aKo} +${Math.abs(curHomeMgn)}` : "동점"}]</b>`,
+    `👉 ${topPlay}`,
+    `• <b>사이드 (${sideTier})</b>: <b>${sideTeamKo} ${handiType}</b> (적정 최종마진 ${sideTeamKo} ${fmtSign(sideTeamFairFinalMgn)}점 · 진입컷 ${fmtSign(entryCutoffSide)}↑)\n   └ ${sideWhy}`,
+    `• <b>언오버 (${ouTier})</b>: <b>풀게임 ${ouDir}</b> (적정 총점 <b>${fairFinalTot.toFixed(1)}점</b> · ${entryCutoffTot.toFixed(1)}${leanOver ? "↓ 오버" : "↑ 언더"} / ${nextQLabel} 예상 <b>${nextQRounded.toFixed(1)}점</b>)\n   └ ${ouWhy}`,
+  ].join("\n");
+}
+
 function formatLiveAnalysis(lg, preGame, patterns, liveBox = null) {
   const h = lg.home_team;
   const a = lg.away_team;
@@ -1064,6 +1212,12 @@ function formatLiveAnalysis(lg, preGame, patterns, liveBox = null) {
     `🔴 <b>[실시간 라이브] ${aKo}(${a}) ${lg.away_score} - ${lg.home_score} ${hKo}(${h})</b>`,
     `⏱️ 현재 상태: <b>${escHtml(lg.detail)}</b>`,
   ];
+
+  // Auto actionable side & O/U recommendation right at the top!
+  const autoRec = buildLiveAutoRecommendation(lg, preGame, patterns, liveBox);
+  if (autoRec) {
+    lines.push(`\n${autoRec}`);
+  }
 
   if (lg.home_q.length) {
     const qParts = lg.home_q.map((hv, idx) => {
@@ -1373,7 +1527,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI Live Boxscore + Multi-Leg EV Bot" });
+    return res.status(200).json({ ok: true, service: "NBA AI Auto-Live-Pick + EV Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
