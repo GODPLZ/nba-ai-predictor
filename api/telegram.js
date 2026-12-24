@@ -1493,20 +1493,22 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
           ? `${g.away_ko} +${Math.abs(curHomeMgn)}점 리드 중`
           : "동점";
 
+      const liveRecSummary = buildLiveAutoRecommendation(lg, g, patterns, box);
+      const isCloseForMl = Math.max(pHome, pAway) <= 0.72;
+
       liveGamesContext.push({
         matchup: `${g.away_ko}(${g.away_team}) @ ${g.home_ko}(${g.home_team})`,
         status: `LIVE (${lg.detail}, 경과 ${elapsed.toFixed(1)}분)`,
         current_score: `${g.away_ko} ${lg.away_score} - ${lg.home_score} ${g.home_ko}`,
         currently_winning: leaderStr,
-        live_win_probability: {
-          [g.away_ko]: `${(pAway * 100).toFixed(1)}%`,
-          [g.home_ko]: `${(pHome * 100).toFixed(1)}%`,
-        },
+        moneyline_playable: isCloseForMl
+          ? `박빙 경기 (승패 배당 가치 있음: ${g.away_ko} ${(pAway * 100).toFixed(1)}% vs ${g.home_ko} ${(pHome * 100).toFixed(1)}%)`
+          : `승패 저배당 구간(${Math.max(pHome, pAway) >= 0.72 ? "일반승 추천 금지!" : ""}) → 핸디캡/언오버/쿼터 픽만 추천할 것`,
         live_projected_final: {
           expected_margin_home: Number(fairFinalHomeMgn.toFixed(1)),
           expected_total: Number(fairFinalTot.toFixed(1)),
         },
-        quarters_so_far: { [g.away_ko]: lg.away_q, [g.home_ko]: lg.home_q },
+        actionable_live_guide: liveRecSummary,
         live_boxscore: box
           ? {
               live_pace: box.live_pace,
@@ -1543,7 +1545,11 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
   const systemPrompt = betEv
     ? "당신은 NBA 정량 분석가입니다. 위에 이미 계산표가 있으니 숫자를 반복하지 말고, 핵심 판단(실제 현재 스코어, 슈팅 과열/냉각, 페이스, 리스크)과 최종 한 줄 결론만 딱 2~3줄(200자 이내)로 간결하게 한국어로 답하세요."
-    : "당신은 NBA 실시간 라이브 & 정량 분석가입니다. 절대 규칙: (1) already_finished_games(종료된 경기)는 절대 추천하지 마세요. (2) currently_live_games(진행 중 경기)는 반드시 current_score, currently_winning, live_win_probability를 최우선 기준으로 삼고, 크게 지고 있는 팀의 풀게임 승리를 절대 추천하지 마세요. (3) 군더더기 없이 결론과 핵심 수치 근거만 4~5줄(350자 이내)로 모바일에서 바로 읽히게 답하세요.";
+    : "당신은 실전 NBA 라이브 밸류(기대값) 전문 분석가입니다. 절대 규칙:\n" +
+      "1) already_finished_games(종료 경기)는 절대 추천 금지.\n" +
+      "2) 저배당 뻔한 일반승(이미 리드해 승률 72%를 넘는 팀의 단순 승, 예: 1.05~1.30배 승)은 배당 가치가 없으므로 절대 추천하지 마세요! 그런 경기에서는 반드시 actionable_live_guide에 있는 [핸디캡(마핸/플핸), 풀게임/쿼터 오버·언더] 중 엣지가 가장 큰 픽과 구체적인 진입 기준선을 추천하세요.\n" +
+      "3) 크게 지고 있는 팀의 풀게임 승리를 절대 추천하지 마세요.\n" +
+      "4) 군더더기 없이 '추천 픽 + 진입 기준선 + 핵심 근거(페이스/슈팅과열/실증)'만 4~5줄(350자 이내)로 딱 깔끔하게 답하세요.";
 
   const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
   for (const model of models) {
@@ -1571,7 +1577,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI True-Live-Prob + Quarter Guide Bot" });
+    return res.status(200).json({ ok: true, service: "NBA AI Value-Only Live Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
