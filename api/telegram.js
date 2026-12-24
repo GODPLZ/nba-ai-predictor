@@ -668,11 +668,13 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
     betTitle = `${preGame.away_ko}@${preGame.home_ko} ${bet.period_label} ${dirKo} ${bet.line}`;
     modelLineText = `모델 예상 ${bet.period_label} 총점: ${muTotal.toFixed(1)}점 (기준선 대비 ${dirKo} ${fmtSign(diff)}점)`;
   } else {
-    // Moneyline
-    if (bet.period === "FULL") {
+    // Moneyline: use LIVE margin/sigma probability whenever game is already live!
+    if (bet.period === "FULL" && (!liveGame || liveGame.state === "pre")) {
       pWin = isHomePick ? preGame.moneyline.home_win_prob : preGame.moneyline.away_win_prob;
+    } else if (bet.period === "FULL" && liveGame && liveGame.state === "in") {
+      pWin = Math.max(0.005, Math.min(0.995, normalCdf(muPickMargin / sigmaMargin)));
     } else {
-      pWin = Math.max(0.08, Math.min(0.92, normalCdf(muPickMargin / sigmaMargin)));
+      pWin = Math.max(0.05, Math.min(0.95, normalCdf(muPickMargin / sigmaMargin)));
     }
     betTitle = `${pickKo} ${bet.period_label} 승`;
     modelLineText = `모델 예상 ${bet.period_label} 마진: ${pickKo} ${fmtSign(muPickMargin)}점`;
@@ -1082,13 +1084,21 @@ function buildLiveAutoRecommendation(lg, preGame, patterns, liveBox) {
   const fgSideFairMgn = fgFavorHome ? fairFinalHomeMgn : -fairFinalHomeMgn;
   const fgHandi = fgSideCurMgn > 0 ? "마핸" : fgSideCurMgn < 0 ? "플핸" : "승";
   const fgSideCut = Math.round((-fgSideFairMgn + 1.5) * 2) / 2;
-  const fgSideTier = Math.abs(sideEdgeHome) >= 3.2 ? "🔥A" : Math.abs(sideEdgeHome) >= 1.6 ? "✅B" : "⚪";
+  const fgSideTier = Math.abs(sideEdgeHome) >= 3.2 ? "🔥A" : Math.abs(sideEdgeHome) >= 1.6 ? "✅B" : "⚪관망";
 
   const fgLeanOver = totEdgeOver >= 0;
   const fgOuDir = fgLeanOver ? "오버" : "언더";
   const fgFairTotR = Math.round(fairFinalTot * 2) / 2;
   const fgTotCut = fgLeanOver ? fgFairTotR - 1.5 : fgFairTotR + 1.5;
-  const fgOuTier = Math.abs(totEdgeOver) >= 4.5 ? "🔥A" : Math.abs(totEdgeOver) >= 2.2 ? "✅B" : "⚪";
+  const fgOuTier = Math.abs(totEdgeOver) >= 4.5 ? "🔥A" : Math.abs(totEdgeOver) >= 2.2 ? "✅B" : "⚪관망";
+
+  // Actual live full-game win probability!
+  const liveSigmaFull = Math.max(2.5, 14.8 * Math.sqrt(remFrac));
+  const liveHomeWinProb = Math.max(0.001, Math.min(0.999, normalCdf(fairFinalHomeMgn / liveSigmaFull)));
+  const liveAwayWinProb = 1.0 - liveHomeWinProb;
+  const liveWinLine = liveHomeWinProb >= 0.5
+    ? `${hKo} <b>${(liveHomeWinProb * 100).toFixed(1)}%</b> vs ${aKo} ${(liveAwayWinProb * 100).toFixed(1)}%`
+    : `${aKo} <b>${(liveAwayWinProb * 100).toFixed(1)}%</b> vs ${hKo} ${(liveHomeWinProb * 100).toFixed(1)}%`;
 
   // --- B) ACTIVE OR UPCOMING QUARTER GUIDE ---
   const remQMin = lg.is_halftime ? 0 : parseClockMinutes(lg.clock);
@@ -1193,12 +1203,18 @@ function buildLiveAutoRecommendation(lg, preGame, patterns, liveBox) {
   if (patternBullet) bullets.push(`• ${patternBullet}`);
   if (!bullets.length) bullets.push(`• 잔여 ${remMin.toFixed(0)}분 사전모델+라이브 보정 기준`);
 
+  const fgSideSummary =
+    Math.abs(curHomeMgn) >= 18 && remMin <= 10
+      ? `• 사이드(⚪가비지): 승패 사실상 확정 (풀게임 핸디 비추천)`
+      : `• 사이드(${fgSideTier}): <b>${fgSideTeam} ${fgHandi}</b> (적정 ${fmtSign(fgSideFairMgn)} · ${fmtSign(fgSideCut)}↑ 진입)`;
+
   return [
-    `⏱️ <b>${qTitle}</b>`,
+    `📊 <b>실시간 승률</b>: ${liveWinLine}`,
+    `\n⏱️ <b>${qTitle}</b>`,
     `• 사이드(${qSideTier}): <b>${qSideTeam} ${qHandi}</b> (예상 ${fmtSign(qSideFairMgn)} · ${fmtSign(qSideCut)}↑ 진입)`,
     `• 언오버(${qOuTier}): <b>${targetQNum}Q ${qOuDir}</b> (예상 <b>${qFairTotR.toFixed(1)}점</b> · ${qTotCut.toFixed(1)}${qOuLeanOver ? "↓ 오버" : "↑ 언더"})`,
     `\n🏁 <b>풀게임 가이드</b>`,
-    `• 사이드(${fgSideTier}): <b>${fgSideTeam} ${fgHandi}</b> (적정 ${fmtSign(fgSideFairMgn)} · ${fmtSign(fgSideCut)}↑ 진입)`,
+    fgSideSummary,
     `• 언오버(${fgOuTier}): <b>풀게임 ${fgOuDir}</b> (적정 <b>${fgFairTotR.toFixed(1)}점</b> · ${fgTotCut.toFixed(1)}${fgLeanOver ? "↓ 오버" : "↑ 언더"})`,
     `\n📌 <b>핵심 근거</b>\n${bullets.slice(0, 2).join("\n")}`,
   ].join("\n");
@@ -1428,47 +1444,106 @@ function formatStats(data) {
   return { text: lines.join("\n"), markup: buildMainMenuKeyboard() };
 }
 
-async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames = null, patterns = null, liveBox = null, betEv = null) {
+async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames = null, patterns = null, liveBox = null, betEv = null, liveBoxMap = null) {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return null;
 
-  const games = focusGame ? [focusGame] : (data.today_predictions || []);
+  const allLive = liveGames || [];
+  const liveByPair = new Map();
+  for (const l of allLive) liveByPair.set(`${l.away_team}@${l.home_team}`, l);
+
+  const rawGames = focusGame ? [focusGame] : (data.today_predictions || []);
+
+  // Build unified, truth-grounded game list:
+  //  - LIVE games: STRIP stale pre-game moneyline/score! Compute REAL live leader & live win probability!
+  //  - FINISHED games: mark FINISHED and exclude stale picks so Gemini NEVER recommends finished games!
+  //  - PRE-GAME (unstarted): keep pre-game model predictions!
+  const liveGamesContext = [];
+  const upcomingGamesContext = [];
+  const finishedGamesContext = [];
+
+  for (const g of rawGames) {
+    const pair = `${g.away_team}@${g.home_team}`;
+    const lg = liveByPair.get(pair);
+    const box = (liveBoxMap && liveBoxMap.get(pair)) || (focusGame && liveBox) || null;
+
+    if (lg && lg.state === "post") {
+      finishedGamesContext.push({
+        matchup: `${g.away_ko} @ ${g.home_ko}`,
+        status: "FINISHED (이미 종료됨 - 추천 금지)",
+        final_score: `${g.away_ko} ${lg.away_score} - ${lg.home_score} ${g.home_ko}`,
+        winner: lg.home_score > lg.away_score ? g.home_ko : g.away_ko,
+      });
+    } else if (lg && lg.state === "in") {
+      const elapsed = calcElapsedMinutes(lg);
+      const remFrac = Math.max(0.04, (48.0 - Math.min(47.0, elapsed)) / 48.0);
+      const curHomeMgn = lg.home_score - lg.away_score;
+      const curTot = lg.home_score + lg.away_score;
+      const regM = box ? box.reg_home_margin_next_q * (remFrac * 3.0) : 0;
+      const regT = box ? box.reg_total_next_q * (remFrac * 3.0) : 0;
+      const fairFinalHomeMgn = curHomeMgn + Number(g.pred_margin_home || 0) * remFrac + regM;
+      const fairFinalTot = curTot + Number(g.pred_total || 220) * remFrac + regT;
+      const liveSigma = Math.max(2.5, 14.8 * Math.sqrt(remFrac));
+      const pHome = Math.max(0.001, Math.min(0.999, normalCdf(fairFinalHomeMgn / liveSigma)));
+      const pAway = 1.0 - pHome;
+
+      const leaderStr = curHomeMgn > 0
+        ? `${g.home_ko} +${curHomeMgn}점 리드 중`
+        : curHomeMgn < 0
+          ? `${g.away_ko} +${Math.abs(curHomeMgn)}점 리드 중`
+          : "동점";
+
+      liveGamesContext.push({
+        matchup: `${g.away_ko}(${g.away_team}) @ ${g.home_ko}(${g.home_team})`,
+        status: `LIVE (${lg.detail}, 경과 ${elapsed.toFixed(1)}분)`,
+        current_score: `${g.away_ko} ${lg.away_score} - ${lg.home_score} ${g.home_ko}`,
+        currently_winning: leaderStr,
+        live_win_probability: {
+          [g.away_ko]: `${(pAway * 100).toFixed(1)}%`,
+          [g.home_ko]: `${(pHome * 100).toFixed(1)}%`,
+        },
+        live_projected_final: {
+          expected_margin_home: Number(fairFinalHomeMgn.toFixed(1)),
+          expected_total: Number(fairFinalTot.toFixed(1)),
+        },
+        quarters_so_far: { [g.away_ko]: lg.away_q, [g.home_ko]: lg.home_q },
+        live_boxscore: box
+          ? {
+              live_pace: box.live_pace,
+              pre_pace: box.pre_pace,
+              away_fg_efg: `${box.away.fg_pct}% / eFG ${box.away.efg_pct}%`,
+              home_fg_efg: `${box.home.fg_pct}% / eFG ${box.home.efg_pct}%`,
+              flags: box.flags,
+            }
+          : null,
+      });
+    } else {
+      upcomingGamesContext.push({
+        matchup: `${g.away_ko}(${g.away_team}) @ ${g.home_ko}(${g.home_team})`,
+        status: `UPCOMING (${g.tipoff_kst})`,
+        pred_score: `${g.away_ko} ${Math.round(g.pred_away_score)} - ${Math.round(g.pred_home_score)} ${g.home_ko} (총 ${g.pred_total})`,
+        moneyline: { pick: g.moneyline?.pick_ko, prob: `${((g.moneyline?.pick_prob || 0.5) * 100).toFixed(1)}%`, tier: g.moneyline?.tier },
+        spread: g.spread,
+        total: g.total,
+        quarters: g.quarters ? { q1: g.quarters.q1, q2: g.quarters.q2, first_half: g.quarters.first_half } : null,
+      });
+    }
+  }
+
   const compactContext = {
     slate_date: data.slate_date,
     bet_ev_calculation: betEv,
-    live_boxscore: liveBox,
-    live_scoreboard: (liveGames || []).map((l) => ({
-      matchup: `${l.away_ko}(${l.away_team}) @ ${l.home_ko}(${l.home_team})`,
-      state: l.state,
-      detail: l.detail,
-      score: { away: l.away_score, home: l.home_score },
-      quarters_so_far: { away: l.away_q, home: l.home_q },
-    })),
+    currently_live_games: liveGamesContext,
+    upcoming_not_started_games: upcomingGamesContext,
+    already_finished_games_do_not_pick: finishedGamesContext,
     historical_quarter_patterns_7013g: patterns
-      ? { baselines: patterns.baselines, q1_to_q2: patterns.q1_to_q2, h1_to_q3: patterns.h1_to_q3, h1_to_h2: patterns.h1_to_h2, q3_to_q4: patterns.q3_to_q4 }
+      ? { baselines: patterns.baselines, q1_to_q2: patterns.q1_to_q2, h1_to_q3: patterns.h1_to_q3, q3_to_q4: patterns.q3_to_q4 }
       : null,
-    pre_game_models: games.map((g) => ({
-      matchup: `${g.away_ko}(${g.away_team}) @ ${g.home_ko}(${g.home_team})`,
-      pred_score: { away: g.pred_away_score, home: g.pred_home_score, total: g.pred_total, margin_home: g.pred_margin_home },
-      moneyline: g.moneyline,
-      spread: g.spread,
-      total: g.total,
-      quarters: g.quarters,
-      context: g.context,
-      injuries: { away: g.injuries?.away_key_out?.slice(0, 3), home: g.injuries?.home_key_out?.slice(0, 3) },
-    })),
   };
 
-  if (focusGame && patterns?.team_conditional) {
-    compactContext.focus_team_conditional = {
-      away: patterns.team_conditional[focusGame.away_team],
-      home: patterns.team_conditional[focusGame.home_team],
-    };
-  }
-
   const systemPrompt = betEv
-    ? "당신은 NBA 정량 분석가입니다. 위에 이미 계산표가 있으니 숫자를 반복하지 말고, 핵심 판단(슈팅 과열/냉각, 페이스, 리스크)과 최종 한 줄 결론만 딱 2~3줄(200자 이내)로 아주 간결하게 한국어로 답하세요."
-    : "당신은 NBA 정량 & 실시간 라이브 분석가입니다. 군더더기 서론 없이 바로 결론과 핵심 수치 근거만 4~5줄(350자 이내)로 모바일에서 3초 만에 읽히게 간결하게 한국어로 답하세요.";
+    ? "당신은 NBA 정량 분석가입니다. 위에 이미 계산표가 있으니 숫자를 반복하지 말고, 핵심 판단(실제 현재 스코어, 슈팅 과열/냉각, 페이스, 리스크)과 최종 한 줄 결론만 딱 2~3줄(200자 이내)로 간결하게 한국어로 답하세요."
+    : "당신은 NBA 실시간 라이브 & 정량 분석가입니다. 절대 규칙: (1) already_finished_games(종료된 경기)는 절대 추천하지 마세요. (2) currently_live_games(진행 중 경기)는 반드시 current_score, currently_winning, live_win_probability를 최우선 기준으로 삼고, 크게 지고 있는 팀의 풀게임 승리를 절대 추천하지 마세요. (3) 군더더기 없이 결론과 핵심 수치 근거만 4~5줄(350자 이내)로 모바일에서 바로 읽히게 답하세요.";
 
   const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
   for (const model of models) {
@@ -1496,7 +1571,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI Slim Live Quarter + Full-Game Bot" });
+    return res.status(200).json({ ok: true, service: "NBA AI True-Live-Prob + Quarter Guide Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
@@ -1785,16 +1860,32 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // 2C) Free-form natural language question -> Gemini AI + live scoreboard + live boxscore + 7,013-game patterns
+    // 2C) Free-form natural language question -> Gemini AI with TRUE live scores, live win probs & live boxscores!
     await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
     const focusGame = matches.length === 1 ? matches[0].game : null;
     const focusLive = focusGame
       ? liveGames.find((l) => l.away_team === focusGame.away_team && l.home_team === focusGame.home_team) || null
       : null;
-    const liveBox = focusLive ? await fetchLiveBoxscore(focusLive, focusGame) : null;
-    const relevantLive = focusLive ? [focusLive] : liveGames.filter((l) => l.state === "in");
 
-    const aiRaw = await askGeminiAnalyst(text, data, focusGame, relevantLive, patterns, liveBox, null);
+    // Fetch live boxscores in parallel for focused live game OR all currently active live games (up to 6)
+    const activeForBox = focusLive
+      ? (focusLive.state === "in" ? [focusLive] : [])
+      : liveGames.filter((l) => l.state === "in").slice(0, 6);
+    const liveBoxMap = new Map();
+    if (activeForBox.length) {
+      const boxList = await Promise.all(
+        activeForBox.map((lg) => {
+          const pg = games.find((x) => x.away_team === lg.away_team && x.home_team === lg.home_team);
+          return fetchLiveBoxscore(lg, pg);
+        })
+      );
+      activeForBox.forEach((lg, idx) => {
+        if (boxList[idx]) liveBoxMap.set(`${lg.away_team}@${lg.home_team}`, boxList[idx]);
+      });
+    }
+    const liveBox = focusLive ? (liveBoxMap.get(`${focusLive.away_team}@${focusLive.home_team}`) || null) : null;
+
+    const aiRaw = await askGeminiAnalyst(text, data, focusGame, liveGames, patterns, liveBox, null, liveBoxMap);
     const aiText = aiRaw ? `🤖 <b>NBA AI 실시간 · 정량 분석</b>\n\n${escHtml(aiRaw)}` : "⚠️ AI 응답이 지연되었습니다. 잠시 후 다시 시도해 주세요.";
     const replyMarkup = focusGame
       ? {
