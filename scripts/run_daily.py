@@ -14,10 +14,12 @@ from src.dashboard.build_site import build_dashboard
 from src.data.fetch_injuries import fetch_injury_report
 from src.data.fetch_nba import fetch_all_seasons, fetch_player_impact_table
 from src.data.fetch_odds import fetch_nba_odds
+from src.data.fetch_quarters import fetch_quarter_linescores
 from src.data.fetch_schedule import fetch_upcoming_games
 from src.evaluate.track_results import grade_pending_predictions, upsert_predictions
 from src.features.engineer import build_feature_dataset
 from src.models.predict import predict_slate
+from src.models.quarters import build_team_quarter_profiles
 from src.models.train import load_model_bundle, train_and_evaluate
 from src.notify.telegram_bot import send_telegram_report
 
@@ -53,8 +55,10 @@ def main() -> None:
     player_impacts = fetch_player_impact_table()
     injuries = fetch_injury_report(player_impacts)
     odds_map = fetch_nba_odds()
+    quarters_df = fetch_quarter_linescores()
+    quarter_profiles = build_team_quarter_profiles(quarters_df)
 
-    print("\n=== [4/6] Predicting Win / Spread / Over-Under ===")
+    print("\n=== [4/6] Predicting Win / Spread / Over-Under / Quarters ===")
     predictions = predict_slate(
         games=upcoming_games,
         bundle=bundle,
@@ -62,6 +66,8 @@ def main() -> None:
         elo_ratings=elo_ratings,
         injuries=injuries,
         odds_map=odds_map,
+        games_df=games_df,
+        quarter_profiles=quarter_profiles,
     )
 
     # Save daily JSON snapshot & merge into history.json

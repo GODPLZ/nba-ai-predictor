@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+.DS_Store
+Thumbs.db
+data/raw/
+data/processed/
+models/*.joblib
+*.zip

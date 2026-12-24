@@ -130,9 +130,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
     .grade-WIN { color: #4ade80; font-weight: 800; }
     .grade-LOSS { color: #f87171; font-weight: 800; }
     .grade-PUSH { color: #fbbf24; font-weight: 800; }
-    details { margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
-    summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-    .inj-list { margin-top: 6px; padding-left: 14px; }
+    details { margin-top: 10px; font-size: 0.76rem; color: var(--muted); background: rgba(11,16,32,0.45); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    summary { cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+    .sub-title { font-size: 0.74rem; font-weight: 800; color: var(--text); margin: 10px 0 5px; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 0.73rem; text-align: center; }
+    .q-table th, .q-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); text-align: center; }
+    .q-table th:first-child, .q-table td:first-child { text-align: left; font-weight: 700; color: var(--text); }
+    .q-highlight { background: rgba(56,189,248,0.08); font-weight: 700; color: var(--text); }
+    .wl-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin: 3px 0; }
+    .wl-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .wl-W { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .wl-L { background: rgba(239,68,68,0.2); color: #f87171; }
+    .reason-list, .inj-list { margin-top: 4px; padding-left: 16px; }
+    .reason-list li, .inj-list li { margin-bottom: 3px; }
     .empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--surface); border-radius: 16px; border: 1px solid var(--border); }
     .panel { display: none; }
     .panel.active { display: block; }
@@ -255,6 +265,61 @@ INDEX_HTML = r"""<!DOCTYPE html>
           ...hOut.map(p => `<li>[${g.home_ko}] ${p.name} (${p.status}, 영향 ${p.weighted_impact}점)</li>`)
         ].join("");
 
+        const q = g.quarters;
+        const quarterHtml = q ? `
+          <div class="sub-title">⏱️ 쿼터별 & 전반(1H) AI 예상 스코어</div>
+          <table class="q-table">
+            <thead><tr><th>팀</th><th>1Q</th><th>2Q</th><th class="q-highlight">전반(1H)</th><th>3Q</th><th>4Q</th><th>최종</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>${g.away_ko}</td>
+                <td>${q.q1.away}</td><td>${q.q2.away}</td><td class="q-highlight">${q.first_half.away}</td>
+                <td>${q.q3.away}</td><td>${q.q4.away}</td><td><b>${g.pred_away_score}</b></td>
+              </tr>
+              <tr>
+                <td>${g.home_ko}</td>
+                <td>${q.q1.home}</td><td>${q.q2.home}</td><td class="q-highlight">${q.first_half.home}</td>
+                <td>${q.q3.home}</td><td>${q.q4.home}</td><td><b>${g.pred_home_score}</b></td>
+              </tr>
+              <tr>
+                <td>합계</td>
+                <td>${q.q1.total}</td><td>${q.q2.total}</td><td class="q-highlight">${q.first_half.total}</td>
+                <td>${q.q3.total}</td><td>${q.q4.total}</td><td><b>${g.pred_total}</b></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:6px;font-size:0.72rem;color:var(--text);">
+            • 1Q 우세: <b>${q.q1.pick_ko}</b> (${fmtPct(q.q1.pick_prob)}) · 전반(1H) 우세: <b>${q.first_half.pick_ko}</b> (${fmtPct(q.first_half.pick_prob)})
+          </div>
+        ` : "";
+
+        const ds = g.deep_stats;
+        let deepHtml = "";
+        if (ds) {
+          const fmtLast5 = (arr, label) => `<div class="wl-row"><span style="min-width:68px;color:var(--text);font-weight:700;">${label}</span>` +
+            (arr || []).map(x => `<span class="wl-badge wl-${x.wl}" title="${x.date} vs ${x.opp_ko} (${x.score})">${x.wl} ${x.opp}</span>`).join("") + `</div>`;
+          const tc = ds.team_compare;
+          const reasonsHtml = (ds.reasons || []).length
+            ? `<div class="sub-title">💡 AI 핵심 분석 근거</div><ul class="reason-list">${ds.reasons.map(r => `<li>${r}</li>`).join("")}</ul>` : "";
+          const h2hHtml = (ds.h2h_recent || []).length
+            ? `<div class="sub-title">⚔️ 최근 맞대결</div><ul class="reason-list">${ds.h2h_recent.map(m => `<li>${m.date}: ${m.matchup} (총 ${m.total}점)</li>`).join("")}</ul>` : "";
+          deepHtml = `
+            ${reasonsHtml}
+            <div class="sub-title">📊 최근 10경기 공수 지표 비교 (예상 페이스 ${ctx.exp_pace})</div>
+            <table class="q-table">
+              <thead><tr><th>팀</th><th>ORtg</th><th>DRtg</th><th>Net</th><th>eFG%</th><th>3P%</th><th>Pace</th></tr></thead>
+              <tbody>
+                <tr><td>${g.away_ko}</td><td>${tc.away.ortg_10}</td><td>${tc.away.drtg_10}</td><td>${fmtSign(tc.away.netrtg_10)}</td><td>${tc.away.efg_pct_10}%</td><td>${tc.away.fg3_pct_10}%</td><td>${tc.away.pace_10}</td></tr>
+                <tr><td>${g.home_ko}</td><td>${tc.home.ortg_10}</td><td>${tc.home.drtg_10}</td><td>${fmtSign(tc.home.netrtg_10)}</td><td>${tc.home.efg_pct_10}%</td><td>${tc.home.fg3_pct_10}%</td><td>${tc.home.pace_10}</td></tr>
+              </tbody>
+            </table>
+            <div class="sub-title">🔥 최근 5경기 흐름</div>
+            ${fmtLast5(ds.away_last5, g.away_ko)}
+            ${fmtLast5(ds.home_last5, g.home_ko)}
+            ${h2hHtml}
+          `;
+        }
+
         return `
           <div class="card">
             <div class="card-top">
@@ -303,7 +368,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </div>
 
             ${notesHtml}
-            ${injItems ? `<details><summary>부상 리포트 & 상세 지표 보기 (예상 페이스 ${ctx.exp_pace})</summary><ul class="inj-list">${injItems}</ul></details>` : ""}
+            <details>
+              <summary>📊 쿼터별 예상(1Q~4Q · 전반 1H) & 상세 분석 펼치기 ▾</summary>
+              ${quarterHtml}
+              ${deepHtml}
+              ${injItems ? `<div class="sub-title">🏥 부상 리포트</div><ul class="inj-list">${injItems}</ul>` : ""}
+            </details>
           </div>
         `;
       }).join("");

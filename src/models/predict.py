@@ -8,6 +8,7 @@ from scipy.stats import norm
 
 from config.settings import team_ko
 from src.features.engineer import TeamHistoryState, build_live_feature_row
+from src.models.quarters import build_deep_matchup_stats, predict_game_quarters
 
 
 def _confidence_tier(prob: float, edge_pts: float | None = None) -> str:
@@ -33,6 +34,8 @@ def predict_slate(
     elo_ratings: dict[str, float],
     injuries: dict[str, dict[str, Any]],
     odds_map: dict[tuple[str, str], dict[str, Any]],
+    games_df: pd.DataFrame | None = None,
+    quarter_profiles: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Generate Win (Moneyline), Point Spread (핸디캡), and Over/Under (오버언더) predictions
@@ -178,73 +181,94 @@ def predict_slate(
             top_a = ", ".join(p["name"] for p in a_inj["players"][:2])
             notes.append(f"{team_ko(a)} 부상변수({top_a})")
 
-        predictions.append(
-            {
-                "game_key": g["game_key"],
-                "us_date": us_date,
-                "tipoff_kst": g["tipoff_kst"],
-                "tipoff_utc": g["tipoff_utc"],
-                "home_team": h,
-                "away_team": a,
-                "home_ko": g["home_ko"],
-                "away_ko": g["away_ko"],
-                "home_record": g["home_record"],
-                "away_record": g["away_record"],
-                "elo_home": round(feat_dict["elo_home"], 1),
-                "elo_away": round(feat_dict["elo_away"], 1),
-                "pred_home_score": pred_home_score,
-                "pred_away_score": pred_away_score,
-                "pred_margin_home": round(adj_margin, 1),
+        pred_item: dict[str, Any] = {
+            "game_key": g["game_key"],
+            "us_date": us_date,
+            "tipoff_kst": g["tipoff_kst"],
+            "tipoff_utc": g["tipoff_utc"],
+            "home_team": h,
+            "away_team": a,
+            "home_ko": g["home_ko"],
+            "away_ko": g["away_ko"],
+            "home_record": g["home_record"],
+            "away_record": g["away_record"],
+            "elo_home": round(feat_dict["elo_home"], 1),
+            "elo_away": round(feat_dict["elo_away"], 1),
+            "pred_home_score": pred_home_score,
+            "pred_away_score": pred_away_score,
+            "pred_margin_home": round(adj_margin, 1),
+            "pred_total": round(adj_total, 1),
+            "moneyline": {
+                "home_win_prob": round(adj_home_win_prob, 4),
+                "away_win_prob": round(1.0 - adj_home_win_prob, 4),
+                "pick_team": ml_pick_team,
+                "pick_ko": team_ko(ml_pick_team),
+                "pick_prob": round(ml_pick_prob, 4),
+                "tier": _confidence_tier(ml_pick_prob),
+                "home_ml_decimal": odds.get("home_ml_decimal"),
+                "away_ml_decimal": odds.get("away_ml_decimal"),
+                "market_home_prob": market_home_prob,
+                "edge_pct": ml_edge_pct,
+            },
+            "spread": {
+                "market_home_spread": spread_home,
+                "pred_home_margin": round(adj_margin, 1),
+                "pick_team": spread_pick_team,
+                "pick_ko": team_ko(spread_pick_team) if spread_pick_team else None,
+                "pick_line": spread_pick_line,
+                "edge_pts": spread_edge,
+                "cover_prob": spread_cover_prob,
+                "tier": spread_tier,
+            },
+            "total": {
+                "market_total_line": total_line,
                 "pred_total": round(adj_total, 1),
-                "moneyline": {
-                    "home_win_prob": round(adj_home_win_prob, 4),
-                    "away_win_prob": round(1.0 - adj_home_win_prob, 4),
-                    "pick_team": ml_pick_team,
-                    "pick_ko": team_ko(ml_pick_team),
-                    "pick_prob": round(ml_pick_prob, 4),
-                    "tier": _confidence_tier(ml_pick_prob),
-                    "home_ml_decimal": odds.get("home_ml_decimal"),
-                    "away_ml_decimal": odds.get("away_ml_decimal"),
-                    "market_home_prob": market_home_prob,
-                    "edge_pct": ml_edge_pct,
-                },
-                "spread": {
-                    "market_home_spread": spread_home,
-                    "pred_home_margin": round(adj_margin, 1),
-                    "pick_team": spread_pick_team,
-                    "pick_ko": team_ko(spread_pick_team) if spread_pick_team else None,
-                    "pick_line": spread_pick_line,
-                    "edge_pts": spread_edge,
-                    "cover_prob": spread_cover_prob,
-                    "tier": spread_tier,
-                },
-                "total": {
-                    "market_total_line": total_line,
-                    "pred_total": round(adj_total, 1),
-                    "pick": total_pick,
-                    "edge_pts": total_edge,
-                    "hit_prob": total_hit_prob,
-                    "tier": total_tier,
-                },
-                "odds_source": odds_source or "No Line",
-                "injuries": {
-                    "home_penalty_pts": h_pen,
-                    "away_penalty_pts": a_pen,
-                    "home_key_out": h_inj["players"][:3],
-                    "away_key_out": a_inj["players"][:3],
-                },
-                "context": {
-                    "home_rest_days": int(feat_dict["h_rest_days"]),
-                    "away_rest_days": int(feat_dict["a_rest_days"]),
-                    "home_b2b": bool(feat_dict["h_is_b2b"] >= 1.0),
-                    "away_b2b": bool(feat_dict["a_is_b2b"] >= 1.0),
-                    "home_netrtg_10": round(feat_dict["h_netrtg_10"], 1),
-                    "away_netrtg_10": round(feat_dict["a_netrtg_10"], 1),
-                    "exp_pace": round(feat_dict["exp_pace_ewm"], 1),
-                    "notes": notes,
-                },
-                "result": None,  # Populated automatically after game finishes
-            }
+                "pick": total_pick,
+                "edge_pts": total_edge,
+                "hit_prob": total_hit_prob,
+                "tier": total_tier,
+            },
+            "odds_source": odds_source or "No Line",
+            "injuries": {
+                "home_penalty_pts": h_pen,
+                "away_penalty_pts": a_pen,
+                "home_key_out": h_inj["players"][:5],
+                "away_key_out": a_inj["players"][:5],
+            },
+            "context": {
+                "home_rest_days": int(feat_dict["h_rest_days"]),
+                "away_rest_days": int(feat_dict["a_rest_days"]),
+                "home_b2b": bool(feat_dict["h_is_b2b"] >= 1.0),
+                "away_b2b": bool(feat_dict["a_is_b2b"] >= 1.0),
+                "home_netrtg_10": round(feat_dict["h_netrtg_10"], 1),
+                "away_netrtg_10": round(feat_dict["a_netrtg_10"], 1),
+                "exp_pace": round(feat_dict["exp_pace_ewm"], 1),
+                "notes": notes,
+            },
+            "result": None,  # Populated automatically after game finishes
+        }
+
+        # Attach 1Q-4Q & 1H/2H quarter predictions
+        pred_item["quarters"] = predict_game_quarters(
+            home_team=h,
+            away_team=a,
+            pred_home_score=pred_home_score,
+            pred_away_score=pred_away_score,
+            home_b2b=bool(feat_dict["h_is_b2b"] >= 1.0),
+            away_b2b=bool(feat_dict["a_is_b2b"] >= 1.0),
+            q_profiles=quarter_profiles or {},
         )
+
+        # Attach deep stats (Last 5 games, H2H, Four Factors, AI reasoning bullets)
+        if games_df is not None and not games_df.empty:
+            pred_item["deep_stats"] = build_deep_matchup_stats(
+                games_df=games_df,
+                home_team=h,
+                away_team=a,
+                feat_dict=feat_dict,
+                pred=pred_item,
+            )
+
+        predictions.append(pred_item)
 
     return predictions

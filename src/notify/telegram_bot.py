@@ -169,19 +169,31 @@ def send_telegram_report(
         return False
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    reply_markup: dict[str, Any] = {
+        "inline_keyboard": [
+            [
+                {"text": "🏀 경기별 쿼터 · 상세 보기", "callback_data": "menu:today"},
+                {"text": "🔥 A등급 픽만", "callback_data": "menu:tierA"},
+            ]
+        ]
+    }
+    if DASHBOARD_URL:
+        reply_markup["inline_keyboard"].append(
+            [{"text": "📱 모바일 웹 대시보드 열기", "url": DASHBOARD_URL}]
+        )
+
     ok = True
-    for msg in messages:
+    for idx, msg in enumerate(messages):
+        payload: dict[str, Any] = {
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": msg,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        }
+        if idx == len(messages) - 1:
+            payload["reply_markup"] = reply_markup
         try:
-            resp = requests.post(
-                url,
-                json={
-                    "chat_id": TELEGRAM_CHAT_ID,
-                    "text": msg,
-                    "parse_mode": "HTML",
-                    "disable_web_page_preview": True,
-                },
-                timeout=20,
-            )
+            resp = requests.post(url, json=payload, timeout=20)
             resp.raise_for_status()
         except Exception as exc:
             print(f"[ERROR] Failed sending Telegram message: {exc}")
