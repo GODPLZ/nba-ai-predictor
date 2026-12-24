@@ -19,6 +19,7 @@ from src.data.fetch_schedule import fetch_upcoming_games
 from src.evaluate.track_results import grade_pending_predictions, upsert_predictions
 from src.features.engineer import build_feature_dataset
 from src.models.predict import predict_slate
+from src.models.quarter_patterns import build_conditional_quarter_patterns, fetch_multiseason_quarters
 from src.models.quarters import build_team_quarter_profiles
 from src.models.train import load_model_bundle, train_and_evaluate
 from src.notify.telegram_bot import send_telegram_report
@@ -75,13 +76,18 @@ def main() -> None:
     daily_file.write_text(json.dumps(predictions, indent=2, ensure_ascii=False), encoding="utf-8")
     history = upsert_predictions(predictions)
 
-    print("\n=== [5/6] Building Mobile Web Dashboard (docs/) ===")
+    print("\n=== [5/6] Building Mobile Web Dashboard & Conditional Quarter Patterns (docs/) ===")
     build_dashboard(
         slate_date=slate_date,
         today_predictions=predictions,
         history=history,
         accuracy_summary=grading_info["summary"],
     )
+    try:
+        ms_q = fetch_multiseason_quarters(refresh_current=True)
+        build_conditional_quarter_patterns(ms_q)
+    except Exception as exc:
+        print(f"[WARN] Could not refresh conditional quarter patterns: {exc}")
 
     print("\n=== [6/6] Sending Telegram Notification ===")
     if not args.no_telegram:
