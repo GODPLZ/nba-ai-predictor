@@ -353,84 +353,119 @@ function findMatchingGames(text, games) {
 }
 
 /**
- * Parse structured user bet query like:
- *   "산왕 2쿼+5.5 1.64 들어가는거 어때?"
- *   "애틀 2쿼 언더 58.5 1.85 어때?"
- *   "보스턴 -10.5 1.90 갈만해?"
- *   "레이커스 승 1.55 어때?"
+ * Parse a single bet segment (e.g. "애틀 54.5언더" or "산왕 2쿼+5.5 1.64")
+ * Safely distinguishes point lines (.5, +/-, 핸디/언더/오버) from decimal odds (1.64, 1.85, @2.1).
  */
-function parseBetQuery(text) {
-  const teamCodes = Array.from(findTeamCodes(text));
+function parseSingleBetSegment(segText, liveGame = null) {
+  const teamCodes = Array.from(findTeamCodes(segText));
   if (!teamCodes.length) return null;
 
-  // Detect period
-  let period = "FULL";
+  let period = "AUTO";
   let periodLabel = "풀게임";
-  if (/1쿼|1q/i.test(text)) { period = "Q1"; periodLabel = "1쿼터"; }
-  else if (/2쿼|2q/i.test(text)) { period = "Q2"; periodLabel = "2쿼터"; }
-  else if (/3쿼|3q/i.test(text)) { period = "Q3"; periodLabel = "3쿼터"; }
-  else if (/4쿼|4q/i.test(text)) { period = "Q4"; periodLabel = "4쿼터"; }
-  else if (/전반|1h/i.test(text)) { period = "1H"; periodLabel = "전반(1H)"; }
-  else if (/후반|2h/i.test(text)) { period = "2H"; periodLabel = "후반(2H)"; }
+  if (/1쿼|1q/i.test(segText)) { period = "Q1"; periodLabel = "1쿼터"; }
+  else if (/2쿼|2q/i.test(segText)) { period = "Q2"; periodLabel = "2쿼터"; }
+  else if (/3쿼|3q/i.test(segText)) { period = "Q3"; periodLabel = "3쿼터"; }
+  else if (/4쿼|4q/i.test(segText)) { period = "Q4"; periodLabel = "4쿼터"; }
+  else if (/전반|1h/i.test(segText)) { period = "1H"; periodLabel = "전반(1H)"; }
+  else if (/후반|2h/i.test(segText)) { period = "2H"; periodLabel = "후반(2H)"; }
+  else if (/풀게임|풀겜|전체|최종/i.test(segText)) { period = "FULL"; periodLabel = "풀게임"; }
 
-  // Strip period markers like "2쿼", "1q", "1h" so those digits aren't confused with lines/odds
-  const cleaned = text.replace(/[1-4]\s*쿼터?|[1-4]q|[12]h/gi, " ");
-
-  // Detect market type
+  const cleaned = segText.replace(/[1-4]\s*쿼터?|[1-4]q|[12]h/gi, " ");
   let market = null;
   let totalDir = null;
   let line = null;
   let odds = null;
+  let consumedSpan = "";
 
-  // 1) Over/Under check
-  const ouMatch = cleaned.match(/(오버|언더|over|under)\s*(\d{2,3}(?:\.\d)?)/i) || cleaned.match(/(\d{2,3}(?:\.\d)?)\s*(오버|언더|over|under)/i);
+  // 1) Over/Under check (e.g. "54.5언더", "오버 224.5")
+  const ouMatch =
+    cleaned.match(/(오버|언더|over|under)\s*(\d{2,3}(?:\.\d)?)/i) ||
+    cleaned.match(/(\d{2,3}(?:\.\d)?)\s*(오버|언더|over|under)/i);
   if (ouMatch) {
     market = "TOTAL";
+    consumedSpan = ouMatch[0];
     const isFirstDir = isNaN(Number(ouMatch[1]));
     const dirWord = isFirstDir ? ouMatch[1] : ouMatch[2];
     line = Number(isFirstDir ? ouMatch[2] : ouMatch[1]);
     totalDir = /오버|over/i.test(dirWord) ? "OVER" : "UNDER";
   }
 
-  // 2) Signed spread check: "+5.5", "-3.5", "플핸 5.5", "마핸 4.5"
+  // 2) Signed spread check ("+5.5", "-5.5핸디", "플핸 5.5", "마핸 3.5")
   if (!market) {
-    const spMatch = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)/);
+    const spMatch = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:핸디|핸|점)?/);
     if (spMatch) {
       market = "SPREAD";
+      consumedSpan = spMatch[0];
       line = Number(spMatch[1].replace(/\s+/g, ""));
     } else {
       const koSp = cleaned.match(/(플핸|마핸|프핸)\s*(\d{1,2}(?:\.\d)?)/);
       if (koSp) {
         market = "SPREAD";
+        consumedSpan = koSp[0];
         const val = Number(koSp[2]);
         line = koSp[1] === "마핸" ? -val : val;
       }
     }
   }
 
-  // 3) Extract decimal odds (e.g., 1.64, 1.85, 2.10, 1.9, @1.72)
-  // Remove consumed line string so we don't pick line as odds
-  let forOdds = cleaned;
-  if (line !== null) {
-    forOdds = forOdds.replace(String(line), " ").replace(String(Math.abs(line)), " ");
-  }
-  const oddsMatches = Array.from(forOdds.matchAll(/(?:^|[^\d.])(\d\.\d{1,2})(?=$|[^\d.])/g));
-  for (const m of oddsMatches) {
-    const v = Number(m[1]);
+  // 3) Strict decimal odds extraction:
+  //    - Exclude consumed line span & anything signed (+/-) or followed by 핸디/언더/오버/점
+  //    - Prefer 2-decimal numbers like 1.64, 1.85, 2.15 OR explicit "배"/"@"
+  let forOdds = consumedSpan ? cleaned.replace(consumedSpan, " ") : cleaned;
+  forOdds = forOdds.replace(/[+-]\s*\d{1,2}(?:\.\d)?\s*(?:핸디|핸|점)?/g, " ");
+  const oddsCandidates = Array.from(forOdds.matchAll(/(?:^|[^\d.+-])(\d\.\d{1,2})(배)?(?=$|[^\d.])/g));
+  for (const m of oddsCandidates) {
+    const raw = m[1];
+    const hasBae = Boolean(m[2]);
+    const v = Number(raw);
+    const decimals = (raw.split(".")[1] || "").length;
+    // Reject half-point lines like 5.5 / 3.5 unless explicitly suffixed with "배"
+    if (decimals === 1 && raw.endsWith(".5") && !hasBae) continue;
     if (v >= 1.05 && v <= 9.99) {
       odds = v;
       break;
     }
   }
 
-  // 4) Moneyline check if odds present or explicit 승
+  // 4) Moneyline check
   if (!market && (odds !== null || /승|승리|머니라인|ml/i.test(cleaned))) {
-    if (odds !== null) market = "MONEYLINE";
+    market = "MONEYLINE";
   }
-
   if (!market) return null;
-  // Require at least a line or odds so normal chatter isn't misparsed as a bet
-  if (line === null && odds === null) return null;
+  if (line === null && odds === null && market !== "MONEYLINE") return null;
+
+  // 5) Smart AUTO period inference from line magnitude & live game state!
+  if (period === "AUTO") {
+    if (market === "TOTAL" && line !== null) {
+      if (line >= 35 && line <= 82) {
+        // Single-quarter total! Infer active/next quarter from live game
+        if (liveGame && liveGame.state === "in") {
+          if (liveGame.is_halftime || (liveGame.period === 2 && (liveGame.clock === "0.0" || liveGame.clock === "0:00"))) {
+            period = "Q3"; periodLabel = "3쿼터(자동추론)";
+          } else if (liveGame.period === 1 && (liveGame.clock === "0.0" || liveGame.clock === "0:00")) {
+            period = "Q2"; periodLabel = "2쿼터(자동추론)";
+          } else if (liveGame.period === 3 && (liveGame.clock === "0.0" || liveGame.clock === "0:00")) {
+            period = "Q4"; periodLabel = "4쿼터(자동추론)";
+          } else {
+            const p = Math.min(4, Math.max(1, liveGame.period));
+            period = `Q${p}`; periodLabel = `${p}쿼터(자동추론)`;
+          }
+        } else {
+          period = "Q1"; periodLabel = "1쿼터(자동추론)";
+        }
+      } else if (line >= 85 && line <= 155) {
+        if (liveGame && liveGame.state === "in" && (liveGame.is_halftime || liveGame.period >= 3)) {
+          period = "2H"; periodLabel = "후반(2H·자동추론)";
+        } else {
+          period = "1H"; periodLabel = "전반(1H·자동추론)";
+        }
+      } else {
+        period = "FULL"; periodLabel = "풀게임";
+      }
+    } else {
+      period = "FULL"; periodLabel = "풀게임";
+    }
+  }
 
   return {
     team: teamCodes[0],
@@ -443,6 +478,66 @@ function parseBetQuery(text) {
     line,
     odds,
   };
+}
+
+/**
+ * Split multi-leg messages like "애틀 54.5언더 산왕-5.5핸디 묶었어" into individual team segments!
+ */
+function parseMultiBetQuery(text, games, liveGames) {
+  // Find all team alias occurrences with their start index in the text
+  const lower = text.toLowerCase();
+  const hits = [];
+  for (const [code, aliases] of Object.entries(TEAM_ALIASES)) {
+    // Check longer aliases first to avoid partial duplicate matches
+    const sortedAliases = [...aliases].sort((a, b) => b.length - a.length);
+    for (const alias of sortedAliases) {
+      let pos = lower.indexOf(alias);
+      while (pos !== -1) {
+        hits.push({ pos, end: pos + alias.length, code, alias });
+        pos = lower.indexOf(alias, pos + alias.length);
+      }
+    }
+  }
+  if (!hits.length) return [];
+
+  // Deduplicate overlapping alias matches at same position
+  hits.sort((a, b) => a.pos - b.pos || b.end - a.end);
+  const cleanHits = [];
+  for (const h of hits) {
+    if (cleanHits.length && h.pos < cleanHits[cleanHits.length - 1].end) continue;
+    cleanHits.push(h);
+  }
+
+  // Group into segments starting at each distinct team mention (if two teams belong to DIFFERENT games)
+  const gameOf = (code) => games.find((g) => g.home_team === code || g.away_team === code) || null;
+  const splitPoints = [0];
+  for (let i = 1; i < cleanHits.length; i++) {
+    const prevGame = gameOf(cleanHits[i - 1].code);
+    const curGame = gameOf(cleanHits[i].code);
+    if (!prevGame || !curGame || prevGame.game_key !== curGame.game_key) {
+      splitPoints.push(cleanHits[i].pos);
+    }
+  }
+
+  const parsedLegs = [];
+  for (let i = 0; i < splitPoints.length; i++) {
+    const start = splitPoints[i];
+    const end = i + 1 < splitPoints.length ? splitPoints[i + 1] : text.length;
+    const seg = text.slice(start, end).trim();
+    const segCodes = Array.from(findTeamCodes(seg));
+    if (!segCodes.length) continue;
+    const preGame = gameOf(segCodes[0]);
+    const liveGame = preGame
+      ? (liveGames || []).find((x) => x.away_team === preGame.away_team && x.home_team === preGame.home_team) || null
+      : null;
+    const bet = parseSingleBetSegment(seg, liveGame);
+    if (bet && preGame) {
+      // Avoid accidental moneyline parse on pure chatter with no explicit bet keyword/line/odds
+      if (bet.market === "MONEYLINE" && bet.odds === null && !/승|묶|폴|조합|갈까|어때|들어/i.test(text)) continue;
+      parsedLegs.push({ bet, preGame, liveGame });
+    }
+  }
+  return parsedLegs;
 }
 
 function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
@@ -473,6 +568,22 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
   }
 
   const adjustments = [];
+
+  // If FULL game bet while game is ALREADY LIVE, anchor to actual live score + remaining time projection!
+  if (bet.period === "FULL" && liveGame && liveGame.state === "in") {
+    const elapsed = calcElapsedMinutes(liveGame);
+    const remFrac = Math.max(0.06, (48.0 - Math.min(47.0, elapsed)) / 48.0);
+    const curHomeMgn = liveGame.home_score - liveGame.away_score;
+    const curTot = liveGame.home_score + liveGame.away_score;
+    const regM = liveBox ? liveBox.reg_home_margin_next_q * (remFrac * 3.0) : 0;
+    const regT = liveBox ? liveBox.reg_total_next_q * (remFrac * 3.0) : 0;
+
+    muHomeMargin = curHomeMgn + Number(preGame.pred_margin_home || 0) * remFrac + regM;
+    muTotal = curTot + Number(preGame.pred_total || 220) * remFrac + regT;
+    sigmaMargin = Math.max(3.5, 14.8 * Math.sqrt(remFrac));
+    sigmaTotal = Math.max(4.5, 18.8 * Math.sqrt(remFrac));
+    adjustments.push(`라이브 현재(${liveGame.away_score}-${liveGame.home_score}, 경과 ${elapsed.toFixed(0)}분) 잔여시간 반영`);
+  }
 
   // Apply 7,013-game live conditional quarter shift if game is live & prior period completed
   if (liveGame && liveGame.state === "in" && patterns) {
@@ -1262,7 +1373,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI Live Boxscore + EV + Combo Bot" });
+    return res.status(200).json({ ok: true, service: "NBA AI Live Boxscore + Multi-Leg EV Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
@@ -1437,30 +1548,92 @@ module.exports = async function handler(req, res) {
     const matches = findMatchingGames(text, games);
     const liveMatches = findMatchingGames(text, liveGames);
 
-    // 2A) Structured Bet EV Evaluation (e.g. "산왕 2쿼+5.5 1.64 들어가는거 어때?")
-    const parsedBet = parseBetQuery(text);
-    if (parsedBet && matches.length > 0) {
+    // 2A) Structured Single OR Multi-Leg Bet Evaluation (e.g. "산왕 2쿼+5.5 1.64 어때?" OR "애틀 54.5언더 산왕-5.5핸디 묶었어")
+    const parsedLegs = parseMultiBetQuery(text, games, liveGames);
+    if (parsedLegs.length > 0) {
       await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
-      const preGame = matches[0].game;
-      const lg = liveGames.find((x) => x.away_team === preGame.away_team && x.home_team === preGame.home_team) || null;
-      const liveBox = lg ? await fetchLiveBoxscore(lg, preGame) : null;
-      const ev = evaluateBetEV(parsedBet, preGame, lg, liveBox, patterns);
+      const liveBoxes = await Promise.all(
+        parsedLegs.map((item) => (item.liveGame ? fetchLiveBoxscore(item.liveGame, item.preGame) : Promise.resolve(null)))
+      );
 
-      if (ev) {
-        const card = formatBetEvCard(ev, lg, liveBox);
-        const aiComment = await askGeminiAnalyst(text, data, preGame, lg ? [lg] : [], patterns, liveBox, ev);
-        const fullText = aiComment ? `${card}\n\n🤖 <b>AI 핵심 의견</b>\n${escHtml(aiComment)}` : card;
-        const pair = `${preGame.away_team}@${preGame.home_team}`;
-        await sendMsg(token, chatId, fullText, {
-          inline_keyboard: [
-            [
-              { text: "🔴 실시간 페이스·야투율", callback_data: `live:${pair}` },
-              { text: "⏱️ 1~4쿼터 표", callback_data: `quarter:${matches[0].idx}` },
+      if (parsedLegs.length === 1) {
+        const { bet, preGame, liveGame } = parsedLegs[0];
+        const liveBox = liveBoxes[0];
+        const ev = evaluateBetEV(bet, preGame, liveGame, liveBox, patterns);
+        if (ev) {
+          const card = formatBetEvCard(ev, liveGame, liveBox);
+          const aiComment = await askGeminiAnalyst(text, data, preGame, liveGame ? [liveGame] : [], patterns, liveBox, ev);
+          const fullText = aiComment ? `${card}\n\n🤖 <b>AI 핵심 의견</b>\n${escHtml(aiComment)}` : card;
+          const pair = `${preGame.away_team}@${preGame.home_team}`;
+          const gIdx = games.findIndex((x) => x.game_key === preGame.game_key);
+          await sendMsg(token, chatId, fullText, {
+            inline_keyboard: [
+              [
+                { text: "🔴 실시간 페이스·야투율", callback_data: `live:${pair}` },
+                { text: "⏱️ 1~4쿼터 표", callback_data: `quarter:${Math.max(0, gIdx)}` },
+              ],
+              [{ text: "🔴 다른 라이브 경기", callback_data: "menu:live" }],
             ],
-            [{ text: "🔴 다른 라이브 경기", callback_data: "menu:live" }],
-          ],
-        });
-        return res.status(200).json({ ok: true });
+          });
+          return res.status(200).json({ ok: true });
+        }
+      } else {
+        // Multi-leg parlay evaluation!
+        const evResults = parsedLegs.map((item, i) => ({
+          ...item,
+          liveBox: liveBoxes[i],
+          ev: evaluateBetEV(item.bet, item.preGame, item.liveGame, liveBoxes[i], patterns),
+        })).filter((x) => x.ev);
+
+        if (evResults.length >= 2) {
+          const combProb = evResults.reduce((acc, x) => acc * (x.ev.model_prob / 100.0), 1.0);
+          const combFairOdds = (1.0 / Math.max(combProb, 0.02)).toFixed(2);
+          const lines = [
+            `🧮 <b>[${evResults.length}폴 조합 정량 분석]</b>`,
+            `📊 <b>합산 추정 적중 확률: ${(combProb * 100).toFixed(1)}%</b> (적정 합산 배당 <b>${combFairOdds}</b>)\n`,
+          ];
+          evResults.forEach((r, idx) => {
+            const { ev, liveGame, liveBox } = r;
+            lines.push(
+              `<b>${idx + 1}폴. ${escHtml(ev.bet_title)}${ev.odds ? ` @ ${ev.odds}` : ""}</b>\n` +
+                `• 판정: <b>${ev.verdict}</b> | 추정 확률 <b>${ev.model_prob}%</b> (적정 ${ev.fair_odds})\n` +
+                `• ${escHtml(ev.model_line_text)}`
+            );
+            if (liveGame && liveGame.state === "in") {
+              lines.push(`• 🔴 라이브(${escHtml(liveGame.detail)}): ${liveGame.away_ko} ${liveGame.away_score}-${liveGame.home_score} ${liveGame.home_ko}` +
+                (liveBox ? ` | 페이스 ${liveBox.live_pace}, eFG ${liveBox.away.efg_pct}%/${liveBox.home.efg_pct}%` : ""));
+            }
+            lines.push("");
+          });
+
+          const multiContext = evResults.map((r) => ({
+            leg: r.ev.bet_title,
+            prob_pct: r.ev.model_prob,
+            verdict: r.ev.verdict,
+            adjustments: r.ev.adjustments,
+            live_status: r.liveGame ? `${r.liveGame.detail} (${r.liveGame.away_ko} ${r.liveGame.away_score}-${r.liveGame.home_score} ${r.liveGame.home_ko})` : "pre",
+            live_box: r.liveBox ? { pace: r.liveBox.live_pace, pre_pace: r.liveBox.pre_pace, away_efg: r.liveBox.away.efg_pct, home_efg: r.liveBox.home.efg_pct, flags: r.liveBox.flags } : null,
+          }));
+          const aiComment = await askGeminiAnalyst(
+            `${text} — 위 ${evResults.length}폴 조합의 각 폴 강점/리스크와 전체 조합 평가를 핵심 3~4줄로 요약해줘.`,
+            data,
+            null,
+            evResults.map((r) => r.liveGame).filter(Boolean),
+            patterns,
+            null,
+            { parlay_combined_prob_pct: Number((combProb * 100).toFixed(1)), parlay_fair_odds: Number(combFairOdds), legs: multiContext }
+          );
+          const fullText = aiComment ? `${lines.join("\n")}🤖 <b>AI 조합 종합 의견</b>\n${escHtml(aiComment)}` : lines.join("\n");
+          await sendMsg(token, chatId, fullText, {
+            inline_keyboard: [
+              [
+                { text: "🔴 실시간 라이브 목록", callback_data: "menu:live" },
+                { text: "🎯 실시간 두폴 추천", callback_data: "menu:livecombo" },
+              ],
+            ],
+          });
+          return res.status(200).json({ ok: true });
+        }
       }
     }
 
