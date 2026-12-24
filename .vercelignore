@@ -1,0 +1,11 @@
+requirements.txt
+src/
+scripts/
+config/
+models/
+data/
+.github/
+.venv/
+.env
+.env.example
+README.md
