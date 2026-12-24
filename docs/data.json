@@ -1,0 +1,3385 @@
+{
+  "slate_date": "2026-12-23",
+  "updated_kst": "2026-12-24 08:55 KST",
+  "today_predictions": [
+    {
+      "game_key": "20261223_DET@ATL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "ATL",
+      "away_team": "DET",
+      "home_ko": "애틀랜타",
+      "away_ko": "디트로이트",
+      "home_record": "17-11",
+      "away_record": "17-12",
+      "elo_home": 1560.7,
+      "elo_away": 1595.1,
+      "pred_home_score": 111.7,
+      "pred_away_score": 110.4,
+      "pred_margin_home": 1.2,
+      "pred_total": 222.1,
+      "moneyline": {
+        "home_win_prob": 0.513,
+        "away_win_prob": 0.487,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.513,
+        "tier": "C",
+        "home_ml_decimal": 1.71,
+        "away_ml_decimal": 2.2,
+        "market_home_prob": 0.5627,
+        "edge_pct": -5.0
+      },
+      "spread": {
+        "market_home_spread": -2.5,
+        "pred_home_margin": 1.2,
+        "pick_team": "DET",
+        "pick_ko": "디트로이트",
+        "pick_line": 2.5,
+        "edge_pts": 1.3,
+        "cover_prob": 0.5349,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 219.5,
+        "pred_total": 222.1,
+        "pick": "OVER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5548,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.71,
+        "away_penalty_pts": 1.98,
+        "home_key_out": [
+          {
+            "name": "Aaron Wiggins",
+            "status": "Out",
+            "base_impact": 1.72,
+            "freshness": 1.0,
+            "weighted_impact": 1.72,
+            "note": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Loc"
+          },
+          {
+            "name": "Jalen Johnson",
+            "status": "Out",
+            "base_impact": 2.95,
+            "freshness": 0.5,
+            "weighted_impact": 1.48,
+            "note": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' off"
+          },
+          {
+            "name": "CJ McCollum",
+            "status": "Out",
+            "base_impact": 1.9,
+            "freshness": 0.15,
+            "weighted_impact": 0.28,
+            "note": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in app"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jalen Duren",
+            "status": "Out",
+            "base_impact": 1.35,
+            "freshness": 1.0,
+            "weighted_impact": 1.35,
+            "note": "Duren (right hamstring injury management) is out for Wednesday's game against the Hawks."
+          },
+          {
+            "name": "Cade Cunningham",
+            "status": "Out",
+            "base_impact": 4.16,
+            "freshness": 0.15,
+            "weighted_impact": 0.62,
+            "note": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
+          },
+          {
+            "name": "Taurean Prince",
+            "status": "Out",
+            "base_impact": 0.04,
+            "freshness": 0.15,
+            "weighted_impact": 0.01,
+            "note": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchP"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": 0.1,
+        "away_netrtg_10": 1.3,
+        "exp_pace": 98.7,
+        "notes": [
+          "디트로이트 백투백(피로)",
+          "애틀랜타 부상변수(Aaron Wiggins, Jalen Johnson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CHA@ORL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "ORL",
+      "away_team": "CHA",
+      "home_ko": "올랜도",
+      "away_ko": "샬럿",
+      "home_record": "15-13",
+      "away_record": "10-18",
+      "elo_home": 1534.6,
+      "elo_away": 1472.4,
+      "pred_home_score": 107.3,
+      "pred_away_score": 103.2,
+      "pred_margin_home": 4.1,
+      "pred_total": 210.4,
+      "moneyline": {
+        "home_win_prob": 0.6423,
+        "away_win_prob": 0.3577,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_prob": 0.6423,
+        "tier": "B",
+        "home_ml_decimal": 1.6,
+        "away_ml_decimal": 2.4,
+        "market_home_prob": 0.6,
+        "edge_pct": 4.2
+      },
+      "spread": {
+        "market_home_spread": -3.5,
+        "pred_home_margin": 4.1,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_line": -3.5,
+        "edge_pts": 0.6,
+        "cover_prob": 0.5162,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 208.5,
+        "pred_total": 210.4,
+        "pick": "OVER",
+        "edge_pts": 1.9,
+        "hit_prob": 0.5407,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.89,
+        "away_penalty_pts": 1.36,
+        "home_key_out": [
+          {
+            "name": "Franz Wagner",
+            "status": "Out",
+            "base_impact": 4.25,
+            "freshness": 0.5,
+            "weighted_impact": 2.12,
+            "note": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip R"
+          },
+          {
+            "name": "Goga Bitadze",
+            "status": "Out",
+            "base_impact": 0.77,
+            "freshness": 1.0,
+            "weighted_impact": 0.77,
+            "note": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Be"
+          },
+          {
+            "name": "Paolo Banchero",
+            "status": "Out",
+            "base_impact": 2.84,
+            "freshness": 0.15,
+            "weighted_impact": 0.43,
+            "note": "Banchero (ankle) has been ruled out for Monday's game against the Kings."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Moussa Diabate",
+            "status": "Out",
+            "base_impact": 1.36,
+            "freshness": 1.0,
+            "weighted_impact": 1.36,
+            "note": "Diabate (concussion) is out for Wednesday's game against the Magic."
+          },
+          {
+            "name": "Kon Knueppel",
+            "status": "Out",
+            "base_impact": 0.0,
+            "freshness": 0.15,
+            "weighted_impact": 0.0,
+            "note": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 8.4,
+        "away_netrtg_10": 4.6,
+        "exp_pace": 97.1,
+        "notes": [
+          "올랜도 부상변수(Franz Wagner, Goga Bitadze)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CLE@WAS",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "WAS",
+      "away_team": "CLE",
+      "home_ko": "워싱턴",
+      "away_ko": "클리블랜드",
+      "home_record": "11-19",
+      "away_record": "13-17",
+      "elo_home": 1344.6,
+      "elo_away": 1495.3,
+      "pred_home_score": 107.8,
+      "pred_away_score": 115.5,
+      "pred_margin_home": -7.7,
+      "pred_total": 223.3,
+      "moneyline": {
+        "home_win_prob": 0.2877,
+        "away_win_prob": 0.7123,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.7123,
+        "tier": "A",
+        "home_ml_decimal": 4.255,
+        "away_ml_decimal": 1.24,
+        "market_home_prob": 0.2257,
+        "edge_pct": -6.2
+      },
+      "spread": {
+        "market_home_spread": 10.0,
+        "pred_home_margin": -7.7,
+        "pick_team": "WAS",
+        "pick_ko": "워싱턴",
+        "pick_line": 10.0,
+        "edge_pts": 2.3,
+        "cover_prob": 0.5626,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 223.3,
+        "pick": "UNDER",
+        "edge_pts": 3.2,
+        "hit_prob": 0.5666,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 4.15,
+        "away_penalty_pts": 0.73,
+        "home_key_out": [
+          {
+            "name": "Anthony Davis",
+            "status": "Out",
+            "base_impact": 3.76,
+            "freshness": 1.0,
+            "weighted_impact": 3.76,
+            "note": "Davis (back) has been ruled out for Wednesday's game against Cleveland."
+          },
+          {
+            "name": "Justin Champagnie",
+            "status": "Out",
+            "base_impact": 1.42,
+            "freshness": 0.15,
+            "weighted_impact": 0.21,
+            "note": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
+          },
+          {
+            "name": "Tristan Vukcevic",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jaylon Tyson",
+            "status": "Out",
+            "base_impact": 0.64,
+            "freshness": 1.0,
+            "weighted_impact": 0.64,
+            "note": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
+          },
+          {
+            "name": "Nae'Qwan Tomlin",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 1,
+        "away_rest_days": 2,
+        "home_b2b": true,
+        "away_b2b": false,
+        "home_netrtg_10": -4.9,
+        "away_netrtg_10": -6.1,
+        "exp_pace": 99.1,
+        "notes": [
+          "워싱턴 백투백(피로)",
+          "워싱턴 부상변수(Anthony Davis, Justin Champagnie)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_POR@BOS",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "BOS",
+      "away_team": "POR",
+      "home_ko": "보스턴",
+      "away_ko": "포틀랜드",
+      "home_record": "21-8",
+      "away_record": "17-12",
+      "elo_home": 1685.3,
+      "elo_away": 1523.0,
+      "pred_home_score": 116.7,
+      "pred_away_score": 104.7,
+      "pred_margin_home": 12.0,
+      "pred_total": 221.4,
+      "moneyline": {
+        "home_win_prob": 0.8183,
+        "away_win_prob": 0.1817,
+        "pick_team": "BOS",
+        "pick_ko": "보스턴",
+        "pick_prob": 0.8183,
+        "tier": "A",
+        "home_ml_decimal": 1.22,
+        "away_ml_decimal": 4.57,
+        "market_home_prob": 0.7893,
+        "edge_pct": 2.9
+      },
+      "spread": {
+        "market_home_spread": -10.5,
+        "pred_home_margin": 12.0,
+        "pick_team": "BOS",
+        "pick_ko": "보스턴",
+        "pick_line": -10.5,
+        "edge_pts": 1.5,
+        "cover_prob": 0.5405,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 216.8,
+        "pred_total": 221.4,
+        "pick": "OVER",
+        "edge_pts": 4.6,
+        "hit_prob": 0.5972,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.0,
+        "away_penalty_pts": 3.12,
+        "home_key_out": [
+          {
+            "name": "Amari Williams",
+            "status": "Out",
+            "base_impact": 0.0,
+            "freshness": 1.0,
+            "weighted_impact": 0.0,
+            "note": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Spor"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Ja Morant",
+            "status": "Out",
+            "base_impact": 2.5,
+            "freshness": 1.0,
+            "weighted_impact": 2.5,
+            "note": "Morant (nose) is out for Wednesday's game against the Celtics."
+          },
+          {
+            "name": "Damian Lillard",
+            "status": "Out",
+            "base_impact": 3.33,
+            "freshness": 0.15,
+            "weighted_impact": 0.5,
+            "note": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same c"
+          },
+          {
+            "name": "Shaedon Sharpe",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 13.3,
+        "away_netrtg_10": -5.7,
+        "exp_pace": 101.8,
+        "notes": [
+          "포틀랜드 부상변수(Ja Morant, Damian Lillard)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_SAS@BKN",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "BKN",
+      "away_team": "SAS",
+      "home_ko": "브루클린",
+      "away_ko": "샌안토니오",
+      "home_record": "11-18",
+      "away_record": "25-6",
+      "elo_home": 1391.1,
+      "elo_away": 1704.9,
+      "pred_home_score": 105.5,
+      "pred_away_score": 113.1,
+      "pred_margin_home": -7.5,
+      "pred_total": 218.6,
+      "moneyline": {
+        "home_win_prob": 0.2837,
+        "away_win_prob": 0.7163,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.7163,
+        "tier": "A",
+        "home_ml_decimal": 4.875,
+        "away_ml_decimal": 1.19,
+        "market_home_prob": 0.1962,
+        "edge_pct": -8.8
+      },
+      "spread": {
+        "market_home_spread": 11.0,
+        "pred_home_margin": -7.5,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_line": 11.0,
+        "edge_pts": 3.5,
+        "cover_prob": 0.5926,
+        "tier": "A"
+      },
+      "total": {
+        "market_total_line": 216.5,
+        "pred_total": 218.6,
+        "pick": "OVER",
+        "edge_pts": 2.1,
+        "hit_prob": 0.5442,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.14,
+        "away_penalty_pts": 2.07,
+        "home_key_out": [
+          {
+            "name": "Nolan Traore",
+            "status": "Out",
+            "base_impact": 0.92,
+            "freshness": 0.15,
+            "weighted_impact": 0.14,
+            "note": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "De'Aaron Fox",
+            "status": "Out",
+            "base_impact": 2.74,
+            "freshness": 0.5,
+            "weighted_impact": 1.37,
+            "note": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+          },
+          {
+            "name": "Keldon Johnson",
+            "status": "Out",
+            "base_impact": 1.23,
+            "freshness": 0.5,
+            "weighted_impact": 0.61,
+            "note": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+          },
+          {
+            "name": "Jayden Quaintance",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 3.3,
+        "away_netrtg_10": 7.1,
+        "exp_pace": 100.4,
+        "notes": [
+          "샌안토니오 부상변수(De'Aaron Fox, Keldon Johnson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CHI@MIA",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "MIA",
+      "away_team": "CHI",
+      "home_ko": "마이애미",
+      "away_ko": "시카고",
+      "home_record": "20-9",
+      "away_record": "12-17",
+      "elo_home": 1578.1,
+      "elo_away": 1427.2,
+      "pred_home_score": 120.4,
+      "pred_away_score": 110.5,
+      "pred_margin_home": 9.9,
+      "pred_total": 230.9,
+      "moneyline": {
+        "home_win_prob": 0.7669,
+        "away_win_prob": 0.2331,
+        "pick_team": "MIA",
+        "pick_ko": "마이애미",
+        "pick_prob": 0.7669,
+        "tier": "A",
+        "home_ml_decimal": 1.29,
+        "away_ml_decimal": 3.745,
+        "market_home_prob": 0.7438,
+        "edge_pct": 2.3
+      },
+      "spread": {
+        "market_home_spread": -8.5,
+        "pred_home_margin": 9.9,
+        "pick_team": "MIA",
+        "pick_ko": "마이애미",
+        "pick_line": -8.5,
+        "edge_pts": 1.4,
+        "cover_prob": 0.5381,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 236.5,
+        "pred_total": 230.9,
+        "pick": "UNDER",
+        "edge_pts": 5.6,
+        "hit_prob": 0.6176,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.0,
+        "away_penalty_pts": 2.99,
+        "home_key_out": [],
+        "away_key_out": [
+          {
+            "name": "Jalen Smith",
+            "status": "Out",
+            "base_impact": 1.41,
+            "freshness": 1.0,
+            "weighted_impact": 1.41,
+            "note": "Smith (left calf strain) is out for Wednesday's game against the Heat."
+          },
+          {
+            "name": "Patrick Williams",
+            "status": "Out",
+            "base_impact": 0.88,
+            "freshness": 1.0,
+            "weighted_impact": 0.88,
+            "note": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+          },
+          {
+            "name": "Noa Essengue",
+            "status": "Out",
+            "base_impact": 0.42,
+            "freshness": 1.0,
+            "weighted_impact": 0.42,
+            "note": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 6.1,
+        "away_netrtg_10": -1.4,
+        "exp_pace": 104.0,
+        "notes": [
+          "시카고 부상변수(Jalen Smith, Patrick Williams)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_UTA@NYK",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "NYK",
+      "away_team": "UTA",
+      "home_ko": "뉴욕",
+      "away_ko": "유타",
+      "home_record": "15-14",
+      "away_record": "7-23",
+      "elo_home": 1596.2,
+      "elo_away": 1343.0,
+      "pred_home_score": 117.8,
+      "pred_away_score": 108.9,
+      "pred_margin_home": 8.8,
+      "pred_total": 226.7,
+      "moneyline": {
+        "home_win_prob": 0.7464,
+        "away_win_prob": 0.2536,
+        "pick_team": "NYK",
+        "pick_ko": "뉴욕",
+        "pick_prob": 0.7464,
+        "tier": "A",
+        "home_ml_decimal": 1.31,
+        "away_ml_decimal": 3.555,
+        "market_home_prob": 0.7307,
+        "edge_pct": 1.6
+      },
+      "spread": {
+        "market_home_spread": -8.5,
+        "pred_home_margin": 8.8,
+        "pick_team": "NYK",
+        "pick_ko": "뉴욕",
+        "pick_line": -8.5,
+        "edge_pts": 0.3,
+        "cover_prob": 0.5091,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 226.7,
+        "pick": "OVER",
+        "edge_pts": 0.2,
+        "hit_prob": 0.5035,
+        "tier": "C"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 2.42,
+        "away_penalty_pts": 1.93,
+        "home_key_out": [
+          {
+            "name": "Landry Shamet",
+            "status": "Out",
+            "base_impact": 1.88,
+            "freshness": 1.0,
+            "weighted_impact": 1.88,
+            "note": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz."
+          },
+          {
+            "name": "Miles McBride",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.5,
+            "weighted_impact": 0.3,
+            "note": "McBride (groin) won't play in Wednesday's game against the Jazz."
+          },
+          {
+            "name": "Mohamed Diawara",
+            "status": "Out",
+            "base_impact": 0.19,
+            "freshness": 1.0,
+            "weighted_impact": 0.19,
+            "note": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Darryn Peterson",
+            "status": "Out",
+            "base_impact": 1.87,
+            "freshness": 1.0,
+            "weighted_impact": 1.87,
+            "note": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
+          },
+          {
+            "name": "Josh Green",
+            "status": "Out",
+            "base_impact": 0.4,
+            "freshness": 0.15,
+            "weighted_impact": 0.06,
+            "note": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lak"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 3,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -4.1,
+        "away_netrtg_10": -3.8,
+        "exp_pace": 101.2,
+        "notes": [
+          "뉴욕 부상변수(Landry Shamet, Miles McBride)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_HOU@PHI",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "PHI",
+      "away_team": "HOU",
+      "home_ko": "필라델피아",
+      "away_ko": "휴스턴",
+      "home_record": "19-10",
+      "away_record": "21-8",
+      "elo_home": 1504.7,
+      "elo_away": 1639.3,
+      "pred_home_score": 106.7,
+      "pred_away_score": 115.2,
+      "pred_margin_home": -8.5,
+      "pred_total": 221.9,
+      "moneyline": {
+        "home_win_prob": 0.2838,
+        "away_win_prob": 0.7162,
+        "pick_team": "HOU",
+        "pick_ko": "휴스턴",
+        "pick_prob": 0.7162,
+        "tier": "A",
+        "home_ml_decimal": 2.89,
+        "away_ml_decimal": 1.43,
+        "market_home_prob": 0.331,
+        "edge_pct": 4.7
+      },
+      "spread": {
+        "market_home_spread": 6.0,
+        "pred_home_margin": -8.5,
+        "pick_team": "HOU",
+        "pick_ko": "휴스턴",
+        "pick_line": -6.0,
+        "edge_pts": 2.5,
+        "cover_prob": 0.5665,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 224.5,
+        "pred_total": 221.9,
+        "pick": "UNDER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5539,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 6.28,
+        "away_penalty_pts": 2.92,
+        "home_key_out": [
+          {
+            "name": "Joel Embiid",
+            "status": "Out",
+            "base_impact": 3.26,
+            "freshness": 1.0,
+            "weighted_impact": 3.26,
+            "note": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
+          },
+          {
+            "name": "LeBron James",
+            "status": "Out",
+            "base_impact": 2.93,
+            "freshness": 1.0,
+            "weighted_impact": 2.93,
+            "note": "James (back) won't play in Wednesday's game against the Rockets."
+          },
+          {
+            "name": "Ariel Hukporti",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jabari Smith Jr.",
+            "status": "Out",
+            "base_impact": 2.92,
+            "freshness": 1.0,
+            "weighted_impact": 2.92,
+            "note": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 3,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -8.1,
+        "away_netrtg_10": 9.7,
+        "exp_pace": 98.8,
+        "notes": [
+          "필라델피아 부상변수(Joel Embiid, LeBron James)",
+          "휴스턴 부상변수(Jabari Smith Jr.)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_TOR@MEM",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "MEM",
+      "away_team": "TOR",
+      "home_ko": "멤피스",
+      "away_ko": "토론토",
+      "home_record": "20-11",
+      "away_record": "12-17",
+      "elo_home": 1506.2,
+      "elo_away": 1482.5,
+      "pred_home_score": 112.1,
+      "pred_away_score": 103.7,
+      "pred_margin_home": 8.4,
+      "pred_total": 215.9,
+      "moneyline": {
+        "home_win_prob": 0.724,
+        "away_win_prob": 0.276,
+        "pick_team": "MEM",
+        "pick_ko": "멤피스",
+        "pick_prob": 0.724,
+        "tier": "A",
+        "home_ml_decimal": 1.4,
+        "away_ml_decimal": 3.05,
+        "market_home_prob": 0.6854,
+        "edge_pct": 3.9
+      },
+      "spread": {
+        "market_home_spread": -6.5,
+        "pred_home_margin": 8.4,
+        "pick_team": "MEM",
+        "pick_ko": "멤피스",
+        "pick_line": -6.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.551,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 218.5,
+        "pred_total": 215.9,
+        "pick": "UNDER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5549,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (31 books)",
+      "injuries": {
+        "home_penalty_pts": 3.07,
+        "away_penalty_pts": 6.9,
+        "home_key_out": [
+          {
+            "name": "Ty Jerome",
+            "status": "Out",
+            "base_impact": 3.12,
+            "freshness": 0.5,
+            "weighted_impact": 1.56,
+            "note": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
+          },
+          {
+            "name": "Cedric Coward",
+            "status": "Day-To-Day",
+            "base_impact": 2.98,
+            "freshness": 1.0,
+            "weighted_impact": 0.89,
+            "note": "Coward (neck) is questionable for Wednesday's game against the Raptors."
+          },
+          {
+            "name": "Jaylen Wells",
+            "status": "Day-To-Day",
+            "base_impact": 1.31,
+            "freshness": 1.0,
+            "weighted_impact": 0.39,
+            "note": "Wells (neck) is now questionable for Wednesday's game against Toronto."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Scottie Barnes",
+            "status": "Out",
+            "base_impact": 4.65,
+            "freshness": 1.0,
+            "weighted_impact": 4.65,
+            "note": "Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, "
+          },
+          {
+            "name": "Jakob Poeltl",
+            "status": "Out",
+            "base_impact": 1.46,
+            "freshness": 1.0,
+            "weighted_impact": 1.46,
+            "note": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official sit"
+          },
+          {
+            "name": "Kawhi Leonard",
+            "status": "Out",
+            "base_impact": 2.79,
+            "freshness": 0.15,
+            "weighted_impact": 0.42,
+            "note": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swel"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": 0.1,
+        "away_netrtg_10": -3.2,
+        "exp_pace": 99.7,
+        "notes": [
+          "토론토 백투백(피로)",
+          "멤피스 부상변수(Ty Jerome, Cedric Coward)",
+          "토론토 부상변수(Scottie Barnes, Jakob Poeltl)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_MIN@MIL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "MIL",
+      "away_team": "MIN",
+      "home_ko": "밀워키",
+      "away_ko": "미네소타",
+      "home_record": "5-26",
+      "away_record": "20-10",
+      "elo_home": 1307.6,
+      "elo_away": 1591.4,
+      "pred_home_score": 109.9,
+      "pred_away_score": 119.6,
+      "pred_margin_home": -9.6,
+      "pred_total": 229.5,
+      "moneyline": {
+        "home_win_prob": 0.2317,
+        "away_win_prob": 0.7683,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.7683,
+        "tier": "A",
+        "home_ml_decimal": 4.945,
+        "away_ml_decimal": 1.18,
+        "market_home_prob": 0.1927,
+        "edge_pct": -3.9
+      },
+      "spread": {
+        "market_home_spread": 11.5,
+        "pred_home_margin": -9.6,
+        "pick_team": "MIL",
+        "pick_ko": "밀워키",
+        "pick_line": 11.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.5498,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 227.0,
+        "pred_total": 229.5,
+        "pick": "OVER",
+        "edge_pts": 2.5,
+        "hit_prob": 0.5518,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.06,
+        "away_penalty_pts": 3.66,
+        "home_key_out": [
+          {
+            "name": "Tyler Herro",
+            "status": "Out",
+            "base_impact": 2.09,
+            "freshness": 1.0,
+            "weighted_impact": 2.09,
+            "note": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+          },
+          {
+            "name": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "base_impact": 1.33,
+            "freshness": 0.5,
+            "weighted_impact": 0.67,
+            "note": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
+          },
+          {
+            "name": "Myles Turner",
+            "status": "Out",
+            "base_impact": 0.75,
+            "freshness": 0.15,
+            "weighted_impact": 0.11,
+            "note": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com dur"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Terrence Shannon Jr.",
+            "status": "Out",
+            "base_impact": 1.54,
+            "freshness": 1.0,
+            "weighted_impact": 1.54,
+            "note": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injur"
+          },
+          {
+            "name": "Anthony Edwards",
+            "status": "Out",
+            "base_impact": 5.75,
+            "freshness": 0.15,
+            "weighted_impact": 0.86,
+            "note": "Edwards (knee) has been ruled out for Monday's game against the Suns."
+          },
+          {
+            "name": "Joan Beringer",
+            "status": "Out",
+            "base_impact": 0.84,
+            "freshness": 1.0,
+            "weighted_impact": 0.84,
+            "note": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -11.3,
+        "away_netrtg_10": 1.8,
+        "exp_pace": 101.3,
+        "notes": [
+          "밀워키 부상변수(Tyler Herro, Jaime Jaquez Jr.)",
+          "미네소타 부상변수(Terrence Shannon Jr., Anthony Edwards)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_OKC@NOP",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "NOP",
+      "away_team": "OKC",
+      "home_ko": "뉴올리언스",
+      "away_ko": "오클라호마시티",
+      "home_record": "8-23",
+      "away_record": "15-14",
+      "elo_home": 1331.1,
+      "elo_away": 1566.8,
+      "pred_home_score": 110.0,
+      "pred_away_score": 112.7,
+      "pred_margin_home": -2.7,
+      "pred_total": 222.7,
+      "moneyline": {
+        "home_win_prob": 0.3872,
+        "away_win_prob": 0.6128,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.6128,
+        "tier": "B",
+        "home_ml_decimal": 2.15,
+        "away_ml_decimal": 1.72,
+        "market_home_prob": 0.4444,
+        "edge_pct": 5.7
+      },
+      "spread": {
+        "market_home_spread": 2.0,
+        "pred_home_margin": -2.7,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_line": -2.0,
+        "edge_pts": 0.7,
+        "cover_prob": 0.5199,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 222.7,
+        "pick": "UNDER",
+        "edge_pts": 3.8,
+        "hit_prob": 0.5808,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.33,
+        "away_penalty_pts": 5.03,
+        "home_key_out": [
+          {
+            "name": "Zion Williamson",
+            "status": "Out",
+            "base_impact": 3.27,
+            "freshness": 1.0,
+            "weighted_impact": 3.27,
+            "note": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
+          },
+          {
+            "name": "Karlo Matkovic",
+            "status": "Out",
+            "base_impact": 0.34,
+            "freshness": 0.15,
+            "weighted_impact": 0.05,
+            "note": "Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder."
+          },
+          {
+            "name": "Bennedict Mathurin",
+            "status": "Out",
+            "base_impact": 0.1,
+            "freshness": 0.15,
+            "weighted_impact": 0.01,
+            "note": "Mathurin (foot) won't play in Sunday's game versus San Antonio."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Ajay Mitchell",
+            "status": "Out",
+            "base_impact": 2.48,
+            "freshness": 1.0,
+            "weighted_impact": 2.48,
+            "note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the seas"
+          },
+          {
+            "name": "Alex Caruso",
+            "status": "Out",
+            "base_impact": 1.49,
+            "freshness": 1.0,
+            "weighted_impact": 1.49,
+            "note": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
+          },
+          {
+            "name": "Jalen Williams",
+            "status": "Out",
+            "base_impact": 2.24,
+            "freshness": 0.15,
+            "weighted_impact": 0.34,
+            "note": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -3.6,
+        "away_netrtg_10": 1.2,
+        "exp_pace": 99.9,
+        "notes": [
+          "오클라호마시티 백투백(피로)",
+          "뉴올리언스 부상변수(Zion Williamson, Karlo Matkovic)",
+          "오클라호마시티 부상변수(Ajay Mitchell, Alex Caruso)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_IND@PHX",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 11:00 KST",
+      "tipoff_utc": "2026-12-24T02:00Z",
+      "home_team": "PHX",
+      "away_team": "IND",
+      "home_ko": "피닉스",
+      "away_ko": "인디애나",
+      "home_record": "15-14",
+      "away_record": "12-17",
+      "elo_home": 1532.2,
+      "elo_away": 1461.7,
+      "pred_home_score": 113.1,
+      "pred_away_score": 110.6,
+      "pred_margin_home": 2.5,
+      "pred_total": 223.7,
+      "moneyline": {
+        "home_win_prob": 0.5737,
+        "away_win_prob": 0.4263,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5737,
+        "tier": "C",
+        "home_ml_decimal": 1.8,
+        "away_ml_decimal": 2.05,
+        "market_home_prob": 0.5325,
+        "edge_pct": 4.1
+      },
+      "spread": {
+        "market_home_spread": -1.5,
+        "pred_home_margin": 2.5,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_line": -1.5,
+        "edge_pts": 1.0,
+        "cover_prob": 0.5268,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 224.0,
+        "pred_total": 223.7,
+        "pick": "UNDER",
+        "edge_pts": 0.3,
+        "hit_prob": 0.5059,
+        "tier": "C"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 4.13,
+        "away_penalty_pts": 4.89,
+        "home_key_out": [
+          {
+            "name": "Dillon Brooks",
+            "status": "Out",
+            "base_impact": 1.83,
+            "freshness": 1.0,
+            "weighted_impact": 1.83,
+            "note": "Brooks (knee) has been ruled out for Wednesday's game against the Pacers."
+          },
+          {
+            "name": "Collin Gillespie",
+            "status": "Out",
+            "base_impact": 1.53,
+            "freshness": 1.0,
+            "weighted_impact": 1.53,
+            "note": "Gillespie (ankle) is questionable for Wednesday's game against the Pacers."
+          },
+          {
+            "name": "Miles Bridges",
+            "status": "Day-To-Day",
+            "base_impact": 2.12,
+            "freshness": 1.0,
+            "weighted_impact": 0.64,
+            "note": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Tyrese Haliburton",
+            "status": "Out",
+            "base_impact": 3.1,
+            "freshness": 1.0,
+            "weighted_impact": 3.1,
+            "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
+          },
+          {
+            "name": "Quenton Jackson",
+            "status": "Out",
+            "base_impact": 1.02,
+            "freshness": 0.5,
+            "weighted_impact": 0.51,
+            "note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
+          },
+          {
+            "name": "Kelly Oubre Jr.",
+            "status": "Day-To-Day",
+            "base_impact": 1.58,
+            "freshness": 1.0,
+            "weighted_impact": 0.47,
+            "note": "Oubre (illness) is questionable for Wednesday's game against the Suns."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 1.2,
+        "away_netrtg_10": 8.6,
+        "exp_pace": 99.6,
+        "notes": [
+          "피닉스 부상변수(Dillon Brooks, Collin Gillespie)",
+          "인디애나 부상변수(Tyrese Haliburton, Quenton Jackson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_DEN@LAL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:00 KST",
+      "tipoff_utc": "2026-12-24T03:00Z",
+      "home_team": "LAL",
+      "away_team": "DEN",
+      "home_ko": "LA 레이커스",
+      "away_ko": "덴버",
+      "home_record": "23-6",
+      "away_record": "15-12",
+      "elo_home": 1641.1,
+      "elo_away": 1540.2,
+      "pred_home_score": 117.0,
+      "pred_away_score": 111.6,
+      "pred_margin_home": 5.4,
+      "pred_total": 228.6,
+      "moneyline": {
+        "home_win_prob": 0.6502,
+        "away_win_prob": 0.3498,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.6502,
+        "tier": "B",
+        "home_ml_decimal": 1.62,
+        "away_ml_decimal": 2.35,
+        "market_home_prob": 0.5919,
+        "edge_pct": 5.8
+      },
+      "spread": {
+        "market_home_spread": -3.5,
+        "pred_home_margin": 5.4,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_line": -3.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.5508,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 233.5,
+        "pred_total": 228.6,
+        "pick": "UNDER",
+        "edge_pts": 4.9,
+        "hit_prob": 0.602,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.04,
+        "away_penalty_pts": 0.52,
+        "home_key_out": [
+          {
+            "name": "Adou Thiero",
+            "status": "Day-To-Day",
+            "base_impact": 0.14,
+            "freshness": 1.0,
+            "weighted_impact": 0.04,
+            "note": "Thiero (face) is questionable for Wednesday's game versus the Nuggets."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Trevon Brazile",
+            "status": "Out",
+            "base_impact": 0.52,
+            "freshness": 1.0,
+            "weighted_impact": 0.52,
+            "note": "Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 4.7,
+        "away_netrtg_10": -0.9,
+        "exp_pace": 102.0,
+        "notes": []
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_DAL@SAC",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:00 KST",
+      "tipoff_utc": "2026-12-24T03:00Z",
+      "home_team": "SAC",
+      "away_team": "DAL",
+      "home_ko": "새크라멘토",
+      "away_ko": "댈러스",
+      "home_record": "4-24",
+      "away_record": "17-11",
+      "elo_home": 1288.6,
+      "elo_away": 1519.5,
+      "pred_home_score": 109.6,
+      "pred_away_score": 115.8,
+      "pred_margin_home": -6.3,
+      "pred_total": 225.4,
+      "moneyline": {
+        "home_win_prob": 0.2959,
+        "away_win_prob": 0.7041,
+        "pick_team": "DAL",
+        "pick_ko": "댈러스",
+        "pick_prob": 0.7041,
+        "tier": "A",
+        "home_ml_decimal": 3.205,
+        "away_ml_decimal": 1.365,
+        "market_home_prob": 0.2987,
+        "edge_pct": 0.3
+      },
+      "spread": {
+        "market_home_spread": 7.0,
+        "pred_home_margin": -6.3,
+        "pick_team": "SAC",
+        "pick_ko": "새크라멘토",
+        "pick_line": 7.0,
+        "edge_pts": 0.7,
+        "cover_prob": 0.5197,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 227.5,
+        "pred_total": 225.4,
+        "pick": "UNDER",
+        "edge_pts": 2.1,
+        "hit_prob": 0.5447,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 1.25,
+        "away_penalty_pts": 5.51,
+        "home_key_out": [
+          {
+            "name": "Keegan Murray",
+            "status": "Out",
+            "base_impact": 0.9,
+            "freshness": 1.0,
+            "weighted_impact": 0.9,
+            "note": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks."
+          },
+          {
+            "name": "Leaky Black",
+            "status": "Out",
+            "base_impact": 0.26,
+            "freshness": 1.0,
+            "weighted_impact": 0.26,
+            "note": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+          },
+          {
+            "name": "Ben Simmons",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento r"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Kyrie Irving",
+            "status": "Out",
+            "base_impact": 3.0,
+            "freshness": 1.0,
+            "weighted_impact": 3.0,
+            "note": "Head coach Dusty May said Monday that Irving (knee) won't play in either leg of Dallas' upcoming back-to-back set Tuesda"
+          },
+          {
+            "name": "P.J. Washington",
+            "status": "Out",
+            "base_impact": 2.01,
+            "freshness": 1.0,
+            "weighted_impact": 2.01,
+            "note": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
+          },
+          {
+            "name": "Naji Marshall",
+            "status": "Day-To-Day",
+            "base_impact": 0.99,
+            "freshness": 1.0,
+            "weighted_impact": 0.3,
+            "note": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -10.5,
+        "away_netrtg_10": 4.7,
+        "exp_pace": 100.7,
+        "notes": [
+          "댈러스 백투백(피로)",
+          "댈러스 부상변수(Kyrie Irving, P.J. Washington)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_GSW@LAC",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:30 KST",
+      "tipoff_utc": "2026-12-24T03:30Z",
+      "home_team": "LAC",
+      "away_team": "GSW",
+      "home_ko": "LA 클리퍼스",
+      "away_ko": "골든스테이트",
+      "home_record": "5-23",
+      "away_record": "15-14",
+      "elo_home": 1370.8,
+      "elo_away": 1464.9,
+      "pred_home_score": 112.7,
+      "pred_away_score": 114.0,
+      "pred_margin_home": -1.3,
+      "pred_total": 226.8,
+      "moneyline": {
+        "home_win_prob": 0.4419,
+        "away_win_prob": 0.5581,
+        "pick_team": "GSW",
+        "pick_ko": "골든스테이트",
+        "pick_prob": 0.5581,
+        "tier": "C",
+        "home_ml_decimal": 2.535,
+        "away_ml_decimal": 1.545,
+        "market_home_prob": 0.3787,
+        "edge_pct": -6.3
+      },
+      "spread": {
+        "market_home_spread": 4.5,
+        "pred_home_margin": -1.3,
+        "pick_team": "LAC",
+        "pick_ko": "LA 클리퍼스",
+        "pick_line": 4.5,
+        "edge_pts": 3.2,
+        "cover_prob": 0.5849,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 229.0,
+        "pred_total": 226.8,
+        "pick": "UNDER",
+        "edge_pts": 2.2,
+        "hit_prob": 0.547,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 1.55,
+        "away_penalty_pts": 3.53,
+        "home_key_out": [
+          {
+            "name": "Keaton Wagler",
+            "status": "Out",
+            "base_impact": 0.83,
+            "freshness": 1.0,
+            "weighted_impact": 0.83,
+            "note": "Wagler (groin) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
+          },
+          {
+            "name": "Isaiah Jackson",
+            "status": "Out",
+            "base_impact": 0.54,
+            "freshness": 1.0,
+            "weighted_impact": 0.54,
+            "note": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
+          },
+          {
+            "name": "Bradley Beal",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Stephen Curry",
+            "status": "Day-To-Day",
+            "base_impact": 4.02,
+            "freshness": 1.0,
+            "weighted_impact": 1.21,
+            "note": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers."
+          },
+          {
+            "name": "De'Anthony Melton",
+            "status": "Out",
+            "base_impact": 1.13,
+            "freshness": 1.0,
+            "weighted_impact": 1.13,
+            "note": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
+          },
+          {
+            "name": "Draymond Green",
+            "status": "Out",
+            "base_impact": 0.66,
+            "freshness": 1.0,
+            "weighted_impact": 0.66,
+            "note": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -9.1,
+        "away_netrtg_10": 0.6,
+        "exp_pace": 101.5,
+        "notes": [
+          "골든스테이트 백투백(피로)",
+          "골든스테이트 부상변수(Stephen Curry, De'Anthony Melton)"
+        ]
+      },
+      "result": null
+    }
+  ],
+  "recent_history": [
+    {
+      "game_key": "20261223_GSW@LAC",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:30 KST",
+      "tipoff_utc": "2026-12-24T03:30Z",
+      "home_team": "LAC",
+      "away_team": "GSW",
+      "home_ko": "LA 클리퍼스",
+      "away_ko": "골든스테이트",
+      "home_record": "5-23",
+      "away_record": "15-14",
+      "elo_home": 1370.8,
+      "elo_away": 1464.9,
+      "pred_home_score": 112.7,
+      "pred_away_score": 114.0,
+      "pred_margin_home": -1.3,
+      "pred_total": 226.8,
+      "moneyline": {
+        "home_win_prob": 0.4419,
+        "away_win_prob": 0.5581,
+        "pick_team": "GSW",
+        "pick_ko": "골든스테이트",
+        "pick_prob": 0.5581,
+        "tier": "C",
+        "home_ml_decimal": 2.535,
+        "away_ml_decimal": 1.545,
+        "market_home_prob": 0.3787,
+        "edge_pct": -6.3
+      },
+      "spread": {
+        "market_home_spread": 4.5,
+        "pred_home_margin": -1.3,
+        "pick_team": "LAC",
+        "pick_ko": "LA 클리퍼스",
+        "pick_line": 4.5,
+        "edge_pts": 3.2,
+        "cover_prob": 0.5849,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 229.0,
+        "pred_total": 226.8,
+        "pick": "UNDER",
+        "edge_pts": 2.2,
+        "hit_prob": 0.547,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 1.55,
+        "away_penalty_pts": 3.53,
+        "home_key_out": [
+          {
+            "name": "Keaton Wagler",
+            "status": "Out",
+            "base_impact": 0.83,
+            "freshness": 1.0,
+            "weighted_impact": 0.83,
+            "note": "Wagler (groin) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
+          },
+          {
+            "name": "Isaiah Jackson",
+            "status": "Out",
+            "base_impact": 0.54,
+            "freshness": 1.0,
+            "weighted_impact": 0.54,
+            "note": "Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
+          },
+          {
+            "name": "Bradley Beal",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Stephen Curry",
+            "status": "Day-To-Day",
+            "base_impact": 4.02,
+            "freshness": 1.0,
+            "weighted_impact": 1.21,
+            "note": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers."
+          },
+          {
+            "name": "De'Anthony Melton",
+            "status": "Out",
+            "base_impact": 1.13,
+            "freshness": 1.0,
+            "weighted_impact": 1.13,
+            "note": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
+          },
+          {
+            "name": "Draymond Green",
+            "status": "Out",
+            "base_impact": 0.66,
+            "freshness": 1.0,
+            "weighted_impact": 0.66,
+            "note": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -9.1,
+        "away_netrtg_10": 0.6,
+        "exp_pace": 101.5,
+        "notes": [
+          "골든스테이트 백투백(피로)",
+          "골든스테이트 부상변수(Stephen Curry, De'Anthony Melton)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_DEN@LAL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:00 KST",
+      "tipoff_utc": "2026-12-24T03:00Z",
+      "home_team": "LAL",
+      "away_team": "DEN",
+      "home_ko": "LA 레이커스",
+      "away_ko": "덴버",
+      "home_record": "23-6",
+      "away_record": "15-12",
+      "elo_home": 1641.1,
+      "elo_away": 1540.2,
+      "pred_home_score": 117.0,
+      "pred_away_score": 111.6,
+      "pred_margin_home": 5.4,
+      "pred_total": 228.6,
+      "moneyline": {
+        "home_win_prob": 0.6502,
+        "away_win_prob": 0.3498,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.6502,
+        "tier": "B",
+        "home_ml_decimal": 1.62,
+        "away_ml_decimal": 2.35,
+        "market_home_prob": 0.5919,
+        "edge_pct": 5.8
+      },
+      "spread": {
+        "market_home_spread": -3.5,
+        "pred_home_margin": 5.4,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_line": -3.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.5508,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 233.5,
+        "pred_total": 228.6,
+        "pick": "UNDER",
+        "edge_pts": 4.9,
+        "hit_prob": 0.602,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.04,
+        "away_penalty_pts": 0.52,
+        "home_key_out": [
+          {
+            "name": "Adou Thiero",
+            "status": "Day-To-Day",
+            "base_impact": 0.14,
+            "freshness": 1.0,
+            "weighted_impact": 0.04,
+            "note": "Thiero (face) is questionable for Wednesday's game versus the Nuggets."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Trevon Brazile",
+            "status": "Out",
+            "base_impact": 0.52,
+            "freshness": 1.0,
+            "weighted_impact": 0.52,
+            "note": "Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 4.7,
+        "away_netrtg_10": -0.9,
+        "exp_pace": 102.0,
+        "notes": []
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_DAL@SAC",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 12:00 KST",
+      "tipoff_utc": "2026-12-24T03:00Z",
+      "home_team": "SAC",
+      "away_team": "DAL",
+      "home_ko": "새크라멘토",
+      "away_ko": "댈러스",
+      "home_record": "4-24",
+      "away_record": "17-11",
+      "elo_home": 1288.6,
+      "elo_away": 1519.5,
+      "pred_home_score": 109.6,
+      "pred_away_score": 115.8,
+      "pred_margin_home": -6.3,
+      "pred_total": 225.4,
+      "moneyline": {
+        "home_win_prob": 0.2959,
+        "away_win_prob": 0.7041,
+        "pick_team": "DAL",
+        "pick_ko": "댈러스",
+        "pick_prob": 0.7041,
+        "tier": "A",
+        "home_ml_decimal": 3.205,
+        "away_ml_decimal": 1.365,
+        "market_home_prob": 0.2987,
+        "edge_pct": 0.3
+      },
+      "spread": {
+        "market_home_spread": 7.0,
+        "pred_home_margin": -6.3,
+        "pick_team": "SAC",
+        "pick_ko": "새크라멘토",
+        "pick_line": 7.0,
+        "edge_pts": 0.7,
+        "cover_prob": 0.5197,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 227.5,
+        "pred_total": 225.4,
+        "pick": "UNDER",
+        "edge_pts": 2.1,
+        "hit_prob": 0.5447,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 1.25,
+        "away_penalty_pts": 5.51,
+        "home_key_out": [
+          {
+            "name": "Keegan Murray",
+            "status": "Out",
+            "base_impact": 0.9,
+            "freshness": 1.0,
+            "weighted_impact": 0.9,
+            "note": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks."
+          },
+          {
+            "name": "Leaky Black",
+            "status": "Out",
+            "base_impact": 0.26,
+            "freshness": 1.0,
+            "weighted_impact": 0.26,
+            "note": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+          },
+          {
+            "name": "Ben Simmons",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento r"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Kyrie Irving",
+            "status": "Out",
+            "base_impact": 3.0,
+            "freshness": 1.0,
+            "weighted_impact": 3.0,
+            "note": "Head coach Dusty May said Monday that Irving (knee) won't play in either leg of Dallas' upcoming back-to-back set Tuesda"
+          },
+          {
+            "name": "P.J. Washington",
+            "status": "Out",
+            "base_impact": 2.01,
+            "freshness": 1.0,
+            "weighted_impact": 2.01,
+            "note": "Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
+          },
+          {
+            "name": "Naji Marshall",
+            "status": "Day-To-Day",
+            "base_impact": 0.99,
+            "freshness": 1.0,
+            "weighted_impact": 0.3,
+            "note": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -10.5,
+        "away_netrtg_10": 4.7,
+        "exp_pace": 100.7,
+        "notes": [
+          "댈러스 백투백(피로)",
+          "댈러스 부상변수(Kyrie Irving, P.J. Washington)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_IND@PHX",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 11:00 KST",
+      "tipoff_utc": "2026-12-24T02:00Z",
+      "home_team": "PHX",
+      "away_team": "IND",
+      "home_ko": "피닉스",
+      "away_ko": "인디애나",
+      "home_record": "15-14",
+      "away_record": "12-17",
+      "elo_home": 1532.2,
+      "elo_away": 1461.7,
+      "pred_home_score": 113.1,
+      "pred_away_score": 110.6,
+      "pred_margin_home": 2.5,
+      "pred_total": 223.7,
+      "moneyline": {
+        "home_win_prob": 0.5737,
+        "away_win_prob": 0.4263,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5737,
+        "tier": "C",
+        "home_ml_decimal": 1.8,
+        "away_ml_decimal": 2.05,
+        "market_home_prob": 0.5325,
+        "edge_pct": 4.1
+      },
+      "spread": {
+        "market_home_spread": -1.5,
+        "pred_home_margin": 2.5,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_line": -1.5,
+        "edge_pts": 1.0,
+        "cover_prob": 0.5268,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 224.0,
+        "pred_total": 223.7,
+        "pick": "UNDER",
+        "edge_pts": 0.3,
+        "hit_prob": 0.5059,
+        "tier": "C"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 4.13,
+        "away_penalty_pts": 4.89,
+        "home_key_out": [
+          {
+            "name": "Dillon Brooks",
+            "status": "Out",
+            "base_impact": 1.83,
+            "freshness": 1.0,
+            "weighted_impact": 1.83,
+            "note": "Brooks (knee) has been ruled out for Wednesday's game against the Pacers."
+          },
+          {
+            "name": "Collin Gillespie",
+            "status": "Out",
+            "base_impact": 1.53,
+            "freshness": 1.0,
+            "weighted_impact": 1.53,
+            "note": "Gillespie (ankle) is questionable for Wednesday's game against the Pacers."
+          },
+          {
+            "name": "Miles Bridges",
+            "status": "Day-To-Day",
+            "base_impact": 2.12,
+            "freshness": 1.0,
+            "weighted_impact": 0.64,
+            "note": "Bridges (foot/ankle) is listed as questionable for Wednesday's game versus Indiana."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Tyrese Haliburton",
+            "status": "Out",
+            "base_impact": 3.1,
+            "freshness": 1.0,
+            "weighted_impact": 3.1,
+            "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
+          },
+          {
+            "name": "Quenton Jackson",
+            "status": "Out",
+            "base_impact": 1.02,
+            "freshness": 0.5,
+            "weighted_impact": 0.51,
+            "note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
+          },
+          {
+            "name": "Kelly Oubre Jr.",
+            "status": "Day-To-Day",
+            "base_impact": 1.58,
+            "freshness": 1.0,
+            "weighted_impact": 0.47,
+            "note": "Oubre (illness) is questionable for Wednesday's game against the Suns."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 1.2,
+        "away_netrtg_10": 8.6,
+        "exp_pace": 99.6,
+        "notes": [
+          "피닉스 부상변수(Dillon Brooks, Collin Gillespie)",
+          "인디애나 부상변수(Tyrese Haliburton, Quenton Jackson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_TOR@MEM",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "MEM",
+      "away_team": "TOR",
+      "home_ko": "멤피스",
+      "away_ko": "토론토",
+      "home_record": "20-11",
+      "away_record": "12-17",
+      "elo_home": 1506.2,
+      "elo_away": 1482.5,
+      "pred_home_score": 112.1,
+      "pred_away_score": 103.7,
+      "pred_margin_home": 8.4,
+      "pred_total": 215.9,
+      "moneyline": {
+        "home_win_prob": 0.724,
+        "away_win_prob": 0.276,
+        "pick_team": "MEM",
+        "pick_ko": "멤피스",
+        "pick_prob": 0.724,
+        "tier": "A",
+        "home_ml_decimal": 1.4,
+        "away_ml_decimal": 3.05,
+        "market_home_prob": 0.6854,
+        "edge_pct": 3.9
+      },
+      "spread": {
+        "market_home_spread": -6.5,
+        "pred_home_margin": 8.4,
+        "pick_team": "MEM",
+        "pick_ko": "멤피스",
+        "pick_line": -6.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.551,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 218.5,
+        "pred_total": 215.9,
+        "pick": "UNDER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5549,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (31 books)",
+      "injuries": {
+        "home_penalty_pts": 3.07,
+        "away_penalty_pts": 6.9,
+        "home_key_out": [
+          {
+            "name": "Ty Jerome",
+            "status": "Out",
+            "base_impact": 3.12,
+            "freshness": 0.5,
+            "weighted_impact": 1.56,
+            "note": "Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
+          },
+          {
+            "name": "Cedric Coward",
+            "status": "Day-To-Day",
+            "base_impact": 2.98,
+            "freshness": 1.0,
+            "weighted_impact": 0.89,
+            "note": "Coward (neck) is questionable for Wednesday's game against the Raptors."
+          },
+          {
+            "name": "Jaylen Wells",
+            "status": "Day-To-Day",
+            "base_impact": 1.31,
+            "freshness": 1.0,
+            "weighted_impact": 0.39,
+            "note": "Wells (neck) is now questionable for Wednesday's game against Toronto."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Scottie Barnes",
+            "status": "Out",
+            "base_impact": 4.65,
+            "freshness": 1.0,
+            "weighted_impact": 4.65,
+            "note": "Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, "
+          },
+          {
+            "name": "Jakob Poeltl",
+            "status": "Out",
+            "base_impact": 1.46,
+            "freshness": 1.0,
+            "weighted_impact": 1.46,
+            "note": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official sit"
+          },
+          {
+            "name": "Kawhi Leonard",
+            "status": "Out",
+            "base_impact": 2.79,
+            "freshness": 0.15,
+            "weighted_impact": 0.42,
+            "note": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swel"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": 0.1,
+        "away_netrtg_10": -3.2,
+        "exp_pace": 99.7,
+        "notes": [
+          "토론토 백투백(피로)",
+          "멤피스 부상변수(Ty Jerome, Cedric Coward)",
+          "토론토 부상변수(Scottie Barnes, Jakob Poeltl)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_MIN@MIL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "MIL",
+      "away_team": "MIN",
+      "home_ko": "밀워키",
+      "away_ko": "미네소타",
+      "home_record": "5-26",
+      "away_record": "20-10",
+      "elo_home": 1307.6,
+      "elo_away": 1591.4,
+      "pred_home_score": 109.9,
+      "pred_away_score": 119.6,
+      "pred_margin_home": -9.6,
+      "pred_total": 229.5,
+      "moneyline": {
+        "home_win_prob": 0.2317,
+        "away_win_prob": 0.7683,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.7683,
+        "tier": "A",
+        "home_ml_decimal": 4.945,
+        "away_ml_decimal": 1.18,
+        "market_home_prob": 0.1927,
+        "edge_pct": -3.9
+      },
+      "spread": {
+        "market_home_spread": 11.5,
+        "pred_home_margin": -9.6,
+        "pick_team": "MIL",
+        "pick_ko": "밀워키",
+        "pick_line": 11.5,
+        "edge_pts": 1.9,
+        "cover_prob": 0.5498,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 227.0,
+        "pred_total": 229.5,
+        "pick": "OVER",
+        "edge_pts": 2.5,
+        "hit_prob": 0.5518,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.06,
+        "away_penalty_pts": 3.66,
+        "home_key_out": [
+          {
+            "name": "Tyler Herro",
+            "status": "Out",
+            "base_impact": 2.09,
+            "freshness": 1.0,
+            "weighted_impact": 2.09,
+            "note": "Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+          },
+          {
+            "name": "Jaime Jaquez Jr.",
+            "status": "Out",
+            "base_impact": 1.33,
+            "freshness": 0.5,
+            "weighted_impact": 0.67,
+            "note": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
+          },
+          {
+            "name": "Myles Turner",
+            "status": "Out",
+            "base_impact": 0.75,
+            "freshness": 0.15,
+            "weighted_impact": 0.11,
+            "note": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com dur"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Terrence Shannon Jr.",
+            "status": "Out",
+            "base_impact": 1.54,
+            "freshness": 1.0,
+            "weighted_impact": 1.54,
+            "note": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injur"
+          },
+          {
+            "name": "Anthony Edwards",
+            "status": "Out",
+            "base_impact": 5.75,
+            "freshness": 0.15,
+            "weighted_impact": 0.86,
+            "note": "Edwards (knee) has been ruled out for Monday's game against the Suns."
+          },
+          {
+            "name": "Joan Beringer",
+            "status": "Out",
+            "base_impact": 0.84,
+            "freshness": 1.0,
+            "weighted_impact": 0.84,
+            "note": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -11.3,
+        "away_netrtg_10": 1.8,
+        "exp_pace": 101.3,
+        "notes": [
+          "밀워키 부상변수(Tyler Herro, Jaime Jaquez Jr.)",
+          "미네소타 부상변수(Terrence Shannon Jr., Anthony Edwards)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_OKC@NOP",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 10:00 KST",
+      "tipoff_utc": "2026-12-24T01:00Z",
+      "home_team": "NOP",
+      "away_team": "OKC",
+      "home_ko": "뉴올리언스",
+      "away_ko": "오클라호마시티",
+      "home_record": "8-23",
+      "away_record": "15-14",
+      "elo_home": 1331.1,
+      "elo_away": 1566.8,
+      "pred_home_score": 110.0,
+      "pred_away_score": 112.7,
+      "pred_margin_home": -2.7,
+      "pred_total": 222.7,
+      "moneyline": {
+        "home_win_prob": 0.3872,
+        "away_win_prob": 0.6128,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.6128,
+        "tier": "B",
+        "home_ml_decimal": 2.15,
+        "away_ml_decimal": 1.72,
+        "market_home_prob": 0.4444,
+        "edge_pct": 5.7
+      },
+      "spread": {
+        "market_home_spread": 2.0,
+        "pred_home_margin": -2.7,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_line": -2.0,
+        "edge_pts": 0.7,
+        "cover_prob": 0.5199,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 222.7,
+        "pick": "UNDER",
+        "edge_pts": 3.8,
+        "hit_prob": 0.5808,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.33,
+        "away_penalty_pts": 5.03,
+        "home_key_out": [
+          {
+            "name": "Zion Williamson",
+            "status": "Out",
+            "base_impact": 3.27,
+            "freshness": 1.0,
+            "weighted_impact": 3.27,
+            "note": "Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
+          },
+          {
+            "name": "Karlo Matkovic",
+            "status": "Out",
+            "base_impact": 0.34,
+            "freshness": 0.15,
+            "weighted_impact": 0.05,
+            "note": "Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder."
+          },
+          {
+            "name": "Bennedict Mathurin",
+            "status": "Out",
+            "base_impact": 0.1,
+            "freshness": 0.15,
+            "weighted_impact": 0.01,
+            "note": "Mathurin (foot) won't play in Sunday's game versus San Antonio."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Ajay Mitchell",
+            "status": "Out",
+            "base_impact": 2.48,
+            "freshness": 1.0,
+            "weighted_impact": 2.48,
+            "note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the seas"
+          },
+          {
+            "name": "Alex Caruso",
+            "status": "Out",
+            "base_impact": 1.49,
+            "freshness": 1.0,
+            "weighted_impact": 1.49,
+            "note": "Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
+          },
+          {
+            "name": "Jalen Williams",
+            "status": "Out",
+            "base_impact": 2.24,
+            "freshness": 0.15,
+            "weighted_impact": 0.34,
+            "note": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": -3.6,
+        "away_netrtg_10": 1.2,
+        "exp_pace": 99.9,
+        "notes": [
+          "오클라호마시티 백투백(피로)",
+          "뉴올리언스 부상변수(Zion Williamson, Karlo Matkovic)",
+          "오클라호마시티 부상변수(Ajay Mitchell, Alex Caruso)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_POR@BOS",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "BOS",
+      "away_team": "POR",
+      "home_ko": "보스턴",
+      "away_ko": "포틀랜드",
+      "home_record": "21-8",
+      "away_record": "17-12",
+      "elo_home": 1685.3,
+      "elo_away": 1523.0,
+      "pred_home_score": 116.7,
+      "pred_away_score": 104.7,
+      "pred_margin_home": 12.0,
+      "pred_total": 221.4,
+      "moneyline": {
+        "home_win_prob": 0.8183,
+        "away_win_prob": 0.1817,
+        "pick_team": "BOS",
+        "pick_ko": "보스턴",
+        "pick_prob": 0.8183,
+        "tier": "A",
+        "home_ml_decimal": 1.22,
+        "away_ml_decimal": 4.57,
+        "market_home_prob": 0.7893,
+        "edge_pct": 2.9
+      },
+      "spread": {
+        "market_home_spread": -10.5,
+        "pred_home_margin": 12.0,
+        "pick_team": "BOS",
+        "pick_ko": "보스턴",
+        "pick_line": -10.5,
+        "edge_pts": 1.5,
+        "cover_prob": 0.5405,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 216.8,
+        "pred_total": 221.4,
+        "pick": "OVER",
+        "edge_pts": 4.6,
+        "hit_prob": 0.5972,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.0,
+        "away_penalty_pts": 3.12,
+        "home_key_out": [
+          {
+            "name": "Amari Williams",
+            "status": "Out",
+            "base_impact": 0.0,
+            "freshness": 1.0,
+            "weighted_impact": 0.0,
+            "note": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Spor"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Ja Morant",
+            "status": "Out",
+            "base_impact": 2.5,
+            "freshness": 1.0,
+            "weighted_impact": 2.5,
+            "note": "Morant (nose) is out for Wednesday's game against the Celtics."
+          },
+          {
+            "name": "Damian Lillard",
+            "status": "Out",
+            "base_impact": 3.33,
+            "freshness": 0.15,
+            "weighted_impact": 0.5,
+            "note": "Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same c"
+          },
+          {
+            "name": "Shaedon Sharpe",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 13.3,
+        "away_netrtg_10": -5.7,
+        "exp_pace": 101.8,
+        "notes": [
+          "포틀랜드 부상변수(Ja Morant, Damian Lillard)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_SAS@BKN",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "BKN",
+      "away_team": "SAS",
+      "home_ko": "브루클린",
+      "away_ko": "샌안토니오",
+      "home_record": "11-18",
+      "away_record": "25-6",
+      "elo_home": 1391.1,
+      "elo_away": 1704.9,
+      "pred_home_score": 105.5,
+      "pred_away_score": 113.1,
+      "pred_margin_home": -7.5,
+      "pred_total": 218.6,
+      "moneyline": {
+        "home_win_prob": 0.2837,
+        "away_win_prob": 0.7163,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.7163,
+        "tier": "A",
+        "home_ml_decimal": 4.875,
+        "away_ml_decimal": 1.19,
+        "market_home_prob": 0.1962,
+        "edge_pct": -8.8
+      },
+      "spread": {
+        "market_home_spread": 11.0,
+        "pred_home_margin": -7.5,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_line": 11.0,
+        "edge_pts": 3.5,
+        "cover_prob": 0.5926,
+        "tier": "A"
+      },
+      "total": {
+        "market_total_line": 216.5,
+        "pred_total": 218.6,
+        "pick": "OVER",
+        "edge_pts": 2.1,
+        "hit_prob": 0.5442,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.14,
+        "away_penalty_pts": 2.07,
+        "home_key_out": [
+          {
+            "name": "Nolan Traore",
+            "status": "Out",
+            "base_impact": 0.92,
+            "freshness": 0.15,
+            "weighted_impact": 0.14,
+            "note": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "De'Aaron Fox",
+            "status": "Out",
+            "base_impact": 2.74,
+            "freshness": 0.5,
+            "weighted_impact": 1.37,
+            "note": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+          },
+          {
+            "name": "Keldon Johnson",
+            "status": "Out",
+            "base_impact": 1.23,
+            "freshness": 0.5,
+            "weighted_impact": 0.61,
+            "note": "Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+          },
+          {
+            "name": "Jayden Quaintance",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 3.3,
+        "away_netrtg_10": 7.1,
+        "exp_pace": 100.4,
+        "notes": [
+          "샌안토니오 부상변수(De'Aaron Fox, Keldon Johnson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CHI@MIA",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "MIA",
+      "away_team": "CHI",
+      "home_ko": "마이애미",
+      "away_ko": "시카고",
+      "home_record": "20-9",
+      "away_record": "12-17",
+      "elo_home": 1578.1,
+      "elo_away": 1427.2,
+      "pred_home_score": 120.4,
+      "pred_away_score": 110.5,
+      "pred_margin_home": 9.9,
+      "pred_total": 230.9,
+      "moneyline": {
+        "home_win_prob": 0.7669,
+        "away_win_prob": 0.2331,
+        "pick_team": "MIA",
+        "pick_ko": "마이애미",
+        "pick_prob": 0.7669,
+        "tier": "A",
+        "home_ml_decimal": 1.29,
+        "away_ml_decimal": 3.745,
+        "market_home_prob": 0.7438,
+        "edge_pct": 2.3
+      },
+      "spread": {
+        "market_home_spread": -8.5,
+        "pred_home_margin": 9.9,
+        "pick_team": "MIA",
+        "pick_ko": "마이애미",
+        "pick_line": -8.5,
+        "edge_pts": 1.4,
+        "cover_prob": 0.5381,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 236.5,
+        "pred_total": 230.9,
+        "pick": "UNDER",
+        "edge_pts": 5.6,
+        "hit_prob": 0.6176,
+        "tier": "A"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 0.0,
+        "away_penalty_pts": 2.99,
+        "home_key_out": [],
+        "away_key_out": [
+          {
+            "name": "Jalen Smith",
+            "status": "Out",
+            "base_impact": 1.41,
+            "freshness": 1.0,
+            "weighted_impact": 1.41,
+            "note": "Smith (left calf strain) is out for Wednesday's game against the Heat."
+          },
+          {
+            "name": "Patrick Williams",
+            "status": "Out",
+            "base_impact": 0.88,
+            "freshness": 1.0,
+            "weighted_impact": 0.88,
+            "note": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+          },
+          {
+            "name": "Noa Essengue",
+            "status": "Out",
+            "base_impact": 0.42,
+            "freshness": 1.0,
+            "weighted_impact": 0.42,
+            "note": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 6.1,
+        "away_netrtg_10": -1.4,
+        "exp_pace": 104.0,
+        "notes": [
+          "시카고 부상변수(Jalen Smith, Patrick Williams)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_UTA@NYK",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "NYK",
+      "away_team": "UTA",
+      "home_ko": "뉴욕",
+      "away_ko": "유타",
+      "home_record": "15-14",
+      "away_record": "7-23",
+      "elo_home": 1596.2,
+      "elo_away": 1343.0,
+      "pred_home_score": 117.8,
+      "pred_away_score": 108.9,
+      "pred_margin_home": 8.8,
+      "pred_total": 226.7,
+      "moneyline": {
+        "home_win_prob": 0.7464,
+        "away_win_prob": 0.2536,
+        "pick_team": "NYK",
+        "pick_ko": "뉴욕",
+        "pick_prob": 0.7464,
+        "tier": "A",
+        "home_ml_decimal": 1.31,
+        "away_ml_decimal": 3.555,
+        "market_home_prob": 0.7307,
+        "edge_pct": 1.6
+      },
+      "spread": {
+        "market_home_spread": -8.5,
+        "pred_home_margin": 8.8,
+        "pick_team": "NYK",
+        "pick_ko": "뉴욕",
+        "pick_line": -8.5,
+        "edge_pts": 0.3,
+        "cover_prob": 0.5091,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 226.7,
+        "pick": "OVER",
+        "edge_pts": 0.2,
+        "hit_prob": 0.5035,
+        "tier": "C"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 2.42,
+        "away_penalty_pts": 1.93,
+        "home_key_out": [
+          {
+            "name": "Landry Shamet",
+            "status": "Out",
+            "base_impact": 1.88,
+            "freshness": 1.0,
+            "weighted_impact": 1.88,
+            "note": "Shamet (calf) has been ruled out for Wednesday's game against the Jazz."
+          },
+          {
+            "name": "Miles McBride",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.5,
+            "weighted_impact": 0.3,
+            "note": "McBride (groin) won't play in Wednesday's game against the Jazz."
+          },
+          {
+            "name": "Mohamed Diawara",
+            "status": "Out",
+            "base_impact": 0.19,
+            "freshness": 1.0,
+            "weighted_impact": 0.19,
+            "note": "Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Darryn Peterson",
+            "status": "Out",
+            "base_impact": 1.87,
+            "freshness": 1.0,
+            "weighted_impact": 1.87,
+            "note": "Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
+          },
+          {
+            "name": "Josh Green",
+            "status": "Out",
+            "base_impact": 0.4,
+            "freshness": 0.15,
+            "weighted_impact": 0.06,
+            "note": "Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lak"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 3,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -4.1,
+        "away_netrtg_10": -3.8,
+        "exp_pace": 101.2,
+        "notes": [
+          "뉴욕 부상변수(Landry Shamet, Miles McBride)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_HOU@PHI",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:30 KST",
+      "tipoff_utc": "2026-12-24T00:30Z",
+      "home_team": "PHI",
+      "away_team": "HOU",
+      "home_ko": "필라델피아",
+      "away_ko": "휴스턴",
+      "home_record": "19-10",
+      "away_record": "21-8",
+      "elo_home": 1504.7,
+      "elo_away": 1639.3,
+      "pred_home_score": 106.7,
+      "pred_away_score": 115.2,
+      "pred_margin_home": -8.5,
+      "pred_total": 221.9,
+      "moneyline": {
+        "home_win_prob": 0.2838,
+        "away_win_prob": 0.7162,
+        "pick_team": "HOU",
+        "pick_ko": "휴스턴",
+        "pick_prob": 0.7162,
+        "tier": "A",
+        "home_ml_decimal": 2.89,
+        "away_ml_decimal": 1.43,
+        "market_home_prob": 0.331,
+        "edge_pct": 4.7
+      },
+      "spread": {
+        "market_home_spread": 6.0,
+        "pred_home_margin": -8.5,
+        "pick_team": "HOU",
+        "pick_ko": "휴스턴",
+        "pick_line": -6.0,
+        "edge_pts": 2.5,
+        "cover_prob": 0.5665,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 224.5,
+        "pred_total": 221.9,
+        "pick": "UNDER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5539,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 6.28,
+        "away_penalty_pts": 2.92,
+        "home_key_out": [
+          {
+            "name": "Joel Embiid",
+            "status": "Out",
+            "base_impact": 3.26,
+            "freshness": 1.0,
+            "weighted_impact": 3.26,
+            "note": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
+          },
+          {
+            "name": "LeBron James",
+            "status": "Out",
+            "base_impact": 2.93,
+            "freshness": 1.0,
+            "weighted_impact": 2.93,
+            "note": "James (back) won't play in Wednesday's game against the Rockets."
+          },
+          {
+            "name": "Ariel Hukporti",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jabari Smith Jr.",
+            "status": "Out",
+            "base_impact": 2.92,
+            "freshness": 1.0,
+            "weighted_impact": 2.92,
+            "note": "Smith (ankle) has been ruled out for Wednesday's game against the 76ers, Varun Shankar of the Houston Chronicle reports."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 3,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": -8.1,
+        "away_netrtg_10": 9.7,
+        "exp_pace": 98.8,
+        "notes": [
+          "필라델피아 부상변수(Joel Embiid, LeBron James)",
+          "휴스턴 부상변수(Jabari Smith Jr.)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_DET@ATL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "ATL",
+      "away_team": "DET",
+      "home_ko": "애틀랜타",
+      "away_ko": "디트로이트",
+      "home_record": "17-11",
+      "away_record": "17-12",
+      "elo_home": 1560.7,
+      "elo_away": 1595.1,
+      "pred_home_score": 111.7,
+      "pred_away_score": 110.4,
+      "pred_margin_home": 1.2,
+      "pred_total": 222.1,
+      "moneyline": {
+        "home_win_prob": 0.513,
+        "away_win_prob": 0.487,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.513,
+        "tier": "C",
+        "home_ml_decimal": 1.71,
+        "away_ml_decimal": 2.2,
+        "market_home_prob": 0.5627,
+        "edge_pct": -5.0
+      },
+      "spread": {
+        "market_home_spread": -2.5,
+        "pred_home_margin": 1.2,
+        "pick_team": "DET",
+        "pick_ko": "디트로이트",
+        "pick_line": 2.5,
+        "edge_pts": 1.3,
+        "cover_prob": 0.5349,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 219.5,
+        "pred_total": 222.1,
+        "pick": "OVER",
+        "edge_pts": 2.6,
+        "hit_prob": 0.5548,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.71,
+        "away_penalty_pts": 1.98,
+        "home_key_out": [
+          {
+            "name": "Aaron Wiggins",
+            "status": "Out",
+            "base_impact": 1.72,
+            "freshness": 1.0,
+            "weighted_impact": 1.72,
+            "note": "Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Loc"
+          },
+          {
+            "name": "Jalen Johnson",
+            "status": "Out",
+            "base_impact": 2.95,
+            "freshness": 0.5,
+            "weighted_impact": 1.48,
+            "note": "Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' off"
+          },
+          {
+            "name": "CJ McCollum",
+            "status": "Out",
+            "base_impact": 1.9,
+            "freshness": 0.15,
+            "weighted_impact": 0.28,
+            "note": "The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in app"
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jalen Duren",
+            "status": "Out",
+            "base_impact": 1.35,
+            "freshness": 1.0,
+            "weighted_impact": 1.35,
+            "note": "Duren (right hamstring injury management) is out for Wednesday's game against the Hawks."
+          },
+          {
+            "name": "Cade Cunningham",
+            "status": "Out",
+            "base_impact": 4.16,
+            "freshness": 0.15,
+            "weighted_impact": 0.62,
+            "note": "Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
+          },
+          {
+            "name": "Taurean Prince",
+            "status": "Out",
+            "base_impact": 0.04,
+            "freshness": 0.15,
+            "weighted_impact": 0.01,
+            "note": "Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchP"
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 1,
+        "home_b2b": false,
+        "away_b2b": true,
+        "home_netrtg_10": 0.1,
+        "away_netrtg_10": 1.3,
+        "exp_pace": 98.7,
+        "notes": [
+          "디트로이트 백투백(피로)",
+          "애틀랜타 부상변수(Aaron Wiggins, Jalen Johnson)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CHA@ORL",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "ORL",
+      "away_team": "CHA",
+      "home_ko": "올랜도",
+      "away_ko": "샬럿",
+      "home_record": "15-13",
+      "away_record": "10-18",
+      "elo_home": 1534.6,
+      "elo_away": 1472.4,
+      "pred_home_score": 107.3,
+      "pred_away_score": 103.2,
+      "pred_margin_home": 4.1,
+      "pred_total": 210.4,
+      "moneyline": {
+        "home_win_prob": 0.6423,
+        "away_win_prob": 0.3577,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_prob": 0.6423,
+        "tier": "B",
+        "home_ml_decimal": 1.6,
+        "away_ml_decimal": 2.4,
+        "market_home_prob": 0.6,
+        "edge_pct": 4.2
+      },
+      "spread": {
+        "market_home_spread": -3.5,
+        "pred_home_margin": 4.1,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_line": -3.5,
+        "edge_pts": 0.6,
+        "cover_prob": 0.5162,
+        "tier": "C"
+      },
+      "total": {
+        "market_total_line": 208.5,
+        "pred_total": 210.4,
+        "pick": "OVER",
+        "edge_pts": 1.9,
+        "hit_prob": 0.5407,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 3.89,
+        "away_penalty_pts": 1.36,
+        "home_key_out": [
+          {
+            "name": "Franz Wagner",
+            "status": "Out",
+            "base_impact": 4.25,
+            "freshness": 0.5,
+            "weighted_impact": 2.12,
+            "note": "Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip R"
+          },
+          {
+            "name": "Goga Bitadze",
+            "status": "Out",
+            "base_impact": 0.77,
+            "freshness": 1.0,
+            "weighted_impact": 0.77,
+            "note": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Be"
+          },
+          {
+            "name": "Paolo Banchero",
+            "status": "Out",
+            "base_impact": 2.84,
+            "freshness": 0.15,
+            "weighted_impact": 0.43,
+            "note": "Banchero (ankle) has been ruled out for Monday's game against the Kings."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Moussa Diabate",
+            "status": "Out",
+            "base_impact": 1.36,
+            "freshness": 1.0,
+            "weighted_impact": 1.36,
+            "note": "Diabate (concussion) is out for Wednesday's game against the Magic."
+          },
+          {
+            "name": "Kon Knueppel",
+            "status": "Out",
+            "base_impact": 0.0,
+            "freshness": 0.15,
+            "weighted_impact": 0.0,
+            "note": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 2,
+        "away_rest_days": 2,
+        "home_b2b": false,
+        "away_b2b": false,
+        "home_netrtg_10": 8.4,
+        "away_netrtg_10": 4.6,
+        "exp_pace": 97.1,
+        "notes": [
+          "올랜도 부상변수(Franz Wagner, Goga Bitadze)"
+        ]
+      },
+      "result": null
+    },
+    {
+      "game_key": "20261223_CLE@WAS",
+      "us_date": "2026-12-23",
+      "tipoff_kst": "12/24 09:00 KST",
+      "tipoff_utc": "2026-12-24T00:00Z",
+      "home_team": "WAS",
+      "away_team": "CLE",
+      "home_ko": "워싱턴",
+      "away_ko": "클리블랜드",
+      "home_record": "11-19",
+      "away_record": "13-17",
+      "elo_home": 1344.6,
+      "elo_away": 1495.3,
+      "pred_home_score": 107.8,
+      "pred_away_score": 115.5,
+      "pred_margin_home": -7.7,
+      "pred_total": 223.3,
+      "moneyline": {
+        "home_win_prob": 0.2877,
+        "away_win_prob": 0.7123,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.7123,
+        "tier": "A",
+        "home_ml_decimal": 4.255,
+        "away_ml_decimal": 1.24,
+        "market_home_prob": 0.2257,
+        "edge_pct": -6.2
+      },
+      "spread": {
+        "market_home_spread": 10.0,
+        "pred_home_margin": -7.7,
+        "pick_team": "WAS",
+        "pick_ko": "워싱턴",
+        "pick_line": 10.0,
+        "edge_pts": 2.3,
+        "cover_prob": 0.5626,
+        "tier": "B"
+      },
+      "total": {
+        "market_total_line": 226.5,
+        "pred_total": 223.3,
+        "pick": "UNDER",
+        "edge_pts": 3.2,
+        "hit_prob": 0.5666,
+        "tier": "B"
+      },
+      "odds_source": "TheOddsAPI (32 books)",
+      "injuries": {
+        "home_penalty_pts": 4.15,
+        "away_penalty_pts": 0.73,
+        "home_key_out": [
+          {
+            "name": "Anthony Davis",
+            "status": "Out",
+            "base_impact": 3.76,
+            "freshness": 1.0,
+            "weighted_impact": 3.76,
+            "note": "Davis (back) has been ruled out for Wednesday's game against Cleveland."
+          },
+          {
+            "name": "Justin Champagnie",
+            "status": "Out",
+            "base_impact": 1.42,
+            "freshness": 0.15,
+            "weighted_impact": 0.21,
+            "note": "Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
+          },
+          {
+            "name": "Tristan Vukcevic",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
+          }
+        ],
+        "away_key_out": [
+          {
+            "name": "Jaylon Tyson",
+            "status": "Out",
+            "base_impact": 0.64,
+            "freshness": 1.0,
+            "weighted_impact": 0.64,
+            "note": "Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle."
+          },
+          {
+            "name": "Nae'Qwan Tomlin",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+          }
+        ]
+      },
+      "context": {
+        "home_rest_days": 1,
+        "away_rest_days": 2,
+        "home_b2b": true,
+        "away_b2b": false,
+        "home_netrtg_10": -4.9,
+        "away_netrtg_10": -6.1,
+        "exp_pace": 99.1,
+        "notes": [
+          "워싱턴 백투백(피로)",
+          "워싱턴 부상변수(Anthony Davis, Justin Champagnie)"
+        ]
+      },
+      "result": null
+    }
+  ],
+  "accuracy_summary": {
+    "total_graded_games": 0,
+    "moneyline": {
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "decided": 0,
+      "win_rate": null
+    },
+    "spread": {
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "decided": 0,
+      "win_rate": null
+    },
+    "total": {
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "decided": 0,
+      "win_rate": null
+    },
+    "tier_a": {
+      "moneyline": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "decided": 0,
+        "win_rate": null
+      },
+      "spread": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "decided": 0,
+        "win_rate": null
+      },
+      "total": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "decided": 0,
+        "win_rate": null
+      }
+    }
+  },
+  "backtest_metrics": {
+    "trained_at_utc": "2026-12-23T23:25:24.750414+00:00",
+    "total_games": 6893,
+    "train_games": 5514,
+    "val_games": 1379,
+    "val_period": {
+      "start": "2025-12-14",
+      "end": "2026-12-22"
+    },
+    "win_model": {
+      "accuracy": 0.665,
+      "elo_baseline_accuracy": 0.6686,
+      "high_conf_accuracy": 0.7192,
+      "high_conf_coverage": 0.612,
+      "roc_auc": 0.7185,
+      "log_loss": 0.6125,
+      "brier_score": 0.2123
+    },
+    "spread_model": {
+      "mae": 11.57,
+      "rmse": 14.82,
+      "residual_sigma": 14.82,
+      "direction_accuracy": 0.673
+    },
+    "total_model": {
+      "mae": 15.01,
+      "rmse": 18.87,
+      "residual_sigma": 18.85
+    }
+  }
+}

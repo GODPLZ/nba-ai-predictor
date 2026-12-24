@@ -1,0 +1,408 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from config.settings import DOCS_DIR, MODELS_DIR
+
+KST = timezone(timedelta(hours=9))
+
+INDEX_HTML = r"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>NBA AI Predictor — 승패 · 핸디캡 · 언더오버</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1b2645;
+      --border: #26355d;
+      --text: #eef2ff;
+      --muted: #93a4c7;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+    header {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 14px 16px; border-radius: 16px;
+      background: linear-gradient(135deg, #162244, #10172d);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.3px; }
+    .pill {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--accent);
+      white-space: nowrap;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; text-align: center;
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 0.68rem; color: var(--muted); }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none;
+      padding: 9px 6px; border-radius: 9px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: 0.15s;
+    }
+    .tab-btn.active { background: var(--accent); color: #061325; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: rgba(56,189,248,0.18); color: var(--accent); border-color: var(--accent); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .matchup {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .team { display: flex; flex-direction: column; }
+    .team.home { text-align: right; }
+    .team-name { font-size: 1rem; font-weight: 800; }
+    .team-sub { font-size: 0.72rem; color: var(--muted); }
+    .score-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 12px; text-align: center;
+    }
+    .score-val { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; }
+    .score-lbl { font-size: 0.65rem; color: var(--muted); }
+    .prob-bar-wrap { margin-bottom: 12px; }
+    .prob-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .prob-bar { height: 7px; border-radius: 999px; background: #26355d; overflow: hidden; display: flex; }
+    .prob-away { background: var(--purple); height: 100%; }
+    .prob-home { background: var(--accent); height: 100%; }
+    .picks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .picks-grid { grid-template-columns: 1fr; } }
+    .pick-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+    }
+    .pick-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .pick-type { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .tier { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .tier-A { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+    .tier-B { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+    .tier-C { background: rgba(148,163,184,0.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
+    .pick-main { font-size: 0.94rem; font-weight: 800; margin-bottom: 2px; }
+    .pick-detail { font-size: 0.72rem; color: var(--muted); }
+    .notes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .note-tag {
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 8px;
+      background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3);
+    }
+    .grade-WIN { color: #4ade80; font-weight: 800; }
+    .grade-LOSS { color: #f87171; font-weight: 800; }
+    .grade-PUSH { color: #fbbf24; font-weight: 800; }
+    details { margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
+    summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+    .inj-list { margin-top: 6px; padding-left: 14px; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); background: var(--surface); border-radius: 16px; border: 1px solid var(--border); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-row">
+        <h1>🏀 NBA AI Predictor</h1>
+        <span class="pill" id="slate-badge">로딩 중...</span>
+      </div>
+      <div class="meta" id="updated-meta">데이터를 불러오는 중입니다...</div>
+    </header>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="today">오늘의 예측</button>
+      <button class="tab-btn" data-tab="history">적중 기록</button>
+      <button class="tab-btn" data-tab="model">모델 성능</button>
+    </div>
+
+    <section id="panel-today" class="panel active">
+      <div class="filters">
+        <button class="chip active" data-filter="all">전체 경기</button>
+        <button class="chip" data-filter="tierA">🔥 A등급 픽만</button>
+      </div>
+      <div id="today-list"></div>
+    </section>
+
+    <section id="panel-history" class="panel">
+      <div id="history-list"></div>
+    </section>
+
+    <section id="panel-model" class="panel">
+      <div id="model-info"></div>
+    </section>
+  </div>
+
+  <script>
+    const fmtSign = (v) => v == null ? "-" : (v > 0 ? `+${Number(v).toFixed(1)}` : Number(v).toFixed(1));
+    const fmtPct = (v) => v == null ? "-" : `${(Number(v) * 100).toFixed(1)}%`;
+
+    let APP_DATA = null;
+    let currentFilter = "all";
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        ch.classList.add("active");
+        currentFilter = ch.dataset.filter;
+        renderToday();
+      });
+    });
+
+    function renderKPIs(data) {
+      const s = data.accuracy_summary || {};
+      const m = data.backtest_metrics || {};
+      const graded = s.total_graded_games || 0;
+      const mlVal = graded > 0 && s.moneyline.win_rate != null ? `${s.moneyline.win_rate}%` : (m.win_model ? `${(m.win_model.accuracy*100).toFixed(1)}%` : "-");
+      const mlSub = graded > 0 ? `실전 ${s.moneyline.wins}승 ${s.moneyline.losses}패` : "백테스트 승패 정확도";
+      const spVal = graded > 0 && s.spread.win_rate != null ? `${s.spread.win_rate}%` : (m.spread_model ? `${m.spread_model.mae}점` : "-");
+      const spSub = graded > 0 ? `핸디 ${s.spread.wins}승 ${s.spread.losses}패` : "백테스트 마진 MAE";
+      const totVal = graded > 0 && s.total.win_rate != null ? `${s.total.win_rate}%` : (m.total_model ? `${m.total_model.mae}점` : "-");
+      const totSub = graded > 0 ? `언오버 ${s.total.wins}승 ${s.total.losses}패` : "백테스트 총점 MAE";
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi"><div class="kpi-label">승패 적중률</div><div class="kpi-val">${mlVal}</div><div class="kpi-sub">${mlSub}</div></div>
+        <div class="kpi"><div class="kpi-label">핸디캡</div><div class="kpi-val">${spVal}</div><div class="kpi-sub">${spSub}</div></div>
+        <div class="kpi"><div class="kpi-label">오버/언더</div><div class="kpi-val">${totVal}</div><div class="kpi-sub">${totSub}</div></div>
+      `;
+    }
+
+    function renderToday() {
+      const wrap = document.getElementById("today-list");
+      let games = (APP_DATA && APP_DATA.today_predictions) || [];
+      if (currentFilter === "tierA") {
+        games = games.filter(g => g.moneyline.tier === "A" || g.spread.tier === "A" || g.total.tier === "A");
+      }
+      if (!games.length) {
+        wrap.innerHTML = `<div class="empty">표시할 경기가 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = games.map(g => {
+        const ml = g.moneyline, sp = g.spread, tot = g.total, ctx = g.context || {};
+        const awayPct = (ml.away_win_prob * 100).toFixed(1);
+        const homePct = (ml.home_win_prob * 100).toFixed(1);
+
+        const spMain = sp.pick_ko ? `${sp.pick_ko} ${fmtSign(sp.pick_line)}` : `예상 ${g.home_ko} ${fmtSign(sp.pred_home_margin)}`;
+        const spDet = sp.market_home_spread != null
+          ? `기준 ${g.home_ko} ${fmtSign(sp.market_home_spread)} · 커버 ${fmtPct(sp.cover_prob)} · 엣지 ${sp.edge_pts}점`
+          : `기준선 미발표`;
+
+        const totLabel = tot.pick === "OVER" ? "오버 (OVER)" : (tot.pick === "UNDER" ? "언더 (UNDER)" : `예상 ${tot.pred_total}`);
+        const totMain = tot.market_total_line != null ? `${totLabel} ${tot.market_total_line}` : totLabel;
+        const totDet = tot.market_total_line != null
+          ? `예상 총점 ${tot.pred_total} · 확률 ${fmtPct(tot.hit_prob)} · 엣지 ${tot.edge_pts}점`
+          : `기준점 미발표`;
+
+        const notesHtml = (ctx.notes || []).length
+          ? `<div class="notes">${ctx.notes.map(n => `<span class="note-tag">⚠️ ${n}</span>`).join("")}</div>` : "";
+
+        const hOut = (g.injuries && g.injuries.home_key_out) || [];
+        const aOut = (g.injuries && g.injuries.away_key_out) || [];
+        const injItems = [
+          ...aOut.map(p => `<li>[${g.away_ko}] ${p.name} (${p.status}, 영향 ${p.weighted_impact}점)</li>`),
+          ...hOut.map(p => `<li>[${g.home_ko}] ${p.name} (${p.status}, 영향 ${p.weighted_impact}점)</li>`)
+        ].join("");
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span>🕒 ${g.tipoff_kst || g.us_date}</span>
+              <span>라인: ${g.odds_source || "No Line"}</span>
+            </div>
+            <div class="matchup">
+              <div class="team">
+                <div class="team-name">${g.away_ko} <span style="color:var(--muted);font-weight:600;font-size:0.8rem">${g.away_team}</span></div>
+                <div class="team-sub">원정 ${g.away_record || ""} · Elo ${g.elo_away}</div>
+              </div>
+              <div class="score-box">
+                <div class="score-val">${Math.round(g.pred_away_score)} : ${Math.round(g.pred_home_score)}</div>
+                <div class="score-lbl">AI 예상 스코어</div>
+              </div>
+              <div class="team home">
+                <div class="team-name"><span style="color:var(--muted);font-weight:600;font-size:0.8rem">${g.home_team}</span> ${g.home_ko}</div>
+                <div class="team-sub">홈 ${g.home_record || ""} · Elo ${g.elo_home}</div>
+              </div>
+            </div>
+
+            <div class="prob-bar-wrap">
+              <div class="prob-labels"><span>${g.away_ko} ${awayPct}%</span><span>${g.home_ko} ${homePct}%</span></div>
+              <div class="prob-bar">
+                <div class="prob-away" style="width:${awayPct}%"></div>
+                <div class="prob-home" style="width:${homePct}%"></div>
+              </div>
+            </div>
+
+            <div class="picks-grid">
+              <div class="pick-box">
+                <div class="pick-head"><span class="pick-type">승패 (ML)</span><span class="tier tier-${ml.tier}">${ml.tier}등급</span></div>
+                <div class="pick-main">${ml.pick_ko} 승</div>
+                <div class="pick-detail">승률 ${fmtPct(ml.pick_prob)}${ml.edge_pct != null ? ` · 엣지 ${fmtSign(ml.edge_pct)}%` : ""}</div>
+              </div>
+              <div class="pick-box">
+                <div class="pick-head"><span class="pick-type">점수 핸디캡</span><span class="tier tier-${sp.tier}">${sp.tier}등급</span></div>
+                <div class="pick-main">${spMain}</div>
+                <div class="pick-detail">${spDet}</div>
+              </div>
+              <div class="pick-box">
+                <div class="pick-head"><span class="pick-type">오버 / 언더</span><span class="tier tier-${tot.tier}">${tot.tier}등급</span></div>
+                <div class="pick-main">${totMain}</div>
+                <div class="pick-detail">${totDet}</div>
+              </div>
+            </div>
+
+            ${notesHtml}
+            ${injItems ? `<details><summary>부상 리포트 & 상세 지표 보기 (예상 페이스 ${ctx.exp_pace})</summary><ul class="inj-list">${injItems}</ul></details>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory(data) {
+      const wrap = document.getElementById("history-list");
+      const graded = (data.recent_history || []).filter(h => h.result);
+      if (!graded.length) {
+        wrap.innerHTML = `<div class="empty">아직 종료 후 자동 채점된 경기가 없습니다. 첫 경기 종료 다음 날부터 적중 기록이 자동으로 쌓입니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="card"><table>
+        <thead><tr><th>날짜</th><th>경기 (실제 점수)</th><th>승패</th><th>핸디</th><th>언오버</th></tr></thead>
+        <tbody>
+          ${graded.slice(0, 40).map(g => {
+            const r = g.result;
+            return `<tr>
+              <td>${g.us_date.slice(5)}</td>
+              <td><b>${g.away_ko} ${r.away_score} - ${r.home_score} ${g.home_ko}</b></td>
+              <td class="grade-${r.ml_grade}">${g.moneyline.pick_ko} (${r.ml_grade})</td>
+              <td class="grade-${r.spread_grade || ''}">${g.spread.pick_ko ? `${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)} (${r.spread_grade || '-'})` : '-'}</td>
+              <td class="grade-${r.total_grade || ''}">${g.total.pick ? `${g.total.pick === 'OVER' ? '오버' : '언더'} (${r.total_grade || '-'})` : '-'}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table></div>`;
+    }
+
+    function renderModel(data) {
+      const m = data.backtest_metrics || {};
+      const wrap = document.getElementById("model-info");
+      if (!m.win_model) {
+        wrap.innerHTML = `<div class="empty">백테스트 지표가 아직 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom:10px;">📈 과거 시즌 시계열 백테스트 결과</h3>
+          <table>
+            <tr><th>학습 경기 수</th><td>${m.total_games}경기 (검증 ${m.val_games}경기: ${m.val_period.start} ~ ${m.val_period.end})</td></tr>
+            <tr><th>승패 예측 정확도</th><td><b>${(m.win_model.accuracy*100).toFixed(2)}%</b> (Elo 단독 기준선 ${(m.win_model.elo_baseline_accuracy*100).toFixed(2)}%)</td></tr>
+            <tr><th>고신뢰(62%+) 승패 정확도</th><td><b>${(m.win_model.high_conf_accuracy*100).toFixed(2)}%</b> (전체 경기의 ${(m.win_model.high_conf_coverage*100).toFixed(1)}%)</td></tr>
+            <tr><th>ROC-AUC / LogLoss</th><td>${m.win_model.roc_auc} / ${m.win_model.log_loss}</td></tr>
+            <tr><th>점수 핸디캡 MAE</th><td>${m.spread_model.mae}점 (표준편차 σ=${m.spread_model.residual_sigma})</td></tr>
+            <tr><th>총점(언더오버) MAE</th><td>${m.total_model.mae}점 (표준편차 σ=${m.total_model.residual_sigma})</td></tr>
+          </table>
+          <p class="meta" style="margin-top:12px;">※ 본 모델은 Elo 레이팅, 최근 5/10/20경기 Four Factors(eFG%, TOV%, ORB%, FTr), ORtg/DRtg/Pace, 홈·원정 스플릿, 백투백/휴식일 피로도, 당일 부상자 기여도 보정을 통합한 앙상블 모델입니다.</p>
+        </div>
+      `;
+    }
+
+    fetch("./data.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        APP_DATA = data;
+        document.getElementById("slate-badge").textContent = `${data.slate_date} · ${(data.today_predictions || []).length}경기`;
+        document.getElementById("updated-meta").textContent = `마지막 업데이트: ${data.updated_kst}`;
+        renderKPIs(data);
+        renderToday();
+        renderHistory(data);
+        renderModel(data);
+      })
+      .catch(err => {
+        document.getElementById("updated-meta").textContent = "data.json 로드 실패: " + err;
+      });
+  </script>
+</body>
+</html>
+"""
+
+
+def build_dashboard(
+    slate_date: str,
+    today_predictions: list[dict[str, Any]],
+    history: list[dict[str, Any]],
+    accuracy_summary: dict[str, Any],
+) -> None:
+    """Write mobile-first GitHub Pages static dashboard into docs/."""
+    metrics_path = MODELS_DIR / "metrics.json"
+    backtest_metrics: dict[str, Any] = {}
+    if metrics_path.exists():
+        try:
+            backtest_metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    payload = {
+        "slate_date": slate_date,
+        "updated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "today_predictions": today_predictions,
+        "recent_history": history[:80],
+        "accuracy_summary": accuracy_summary,
+        "backtest_metrics": backtest_metrics,
+    }
+
+    (DOCS_DIR / "data.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (DOCS_DIR / "index.html").write_text(INDEX_HTML, encoding="utf-8")
+    print(f"[DASHBOARD] Updated {DOCS_DIR / 'index.html'} and {DOCS_DIR / 'data.json'}")
