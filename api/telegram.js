@@ -379,7 +379,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null) {
     "없는 통계나 선수 기록을 지어내지 마세요. 사용자가 쿼터/전반/핸디/오버언더/리스크를 물어보면 구체적인 수치(예상 스코어, 1Q~4Q, 1H, 엣지, 페이스, ORtg/DRtg, 백투백, 부상자)를 인용해 핵심 3~5줄과 최종 의견을 깔끔하게 정리해 주세요. " +
     "Telegram 일반 텍스트 가독성 좋게 작성하고(마크다운 ** 대신 이모지와 줄바꿈 활용), 길이는 900자 이내로 유지하세요.";
 
-  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+  const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
   for (const model of models) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
