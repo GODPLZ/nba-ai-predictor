@@ -23,10 +23,10 @@
       "pick_ko": "골든스테이트",
       "pick_prob": 0.5581,
       "tier": "C",
-      "home_ml_decimal": 2.535,
-      "away_ml_decimal": 1.545,
-      "market_home_prob": 0.3787,
-      "edge_pct": -6.3
+      "home_ml_decimal": 2.53,
+      "away_ml_decimal": 1.56,
+      "market_home_prob": 0.3814,
+      "edge_pct": -6.1
     },
     "spread": {
       "market_home_spread": 4.5,
@@ -46,7 +46,7 @@
       "hit_prob": 0.547,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 1.55,
       "away_penalty_pts": 3.53,
@@ -165,7 +165,7 @@
       "hit_prob": 0.602,
       "tier": "A"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 0.04,
       "away_penalty_pts": 0.52,
@@ -226,9 +226,9 @@
       "pick_ko": "댈러스",
       "pick_prob": 0.7041,
       "tier": "A",
-      "home_ml_decimal": 3.205,
-      "away_ml_decimal": 1.365,
-      "market_home_prob": 0.2987,
+      "home_ml_decimal": 3.21,
+      "away_ml_decimal": 1.37,
+      "market_home_prob": 0.2991,
       "edge_pct": 0.3
     },
     "spread": {
@@ -242,14 +242,14 @@
       "tier": "C"
     },
     "total": {
-      "market_total_line": 227.5,
+      "market_total_line": 227.0,
       "pred_total": 225.4,
       "pick": "UNDER",
-      "edge_pts": 2.1,
-      "hit_prob": 0.5447,
-      "tier": "B"
+      "edge_pts": 1.6,
+      "hit_prob": 0.5342,
+      "tier": "C"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 1.25,
       "away_penalty_pts": 5.51,
@@ -334,44 +334,44 @@
     "away_record": "12-17",
     "elo_home": 1532.2,
     "elo_away": 1461.7,
-    "pred_home_score": 113.1,
-    "pred_away_score": 110.6,
-    "pred_margin_home": 2.5,
-    "pred_total": 223.7,
+    "pred_home_score": 113.0,
+    "pred_away_score": 110.8,
+    "pred_margin_home": 2.3,
+    "pred_total": 223.8,
     "moneyline": {
-      "home_win_prob": 0.5737,
-      "away_win_prob": 0.4263,
+      "home_win_prob": 0.5676,
+      "away_win_prob": 0.4324,
       "pick_team": "PHX",
       "pick_ko": "피닉스",
-      "pick_prob": 0.5737,
+      "pick_prob": 0.5676,
       "tier": "C",
       "home_ml_decimal": 1.8,
       "away_ml_decimal": 2.05,
       "market_home_prob": 0.5325,
-      "edge_pct": 4.1
+      "edge_pct": 3.5
     },
     "spread": {
       "market_home_spread": -1.5,
-      "pred_home_margin": 2.5,
+      "pred_home_margin": 2.3,
       "pick_team": "PHX",
       "pick_ko": "피닉스",
       "pick_line": -1.5,
-      "edge_pts": 1.0,
-      "cover_prob": 0.5268,
+      "edge_pts": 0.8,
+      "cover_prob": 0.5206,
       "tier": "C"
     },
     "total": {
       "market_total_line": 224.0,
-      "pred_total": 223.7,
+      "pred_total": 223.8,
       "pick": "UNDER",
-      "edge_pts": 0.3,
-      "hit_prob": 0.5059,
+      "edge_pts": 0.2,
+      "hit_prob": 0.5042,
       "tier": "C"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 4.13,
-      "away_penalty_pts": 4.89,
+      "away_penalty_pts": 4.53,
       "home_key_out": [
         {
           "name": "Dillon Brooks",
@@ -408,20 +408,20 @@
           "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
         },
         {
-          "name": "Quenton Jackson",
-          "status": "Out",
-          "base_impact": 1.02,
-          "freshness": 0.5,
-          "weighted_impact": 0.51,
-          "note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
-        },
-        {
           "name": "Kelly Oubre Jr.",
           "status": "Day-To-Day",
           "base_impact": 1.58,
           "freshness": 1.0,
           "weighted_impact": 0.47,
           "note": "Oubre (illness) is questionable for Wednesday's game against the Suns."
+        },
+        {
+          "name": "Ivica Zubac",
+          "status": "Day-To-Day",
+          "base_impact": 1.53,
+          "freshness": 1.0,
+          "weighted_impact": 0.46,
+          "note": "Zubac is questionable to face the Suns on Wednesday due to left ankle soreness."
         }
       ]
     },
@@ -435,7 +435,7 @@
       "exp_pace": 99.6,
       "notes": [
         "피닉스 부상변수(Dillon Brooks, Collin Gillespie)",
-        "인디애나 부상변수(Tyrese Haliburton, Quenton Jackson)"
+        "인디애나 부상변수(Tyrese Haliburton, Kelly Oubre Jr.)"
       ]
     },
     "result": null
@@ -453,44 +453,44 @@
     "away_record": "12-17",
     "elo_home": 1506.2,
     "elo_away": 1482.5,
-    "pred_home_score": 112.1,
-    "pred_away_score": 103.7,
-    "pred_margin_home": 8.4,
-    "pred_total": 215.9,
+    "pred_home_score": 112.3,
+    "pred_away_score": 103.5,
+    "pred_margin_home": 8.8,
+    "pred_total": 215.8,
     "moneyline": {
-      "home_win_prob": 0.724,
-      "away_win_prob": 0.276,
+      "home_win_prob": 0.7327,
+      "away_win_prob": 0.2673,
       "pick_team": "MEM",
       "pick_ko": "멤피스",
-      "pick_prob": 0.724,
+      "pick_prob": 0.7327,
       "tier": "A",
-      "home_ml_decimal": 1.4,
-      "away_ml_decimal": 3.05,
-      "market_home_prob": 0.6854,
-      "edge_pct": 3.9
+      "home_ml_decimal": 1.415,
+      "away_ml_decimal": 3.0,
+      "market_home_prob": 0.6795,
+      "edge_pct": 5.3
     },
     "spread": {
       "market_home_spread": -6.5,
-      "pred_home_margin": 8.4,
+      "pred_home_margin": 8.8,
       "pick_team": "MEM",
       "pick_ko": "멤피스",
       "pick_line": -6.5,
-      "edge_pts": 1.9,
-      "cover_prob": 0.551,
+      "edge_pts": 2.3,
+      "cover_prob": 0.5611,
       "tier": "B"
     },
     "total": {
       "market_total_line": 218.5,
-      "pred_total": 215.9,
+      "pred_total": 215.8,
       "pick": "UNDER",
-      "edge_pts": 2.6,
-      "hit_prob": 0.5549,
+      "edge_pts": 2.7,
+      "hit_prob": 0.5576,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (31 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 3.07,
-      "away_penalty_pts": 6.9,
+      "away_penalty_pts": 7.48,
       "home_key_out": [
         {
           "name": "Ty Jerome",
@@ -532,15 +532,15 @@
           "base_impact": 1.46,
           "freshness": 1.0,
           "weighted_impact": 1.46,
-          "note": "Poeltl (oblique) is questionable for Wednesday's game versus the Grizzlies, per Vivek Jacob of the Raptors' official sit"
+          "note": "Poeltl (oblique) has been ruled out for Wednesday's game at Memphis, Vivek Jacob of the Raptors' official site reports."
         },
         {
-          "name": "Kawhi Leonard",
+          "name": "Jamison Battle",
           "status": "Out",
-          "base_impact": 2.79,
-          "freshness": 0.15,
-          "weighted_impact": 0.42,
-          "note": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swel"
+          "base_impact": 0.92,
+          "freshness": 1.0,
+          "weighted_impact": 0.92,
+          "note": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports."
         }
       ]
     },
@@ -573,43 +573,43 @@
     "away_record": "20-10",
     "elo_home": 1307.6,
     "elo_away": 1591.4,
-    "pred_home_score": 109.9,
+    "pred_home_score": 109.8,
     "pred_away_score": 119.6,
-    "pred_margin_home": -9.6,
-    "pred_total": 229.5,
+    "pred_margin_home": -9.8,
+    "pred_total": 229.4,
     "moneyline": {
-      "home_win_prob": 0.2317,
-      "away_win_prob": 0.7683,
+      "home_win_prob": 0.2288,
+      "away_win_prob": 0.7712,
       "pick_team": "MIN",
       "pick_ko": "미네소타",
-      "pick_prob": 0.7683,
+      "pick_prob": 0.7712,
       "tier": "A",
-      "home_ml_decimal": 4.945,
-      "away_ml_decimal": 1.18,
-      "market_home_prob": 0.1927,
-      "edge_pct": -3.9
+      "home_ml_decimal": 5.03,
+      "away_ml_decimal": 1.19,
+      "market_home_prob": 0.1913,
+      "edge_pct": -3.8
     },
     "spread": {
       "market_home_spread": 11.5,
-      "pred_home_margin": -9.6,
+      "pred_home_margin": -9.8,
       "pick_team": "MIL",
       "pick_ko": "밀워키",
       "pick_line": 11.5,
-      "edge_pts": 1.9,
-      "cover_prob": 0.5498,
-      "tier": "B"
+      "edge_pts": 1.7,
+      "cover_prob": 0.5463,
+      "tier": "C"
     },
     "total": {
-      "market_total_line": 227.0,
-      "pred_total": 229.5,
+      "market_total_line": 227.5,
+      "pred_total": 229.4,
       "pick": "OVER",
-      "edge_pts": 2.5,
-      "hit_prob": 0.5518,
+      "edge_pts": 1.9,
+      "hit_prob": 0.5403,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
-      "home_penalty_pts": 3.06,
+      "home_penalty_pts": 3.26,
       "away_penalty_pts": 3.66,
       "home_key_out": [
         {
@@ -629,12 +629,12 @@
           "note": "Jaquez (ankle) is out for Wednesday's game against Minnesota."
         },
         {
-          "name": "Myles Turner",
+          "name": "Nate Ament",
           "status": "Out",
-          "base_impact": 0.75,
-          "freshness": 0.15,
-          "weighted_impact": 0.11,
-          "note": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com dur"
+          "base_impact": 0.29,
+          "freshness": 1.0,
+          "weighted_impact": 0.29,
+          "note": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota, Cameron Ezeir of CBS 58 News reports."
         }
       ],
       "away_key_out": [
@@ -703,19 +703,19 @@
       "pick_ko": "오클라호마시티",
       "pick_prob": 0.6128,
       "tier": "B",
-      "home_ml_decimal": 2.15,
-      "away_ml_decimal": 1.72,
-      "market_home_prob": 0.4444,
-      "edge_pct": 5.7
+      "home_ml_decimal": 2.2,
+      "away_ml_decimal": 1.71,
+      "market_home_prob": 0.4373,
+      "edge_pct": 5.0
     },
     "spread": {
-      "market_home_spread": 2.0,
+      "market_home_spread": 2.5,
       "pred_home_margin": -2.7,
       "pick_team": "OKC",
       "pick_ko": "오클라호마시티",
-      "pick_line": -2.0,
-      "edge_pts": 0.7,
-      "cover_prob": 0.5199,
+      "pick_line": -2.5,
+      "edge_pts": 0.2,
+      "cover_prob": 0.5065,
       "tier": "C"
     },
     "total": {
@@ -726,7 +726,7 @@
       "hit_prob": 0.5808,
       "tier": "A"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 3.33,
       "away_penalty_pts": 5.03,
@@ -824,9 +824,9 @@
       "pick_prob": 0.8183,
       "tier": "A",
       "home_ml_decimal": 1.22,
-      "away_ml_decimal": 4.57,
-      "market_home_prob": 0.7893,
-      "edge_pct": 2.9
+      "away_ml_decimal": 4.6,
+      "market_home_prob": 0.7904,
+      "edge_pct": 2.8
     },
     "spread": {
       "market_home_spread": -10.5,
@@ -839,14 +839,14 @@
       "tier": "C"
     },
     "total": {
-      "market_total_line": 216.8,
+      "market_total_line": 217.0,
       "pred_total": 221.4,
       "pick": "OVER",
-      "edge_pts": 4.6,
-      "hit_prob": 0.5972,
+      "edge_pts": 4.4,
+      "hit_prob": 0.5931,
       "tier": "A"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 0.0,
       "away_penalty_pts": 3.12,
@@ -855,7 +855,7 @@
           "name": "Amari Williams",
           "status": "Out",
           "base_impact": 0.0,
-          "freshness": 1.0,
+          "freshness": 0.5,
           "weighted_impact": 0.0,
           "note": "Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Spor"
         }
@@ -925,10 +925,10 @@
       "pick_ko": "샌안토니오",
       "pick_prob": 0.7163,
       "tier": "A",
-      "home_ml_decimal": 4.875,
-      "away_ml_decimal": 1.19,
-      "market_home_prob": 0.1962,
-      "edge_pct": -8.8
+      "home_ml_decimal": 4.83,
+      "away_ml_decimal": 1.2,
+      "market_home_prob": 0.199,
+      "edge_pct": -8.5
     },
     "spread": {
       "market_home_spread": 11.0,
@@ -948,7 +948,7 @@
       "hit_prob": 0.5442,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 0.14,
       "away_penalty_pts": 2.07,
@@ -1028,8 +1028,8 @@
       "pick_prob": 0.7669,
       "tier": "A",
       "home_ml_decimal": 1.29,
-      "away_ml_decimal": 3.745,
-      "market_home_prob": 0.7438,
+      "away_ml_decimal": 3.75,
+      "market_home_prob": 0.744,
       "edge_pct": 2.3
     },
     "spread": {
@@ -1043,14 +1043,14 @@
       "tier": "C"
     },
     "total": {
-      "market_total_line": 236.5,
+      "market_total_line": 236.0,
       "pred_total": 230.9,
       "pick": "UNDER",
-      "edge_pts": 5.6,
-      "hit_prob": 0.6176,
+      "edge_pts": 5.1,
+      "hit_prob": 0.6075,
       "tier": "A"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 0.0,
       "away_penalty_pts": 2.99,
@@ -1120,10 +1120,10 @@
       "pick_ko": "뉴욕",
       "pick_prob": 0.7464,
       "tier": "A",
-      "home_ml_decimal": 1.31,
-      "away_ml_decimal": 3.555,
-      "market_home_prob": 0.7307,
-      "edge_pct": 1.6
+      "home_ml_decimal": 1.32,
+      "away_ml_decimal": 3.56,
+      "market_home_prob": 0.7295,
+      "edge_pct": 1.7
     },
     "spread": {
       "market_home_spread": -8.5,
@@ -1143,7 +1143,7 @@
       "hit_prob": 0.5035,
       "tier": "C"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 2.42,
       "away_penalty_pts": 1.93,
@@ -1230,30 +1230,30 @@
       "pick_ko": "휴스턴",
       "pick_prob": 0.7162,
       "tier": "A",
-      "home_ml_decimal": 2.89,
-      "away_ml_decimal": 1.43,
-      "market_home_prob": 0.331,
-      "edge_pct": 4.7
+      "home_ml_decimal": 3.03,
+      "away_ml_decimal": 1.41,
+      "market_home_prob": 0.3176,
+      "edge_pct": 3.4
     },
     "spread": {
-      "market_home_spread": 6.0,
+      "market_home_spread": 6.5,
       "pred_home_margin": -8.5,
       "pick_team": "HOU",
       "pick_ko": "휴스턴",
-      "pick_line": -6.0,
-      "edge_pts": 2.5,
-      "cover_prob": 0.5665,
+      "pick_line": -6.5,
+      "edge_pts": 2.0,
+      "cover_prob": 0.5532,
       "tier": "B"
     },
     "total": {
-      "market_total_line": 224.5,
+      "market_total_line": 225.0,
       "pred_total": 221.9,
       "pick": "UNDER",
-      "edge_pts": 2.6,
-      "hit_prob": 0.5539,
+      "edge_pts": 3.1,
+      "hit_prob": 0.5643,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 6.28,
       "away_penalty_pts": 2.92,
@@ -1356,7 +1356,7 @@
       "hit_prob": 0.5548,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 3.71,
       "away_penalty_pts": 1.98,
@@ -1452,30 +1452,30 @@
       "pick_ko": "올랜도",
       "pick_prob": 0.6423,
       "tier": "B",
-      "home_ml_decimal": 1.6,
-      "away_ml_decimal": 2.4,
-      "market_home_prob": 0.6,
+      "home_ml_decimal": 1.61,
+      "away_ml_decimal": 2.42,
+      "market_home_prob": 0.6005,
       "edge_pct": 4.2
     },
     "spread": {
-      "market_home_spread": -3.5,
+      "market_home_spread": -4.0,
       "pred_home_margin": 4.1,
       "pick_team": "ORL",
       "pick_ko": "올랜도",
-      "pick_line": -3.5,
-      "edge_pts": 0.6,
-      "cover_prob": 0.5162,
+      "pick_line": -4.0,
+      "edge_pts": 0.1,
+      "cover_prob": 0.5028,
       "tier": "C"
     },
     "total": {
-      "market_total_line": 208.5,
+      "market_total_line": 207.5,
       "pred_total": 210.4,
       "pick": "OVER",
-      "edge_pts": 1.9,
-      "hit_prob": 0.5407,
+      "edge_pts": 2.9,
+      "hit_prob": 0.5617,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 3.89,
       "away_penalty_pts": 1.36,
@@ -1562,10 +1562,10 @@
       "pick_ko": "클리블랜드",
       "pick_prob": 0.7123,
       "tier": "A",
-      "home_ml_decimal": 4.255,
-      "away_ml_decimal": 1.24,
-      "market_home_prob": 0.2257,
-      "edge_pct": -6.2
+      "home_ml_decimal": 4.2,
+      "away_ml_decimal": 1.25,
+      "market_home_prob": 0.2294,
+      "edge_pct": -5.8
     },
     "spread": {
       "market_home_spread": 10.0,
@@ -1585,7 +1585,7 @@
       "hit_prob": 0.5666,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (32 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
       "home_penalty_pts": 4.15,
       "away_penalty_pts": 0.73,
