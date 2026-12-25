@@ -13,51 +13,67 @@
     "elo_home": 1457.2,
     "elo_away": 1569.7,
     "pred_home_score": 114.2,
-    "pred_away_score": 116.6,
-    "pred_margin_home": -2.4,
-    "pred_total": 230.9,
+    "pred_away_score": 115.8,
+    "pred_margin_home": -1.6,
+    "pred_total": 229.9,
     "moneyline": {
-      "home_win_prob": 0.4177,
-      "away_win_prob": 0.5823,
+      "home_win_prob": 0.438,
+      "away_win_prob": 0.562,
       "pick_team": "DEN",
       "pick_ko": "덴버",
-      "pick_prob": 0.5823,
-      "tier": "B",
-      "home_ml_decimal": 2.31,
-      "away_ml_decimal": 1.65,
-      "market_home_prob": 0.4167,
-      "edge_pct": -0.1
+      "pick_prob": 0.562,
+      "tier": "C",
+      "home_ml_decimal": 2.55,
+      "away_ml_decimal": 1.54,
+      "market_home_prob": 0.3765,
+      "edge_pct": -6.2
     },
     "spread": {
-      "market_home_spread": 3.5,
-      "pred_home_margin": -2.4,
+      "market_home_spread": 4.5,
+      "pred_home_margin": -1.6,
       "pick_team": "GSW",
       "pick_ko": "골든스테이트",
-      "pick_line": 3.5,
-      "edge_pts": 1.1,
-      "cover_prob": 0.5293,
-      "tier": "C"
+      "pick_line": 4.5,
+      "edge_pts": 2.9,
+      "cover_prob": 0.5763,
+      "tier": "B"
     },
     "total": {
-      "market_total_line": 236.5,
-      "pred_total": 230.9,
+      "market_total_line": 236.0,
+      "pred_total": 229.9,
       "pick": "UNDER",
-      "edge_pts": 5.6,
-      "hit_prob": 0.6174,
+      "edge_pts": 6.1,
+      "hit_prob": 0.6258,
       "tier": "A"
     },
-    "odds_source": "TheOddsAPI (8 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
-      "home_penalty_pts": 1.4,
-      "away_penalty_pts": 0.52,
+      "home_penalty_pts": 2.73,
+      "away_penalty_pts": 3.05,
       "home_key_out": [
+        {
+          "name": "Stephen Curry",
+          "status": "Day-To-Day",
+          "base_impact": 4.06,
+          "freshness": 1.0,
+          "weighted_impact": 1.22,
+          "note": "Curry (elbow) is questionable for Friday's game against Denver."
+        },
+        {
+          "name": "Draymond Green",
+          "status": "Out",
+          "base_impact": 0.68,
+          "freshness": 1.0,
+          "weighted_impact": 0.68,
+          "note": "Green (abdomen) is probable for Friday's game against the Nuggets."
+        },
         {
           "name": "De'Anthony Melton",
           "status": "Out",
           "base_impact": 1.13,
-          "freshness": 1.0,
-          "weighted_impact": 1.13,
-          "note": "Melton (left knee injury management) is out for Wednesday's game against the Clippers."
+          "freshness": 0.5,
+          "weighted_impact": 0.56,
+          "note": "Melton (knee) has been ruled out for Friday's game against Denver."
         },
         {
           "name": "Moses Moody",
@@ -74,24 +90,40 @@
           "freshness": 0.15,
           "weighted_impact": 0.09,
           "note": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain peri"
-        },
-        {
-          "name": "Kristaps Porzingis",
-          "status": "Out",
-          "base_impact": 0.6,
-          "freshness": 0.15,
-          "weighted_impact": 0.09,
-          "note": "Porzingis announced on his social media that he's stepping away from basketball."
         }
       ],
       "away_key_out": [
+        {
+          "name": "Rui Hachimura",
+          "status": "Out",
+          "base_impact": 1.67,
+          "freshness": 1.0,
+          "weighted_impact": 1.67,
+          "note": "Hachimura (illness) has been ruled out for Friday's game against the Warriors."
+        },
+        {
+          "name": "DeMar DeRozan",
+          "status": "Out",
+          "base_impact": 0.78,
+          "freshness": 1.0,
+          "weighted_impact": 0.78,
+          "note": "DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN repor"
+        },
         {
           "name": "Trevon Brazile",
           "status": "Out",
           "base_impact": 0.52,
           "freshness": 1.0,
           "weighted_impact": 0.52,
-          "note": "Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers."
+          "note": "Brazile (thumb) has been ruled out for Friday's game against Golden State."
+        },
+        {
+          "name": "Spencer Jones",
+          "status": "Out",
+          "base_impact": 0.08,
+          "freshness": 1.0,
+          "weighted_impact": 0.08,
+          "note": "Jones (thumb) has been ruled out for Friday's game against Golden State."
         }
       ]
     },
@@ -103,69 +135,72 @@
       "home_netrtg_10": -0.1,
       "away_netrtg_10": 2.5,
       "exp_pace": 102.2,
-      "notes": []
+      "notes": [
+        "골든스테이트 부상변수(Stephen Curry, Draymond Green)",
+        "덴버 부상변수(Rui Hachimura, DeMar DeRozan)"
+      ]
     },
     "result": null,
     "quarters": {
       "q1": {
         "home": 27.3,
-        "away": 30.1,
-        "margin_home": -2.8,
-        "total": 57.5,
-        "home_win_prob": 0.3496,
+        "away": 29.9,
+        "margin_home": -2.6,
+        "total": 57.3,
+        "home_win_prob": 0.3603,
         "pick_team": "DEN",
         "pick_ko": "덴버",
-        "pick_prob": 0.6504
+        "pick_prob": 0.6397
       },
       "q2": {
         "home": 28.1,
-        "away": 28.0,
-        "margin_home": 0.1,
-        "total": 56.1,
-        "home_win_prob": 0.5056,
+        "away": 27.8,
+        "margin_home": 0.3,
+        "total": 55.9,
+        "home_win_prob": 0.5163,
         "pick_team": "GSW",
         "pick_ko": "골든스테이트",
-        "pick_prob": 0.5056
+        "pick_prob": 0.5163
       },
       "q3": {
         "home": 29.4,
-        "away": 30.7,
-        "margin_home": -1.3,
-        "total": 60.1,
-        "home_win_prob": 0.4309,
+        "away": 30.5,
+        "margin_home": -1.0,
+        "total": 59.9,
+        "home_win_prob": 0.4424,
         "pick_team": "DEN",
         "pick_ko": "덴버",
-        "pick_prob": 0.5691
+        "pick_prob": 0.5576
       },
       "q4": {
         "home": 29.3,
-        "away": 27.8,
-        "margin_home": 1.5,
-        "total": 57.1,
-        "home_win_prob": 0.5844,
+        "away": 27.6,
+        "margin_home": 1.7,
+        "total": 56.9,
+        "home_win_prob": 0.5947,
         "pick_team": "GSW",
         "pick_ko": "골든스테이트",
-        "pick_prob": 0.5844
+        "pick_prob": 0.5947
       },
       "first_half": {
         "home": 55.5,
-        "away": 58.1,
-        "margin_home": -2.7,
-        "total": 113.6,
-        "home_win_prob": 0.3963,
+        "away": 57.7,
+        "margin_home": -2.3,
+        "total": 113.2,
+        "home_win_prob": 0.4115,
         "pick_team": "DEN",
         "pick_ko": "덴버",
-        "pick_prob": 0.6037
+        "pick_prob": 0.5885
       },
       "second_half": {
         "home": 58.7,
-        "away": 58.5,
-        "margin_home": 0.3,
-        "total": 117.2,
-        "home_win_prob": 0.511,
+        "away": 58.1,
+        "margin_home": 0.7,
+        "total": 116.8,
+        "home_win_prob": 0.5266,
         "pick_team": "GSW",
         "pick_ko": "골든스테이트",
-        "pick_prob": 0.511
+        "pick_prob": 0.5266
       },
       "home_profile": {
         "games": 20,
@@ -367,7 +402,7 @@
       },
       "reasons": [
         "최근 10경기 순효율(NetRtg)에서 덴버이(가) 2.6점 우세",
-        "예상 페이스 102.2 기준 모델 총점(230.9)이 기준선(236.5) 대비 언더 5.6점 엣지"
+        "예상 페이스 102.2 기준 모델 총점(229.9)이 기준선(236.0) 대비 언더 6.1점 엣지"
       ]
     }
   },
@@ -384,45 +419,69 @@
     "away_record": "16-14",
     "elo_home": 1594.9,
     "elo_away": 1571.9,
-    "pred_home_score": 112.9,
-    "pred_away_score": 109.3,
-    "pred_margin_home": 3.7,
-    "pred_total": 222.2,
+    "pred_home_score": 111.0,
+    "pred_away_score": 110.2,
+    "pred_margin_home": 0.8,
+    "pred_total": 221.1,
     "moneyline": {
-      "home_win_prob": 0.6,
-      "away_win_prob": 0.4,
+      "home_win_prob": 0.5235,
+      "away_win_prob": 0.4765,
       "pick_team": "MIN",
       "pick_ko": "미네소타",
-      "pick_prob": 0.6,
-      "tier": "B",
-      "home_ml_decimal": 1.47,
-      "away_ml_decimal": 2.735,
-      "market_home_prob": 0.6504,
-      "edge_pct": -5.0
+      "pick_prob": 0.5235,
+      "tier": "C",
+      "home_ml_decimal": 1.56,
+      "away_ml_decimal": 2.5,
+      "market_home_prob": 0.6158,
+      "edge_pct": -9.2
     },
     "spread": {
-      "market_home_spread": -5.5,
-      "pred_home_margin": 3.7,
+      "market_home_spread": -4.5,
+      "pred_home_margin": 0.8,
       "pick_team": "OKC",
       "pick_ko": "오클라호마시티",
-      "pick_line": 5.5,
-      "edge_pts": 1.8,
-      "cover_prob": 0.5492,
-      "tier": "B"
+      "pick_line": 4.5,
+      "edge_pts": 3.7,
+      "cover_prob": 0.5977,
+      "tier": "A"
     },
     "total": {
-      "market_total_line": 224.5,
-      "pred_total": 222.2,
+      "market_total_line": 223.5,
+      "pred_total": 221.1,
       "pick": "UNDER",
-      "edge_pts": 2.3,
-      "hit_prob": 0.5493,
+      "edge_pts": 2.4,
+      "hit_prob": 0.5499,
       "tier": "B"
     },
-    "odds_source": "TheOddsAPI (8 books)",
+    "odds_source": "TheOddsAPI (9 books)",
     "injuries": {
-      "home_penalty_pts": 2.16,
+      "home_penalty_pts": 6.56,
       "away_penalty_pts": 3.54,
       "home_key_out": [
+        {
+          "name": "Jonathan Kuminga",
+          "status": "Out",
+          "base_impact": 2.53,
+          "freshness": 1.0,
+          "weighted_impact": 2.53,
+          "note": "Kuminga (foot/heel) has been ruled out for Friday's game against the Thunder."
+        },
+        {
+          "name": "Terrence Shannon Jr.",
+          "status": "Out",
+          "base_impact": 1.54,
+          "freshness": 1.0,
+          "weighted_impact": 1.54,
+          "note": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma City."
+        },
+        {
+          "name": "Bones Hyland",
+          "status": "Out",
+          "base_impact": 1.12,
+          "freshness": 1.0,
+          "weighted_impact": 1.12,
+          "note": "Hyland (right ankle sprain) is out for Friday's game against the Thunder."
+        },
         {
           "name": "Anthony Edwards",
           "status": "Out",
@@ -435,17 +494,9 @@
           "name": "Joan Beringer",
           "status": "Out",
           "base_impact": 0.84,
-          "freshness": 1.0,
-          "weighted_impact": 0.84,
-          "note": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days."
-        },
-        {
-          "name": "Terrence Shannon Jr.",
-          "status": "Day-To-Day",
-          "base_impact": 1.54,
-          "freshness": 1.0,
-          "weighted_impact": 0.46,
-          "note": "Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injur"
+          "freshness": 0.5,
+          "weighted_impact": 0.42,
+          "note": "Beringer (knee) has been ruled out for Friday's game against Oklahoma City."
         }
       ],
       "away_key_out": [
@@ -500,71 +551,71 @@
       "away_netrtg_10": 3.1,
       "exp_pace": 98.7,
       "notes": [
-        "미네소타 부상변수(Anthony Edwards, Joan Beringer)",
+        "미네소타 부상변수(Jonathan Kuminga, Terrence Shannon Jr.)",
         "오클라호마시티 부상변수(Ajay Mitchell, Jalen Williams)"
       ]
     },
     "result": null,
     "quarters": {
       "q1": {
-        "home": 28.6,
-        "away": 28.0,
-        "margin_home": 0.6,
-        "total": 56.6,
-        "home_win_prob": 0.5317,
-        "pick_team": "MIN",
-        "pick_ko": "미네소타",
-        "pick_prob": 0.5317
-      },
-      "q2": {
-        "home": 28.2,
-        "away": 26.4,
-        "margin_home": 1.8,
-        "total": 54.6,
-        "home_win_prob": 0.5968,
-        "pick_team": "MIN",
-        "pick_ko": "미네소타",
-        "pick_prob": 0.5968
-      },
-      "q3": {
-        "home": 30.1,
-        "away": 28.3,
-        "margin_home": 1.8,
-        "total": 58.4,
-        "home_win_prob": 0.5999,
-        "pick_team": "MIN",
-        "pick_ko": "미네소타",
-        "pick_prob": 0.5999
-      },
-      "q4": {
-        "home": 26.0,
-        "away": 26.6,
-        "margin_home": -0.6,
-        "total": 52.6,
-        "home_win_prob": 0.469,
+        "home": 28.1,
+        "away": 28.2,
+        "margin_home": -0.1,
+        "total": 56.3,
+        "home_win_prob": 0.4923,
         "pick_team": "OKC",
         "pick_ko": "오클라호마시티",
-        "pick_prob": 0.531
+        "pick_prob": 0.5077
+      },
+      "q2": {
+        "home": 27.7,
+        "away": 26.7,
+        "margin_home": 1.1,
+        "total": 54.4,
+        "home_win_prob": 0.5592,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.5592
+      },
+      "q3": {
+        "home": 29.6,
+        "away": 28.5,
+        "margin_home": 1.1,
+        "total": 58.1,
+        "home_win_prob": 0.5598,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.5598
+      },
+      "q4": {
+        "home": 25.6,
+        "away": 26.8,
+        "margin_home": -1.2,
+        "total": 52.4,
+        "home_win_prob": 0.4329,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5671
       },
       "first_half": {
-        "home": 56.8,
-        "away": 54.4,
-        "margin_home": 2.3,
-        "total": 111.2,
-        "home_win_prob": 0.5906,
+        "home": 55.8,
+        "away": 54.9,
+        "margin_home": 0.9,
+        "total": 110.7,
+        "home_win_prob": 0.5365,
         "pick_team": "MIN",
         "pick_ko": "미네소타",
-        "pick_prob": 0.5906
+        "pick_prob": 0.5365
       },
       "second_half": {
-        "home": 56.1,
-        "away": 54.9,
-        "margin_home": 1.3,
-        "total": 111.0,
-        "home_win_prob": 0.5493,
-        "pick_team": "MIN",
-        "pick_ko": "미네소타",
-        "pick_prob": 0.5493
+        "home": 55.2,
+        "away": 55.3,
+        "margin_home": -0.1,
+        "total": 110.5,
+        "home_win_prob": 0.4948,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5052
       },
       "home_profile": {
         "games": 20,
@@ -766,7 +817,7 @@
       },
       "reasons": [
         "홈 어드밴티지 반영 전력 레이팅(Elo)에서 미네소타이(가) +93 우위",
-        "예상 페이스 98.7 기준 모델 총점(222.2)이 기준선(224.5) 대비 언더 2.3점 엣지"
+        "예상 페이스 98.7 기준 모델 총점(221.1)이 기준선(223.5) 대비 언더 2.4점 엣지"
       ]
     }
   },
@@ -783,52 +834,52 @@
     "away_record": "19-11",
     "elo_home": 1611.5,
     "elo_away": 1489.0,
-    "pred_home_score": 115.1,
-    "pred_away_score": 107.2,
-    "pred_margin_home": 7.8,
-    "pred_total": 222.3,
+    "pred_home_score": 113.0,
+    "pred_away_score": 108.4,
+    "pred_margin_home": 4.5,
+    "pred_total": 221.4,
     "moneyline": {
-      "home_win_prob": 0.7028,
-      "away_win_prob": 0.2972,
+      "home_win_prob": 0.6191,
+      "away_win_prob": 0.3809,
       "pick_team": "LAL",
       "pick_ko": "LA 레이커스",
-      "pick_prob": 0.7028,
-      "tier": "A",
-      "home_ml_decimal": 1.65,
-      "away_ml_decimal": 2.34,
-      "market_home_prob": 0.5865,
-      "edge_pct": 11.6
+      "pick_prob": 0.6191,
+      "tier": "B",
+      "home_ml_decimal": 1.415,
+      "away_ml_decimal": 2.85,
+      "market_home_prob": 0.6682,
+      "edge_pct": -4.9
     },
     "spread": {
-      "market_home_spread": -3.5,
-      "pred_home_margin": 7.8,
-      "pick_team": "LAL",
-      "pick_ko": "LA 레이커스",
-      "pick_line": -3.5,
-      "edge_pts": 4.3,
-      "cover_prob": 0.6144,
-      "tier": "A"
-    },
-    "total": {
-      "market_total_line": 223.5,
-      "pred_total": 222.3,
-      "pick": "UNDER",
-      "edge_pts": 1.2,
-      "hit_prob": 0.5256,
+      "market_home_spread": -5.5,
+      "pred_home_margin": 4.5,
+      "pick_team": "PHI",
+      "pick_ko": "필라델피아",
+      "pick_line": 5.5,
+      "edge_pts": 1.0,
+      "cover_prob": 0.5264,
       "tier": "C"
     },
-    "odds_source": "TheOddsAPI (9 books)",
+    "total": {
+      "market_total_line": 231.5,
+      "pred_total": 221.4,
+      "pick": "UNDER",
+      "edge_pts": 10.1,
+      "hit_prob": 0.7038,
+      "tier": "A"
+    },
+    "odds_source": "TheOddsAPI (6 books)",
     "injuries": {
-      "home_penalty_pts": 1.9,
-      "away_penalty_pts": 4.23,
+      "home_penalty_pts": 6.35,
+      "away_penalty_pts": 3.35,
       "home_key_out": [
         {
           "name": "Luka Doncic",
-          "status": "Day-To-Day",
+          "status": "Out",
           "base_impact": 6.35,
           "freshness": 1.0,
-          "weighted_impact": 1.9,
-          "note": "Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesda"
+          "weighted_impact": 6.35,
+          "note": "Doncic (quadriceps) has been ruled out for Friday's game against the 76ers."
         }
       ],
       "away_key_out": [
@@ -838,15 +889,7 @@
           "base_impact": 3.26,
           "freshness": 1.0,
           "weighted_impact": 3.26,
-          "note": "Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
-        },
-        {
-          "name": "LeBron James",
-          "status": "Day-To-Day",
-          "base_impact": 2.93,
-          "freshness": 1.0,
-          "weighted_impact": 0.88,
-          "note": "James (back) won't play in Wednesday's game against the Rockets."
+          "note": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report."
         },
         {
           "name": "Ariel Hukporti",
@@ -867,70 +910,71 @@
       "away_netrtg_10": -13.2,
       "exp_pace": 99.1,
       "notes": [
-        "필라델피아 부상변수(Joel Embiid, LeBron James)"
+        "LA 레이커스 부상변수(Luka Doncic)",
+        "필라델피아 부상변수(Joel Embiid, Ariel Hukporti)"
       ]
     },
     "result": null,
     "quarters": {
       "q1": {
-        "home": 31.4,
-        "away": 27.4,
-        "margin_home": 4.0,
-        "total": 58.8,
-        "home_win_prob": 0.7104,
+        "home": 30.8,
+        "away": 27.7,
+        "margin_home": 3.1,
+        "total": 58.6,
+        "home_win_prob": 0.6673,
         "pick_team": "LAL",
         "pick_ko": "LA 레이커스",
-        "pick_prob": 0.7104
+        "pick_prob": 0.6673
       },
       "q2": {
-        "home": 28.4,
-        "away": 27.8,
-        "margin_home": 0.6,
-        "total": 56.2,
-        "home_win_prob": 0.5307,
-        "pick_team": "LAL",
-        "pick_ko": "LA 레이커스",
-        "pick_prob": 0.5307
+        "home": 27.9,
+        "away": 28.1,
+        "margin_home": -0.3,
+        "total": 56.0,
+        "home_win_prob": 0.4848,
+        "pick_team": "PHI",
+        "pick_ko": "필라델피아",
+        "pick_prob": 0.5152
       },
       "q3": {
-        "home": 27.8,
-        "away": 27.1,
-        "margin_home": 0.7,
-        "total": 54.8,
-        "home_win_prob": 0.5378,
-        "pick_team": "LAL",
-        "pick_ko": "LA 레이커스",
-        "pick_prob": 0.5378
+        "home": 27.2,
+        "away": 27.4,
+        "margin_home": -0.1,
+        "total": 54.6,
+        "home_win_prob": 0.493,
+        "pick_team": "PHI",
+        "pick_ko": "필라델피아",
+        "pick_prob": 0.507
       },
       "q4": {
-        "home": 27.5,
-        "away": 24.9,
-        "margin_home": 2.7,
-        "total": 52.4,
-        "home_win_prob": 0.6446,
+        "home": 27.0,
+        "away": 25.2,
+        "margin_home": 1.9,
+        "total": 52.2,
+        "home_win_prob": 0.6035,
         "pick_team": "LAL",
         "pick_ko": "LA 레이커스",
-        "pick_prob": 0.6446
+        "pick_prob": 0.6035
       },
       "first_half": {
-        "home": 59.8,
-        "away": 55.3,
-        "margin_home": 4.5,
-        "total": 115.1,
-        "home_win_prob": 0.6722,
+        "home": 58.7,
+        "away": 55.9,
+        "margin_home": 2.8,
+        "total": 114.6,
+        "home_win_prob": 0.6096,
         "pick_team": "LAL",
         "pick_ko": "LA 레이커스",
-        "pick_prob": 0.6722
+        "pick_prob": 0.6096
       },
       "second_half": {
-        "home": 55.3,
-        "away": 51.9,
-        "margin_home": 3.4,
-        "total": 107.2,
-        "home_win_prob": 0.6288,
+        "home": 54.3,
+        "away": 52.5,
+        "margin_home": 1.8,
+        "total": 106.8,
+        "home_win_prob": 0.5686,
         "pick_team": "LAL",
         "pick_ko": "LA 레이커스",
-        "pick_prob": 0.6288
+        "pick_prob": 0.5686
       },
       "home_profile": {
         "games": 20,
@@ -1132,7 +1176,8 @@
       },
       "reasons": [
         "최근 10경기 순효율(NetRtg)에서 LA 레이커스이(가) 14.9점 우세",
-        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 LA 레이커스이(가) +193 우위"
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 LA 레이커스이(가) +193 우위",
+        "예상 페이스 99.1 기준 모델 총점(221.4)이 기준선(231.5) 대비 언더 10.1점 엣지"
       ]
     }
   },
@@ -1209,7 +1254,17 @@
       "exp_pace": 104.0,
       "notes": []
     },
-    "result": null,
+    "result": {
+      "home_score": 131,
+      "away_score": 85,
+      "actual_margin": 46,
+      "actual_total": 216,
+      "actual_winner": "BOS",
+      "ml_grade": "WIN",
+      "spread_grade": "WIN",
+      "total_grade": "LOSS",
+      "graded_at_utc": "2026-12-25T22:57:06.471554+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 29.8,
@@ -1609,7 +1664,17 @@
         "샌안토니오 부상변수(De'Aaron Fox, Keldon Johnson)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 91,
+      "away_score": 93,
+      "actual_margin": -2,
+      "actual_total": 184,
+      "actual_winner": "SAS",
+      "ml_grade": "WIN",
+      "spread_grade": "LOSS",
+      "total_grade": "LOSS",
+      "graded_at_utc": "2026-12-25T22:57:06.471576+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 27.2,

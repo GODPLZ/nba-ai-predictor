@@ -1,30 +1,30 @@
 {
-  "trained_at_utc": "2026-12-24T23:03:48.832966+00:00",
-  "total_games": 6908,
-  "train_games": 5526,
+  "trained_at_utc": "2026-12-25T22:57:12.248743+00:00",
+  "total_games": 6910,
+  "train_games": 5528,
   "val_games": 1382,
   "val_period": {
-    "start": "2025-12-16",
-    "end": "2026-12-23"
+    "start": "2025-12-17",
+    "end": "2026-12-25"
   },
   "win_model": {
     "accuracy": 0.6679,
-    "elo_baseline_accuracy": 0.6708,
-    "high_conf_accuracy": 0.724,
-    "high_conf_coverage": 0.6056,
-    "roc_auc": 0.7193,
-    "log_loss": 0.612,
-    "brier_score": 0.2121
+    "elo_baseline_accuracy": 0.6715,
+    "high_conf_accuracy": 0.7225,
+    "high_conf_coverage": 0.6049,
+    "roc_auc": 0.7199,
+    "log_loss": 0.6118,
+    "brier_score": 0.2119
   },
   "spread_model": {
-    "mae": 11.64,
-    "rmse": 14.88,
-    "residual_sigma": 14.88,
-    "direction_accuracy": 0.6729
+    "mae": 11.65,
+    "rmse": 14.91,
+    "residual_sigma": 14.9,
+    "direction_accuracy": 0.6722
   },
   "total_model": {
-    "mae": 15.02,
-    "rmse": 18.88,
-    "residual_sigma": 18.86
+    "mae": 15.06,
+    "rmse": 18.91,
+    "residual_sigma": 18.88
   }
 }
