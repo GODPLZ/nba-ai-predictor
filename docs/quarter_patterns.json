@@ -1,16 +1,16 @@
 {
-  "updated_kst": "2026-12-26 07:57 KST",
+  "updated_kst": "2026-12-27 07:56 KST",
   "baselines": {
-    "total_games": 7028,
+    "total_games": 7033,
     "avg_q1_total": 57.0,
     "avg_q2_total": 56.8,
     "avg_q3_total": 57.2,
     "avg_q4_total": 54.5,
     "avg_1h_total": 113.8,
     "avg_2h_total": 111.7,
-    "home_q1_win_pct": 53.3,
+    "home_q1_win_pct": 53.4,
     "home_q2_win_pct": 51.7,
-    "home_q3_win_pct": 53.3,
+    "home_q3_win_pct": 53.2,
     "home_q4_win_pct": 51.1
   },
   "q1_to_q2": {
@@ -19,13 +19,13 @@
         "label": "47점 이하 (초저득점)",
         "min": null,
         "max": 47,
-        "games": 920,
+        "games": 921,
         "avg_next_total": 55.1,
         "median_next_total": 55.0,
         "delta_vs_league": -1.7,
         "drop_below_prev_pct": 8.4,
-        "over_league_avg_pct": 42.8,
-        "under_league_avg_pct": 57.2
+        "over_league_avg_pct": 42.9,
+        "under_league_avg_pct": 57.1
       },
       {
         "label": "48~53점 (저득점)",
@@ -43,7 +43,7 @@
         "label": "54~59점 (평균)",
         "min": 54,
         "max": 59,
-        "games": 1957,
+        "games": 1959,
         "avg_next_total": 56.5,
         "median_next_total": 57.0,
         "delta_vs_league": -0.3,
@@ -55,7 +55,7 @@
         "label": "60~65점 (고득점)",
         "min": 60,
         "max": 65,
-        "games": 1565,
+        "games": 1567,
         "avg_next_total": 57.4,
         "median_next_total": 57.0,
         "delta_vs_league": 0.6,
@@ -115,21 +115,21 @@
         "label": "박빙 (-4~+4점)",
         "min": -4,
         "max": 4,
-        "games": 2809,
+        "games": 2810,
         "home_win_next_pct": 51.5,
         "away_win_next_pct": 48.5,
         "trailing_bounceback_pct": 51.1,
-        "avg_next_margin_home": 0.29,
+        "avg_next_margin_home": 0.28,
         "avg_next_total": 56.5
       },
       {
         "label": "홈 +5~9점 우세",
         "min": 5,
         "max": 9,
-        "games": 1224,
-        "home_win_next_pct": 49.8,
-        "away_win_next_pct": 50.2,
-        "trailing_bounceback_pct": 50.2,
+        "games": 1227,
+        "home_win_next_pct": 49.7,
+        "away_win_next_pct": 50.3,
+        "trailing_bounceback_pct": 50.3,
         "avg_next_margin_home": -0.02,
         "avg_next_total": 56.8
       },
@@ -137,11 +137,11 @@
         "label": "홈 +10점 이상 대승",
         "min": 10,
         "max": null,
-        "games": 1071,
+        "games": 1072,
         "home_win_next_pct": 50.5,
         "away_win_next_pct": 49.5,
         "trailing_bounceback_pct": 49.5,
-        "avg_next_margin_home": 0.16,
+        "avg_next_margin_home": 0.14,
         "avg_next_total": 57.4
       }
     ]
@@ -152,10 +152,10 @@
         "label": "99점 이하 (초저득점)",
         "min": null,
         "max": 99,
-        "games": 917,
-        "avg_next_total": 55.0,
+        "games": 918,
+        "avg_next_total": 54.9,
         "median_next_total": 55.0,
-        "delta_vs_league": -2.2,
+        "delta_vs_league": -2.3,
         "drop_below_prev_pct": 100.0,
         "over_league_avg_pct": 36.4,
         "under_league_avg_pct": 63.6
@@ -164,7 +164,7 @@
         "label": "100~109점 (저득점)",
         "min": 100,
         "max": 109,
-        "games": 1681,
+        "games": 1683,
         "avg_next_total": 56.8,
         "median_next_total": 57.0,
         "delta_vs_league": -0.4,
@@ -176,19 +176,19 @@
         "label": "110~119점 (평균)",
         "min": 110,
         "max": 119,
-        "games": 2147,
+        "games": 2148,
         "avg_next_total": 57.2,
         "median_next_total": 57.0,
         "delta_vs_league": -0.0,
         "drop_below_prev_pct": 100.0,
-        "over_league_avg_pct": 48.5,
-        "under_league_avg_pct": 51.5
+        "over_league_avg_pct": 48.6,
+        "under_league_avg_pct": 51.4
       },
       {
         "label": "120~129점 (고득점)",
         "min": 120,
         "max": 129,
-        "games": 1516,
+        "games": 1517,
         "avg_next_total": 57.8,
         "median_next_total": 58.0,
         "delta_vs_league": 0.6,
@@ -226,11 +226,11 @@
         "label": "원정 +12점 이상 리드",
         "min": null,
         "max": -12,
-        "games": 996,
-        "home_win_next_pct": 53.9,
-        "away_win_next_pct": 46.1,
-        "trailing_bounceback_pct": 53.9,
-        "avg_next_margin_home": 1.03,
+        "games": 997,
+        "home_win_next_pct": 54.0,
+        "away_win_next_pct": 46.0,
+        "trailing_bounceback_pct": 54.0,
+        "avg_next_margin_home": 1.04,
         "avg_next_total": 57.3
       },
       {
@@ -248,11 +248,11 @@
         "label": "박빙 (-4~+4점)",
         "min": -4,
         "max": 4,
-        "games": 2062,
+        "games": 2065,
         "home_win_next_pct": 54.1,
         "away_win_next_pct": 45.9,
         "trailing_bounceback_pct": 51.9,
-        "avg_next_margin_home": 0.76,
+        "avg_next_margin_home": 0.75,
         "avg_next_total": 57.0
       },
       {
@@ -270,11 +270,11 @@
         "label": "홈 +12점 이상 리드",
         "min": 12,
         "max": null,
-        "games": 1317,
-        "home_win_next_pct": 50.9,
-        "away_win_next_pct": 49.1,
-        "trailing_bounceback_pct": 49.1,
-        "avg_next_margin_home": 0.27,
+        "games": 1318,
+        "home_win_next_pct": 51.0,
+        "away_win_next_pct": 49.0,
+        "trailing_bounceback_pct": 49.0,
+        "avg_next_margin_home": 0.29,
         "avg_next_total": 57.7
       }
     ]
@@ -285,23 +285,23 @@
         "label": "99점 이하 (초저득점)",
         "min": null,
         "max": 99,
-        "games": 917,
+        "games": 918,
         "avg_next_total": 108.9,
         "median_next_total": 109.0,
         "delta_vs_league": -2.8,
-        "drop_below_prev_pct": 11.9,
-        "over_league_avg_pct": 43.2,
-        "under_league_avg_pct": 56.8
+        "drop_below_prev_pct": 12.0,
+        "over_league_avg_pct": 43.1,
+        "under_league_avg_pct": 56.9
       },
       {
         "label": "100~109점 (저득점)",
         "min": 100,
         "max": 109,
-        "games": 1681,
+        "games": 1683,
         "avg_next_total": 110.4,
         "median_next_total": 110.0,
         "delta_vs_league": -1.3,
-        "drop_below_prev_pct": 33.7,
+        "drop_below_prev_pct": 33.6,
         "over_league_avg_pct": 46.0,
         "under_league_avg_pct": 54.0
       },
@@ -309,19 +309,19 @@
         "label": "110~119점 (평균)",
         "min": 110,
         "max": 119,
-        "games": 2147,
+        "games": 2148,
         "avg_next_total": 111.9,
         "median_next_total": 112.0,
         "delta_vs_league": 0.2,
         "drop_below_prev_pct": 56.1,
-        "over_league_avg_pct": 50.9,
-        "under_league_avg_pct": 49.1
+        "over_league_avg_pct": 50.8,
+        "under_league_avg_pct": 49.2
       },
       {
         "label": "120~129점 (고득점)",
         "min": 120,
         "max": 129,
-        "games": 1516,
+        "games": 1517,
         "avg_next_total": 113.1,
         "median_next_total": 113.0,
         "delta_vs_league": 1.4,
@@ -359,11 +359,11 @@
         "label": "원정 +12점 이상 리드",
         "min": null,
         "max": -12,
-        "games": 996,
-        "home_win_next_pct": 61.6,
-        "away_win_next_pct": 38.4,
-        "trailing_bounceback_pct": 61.6,
-        "avg_next_margin_home": 2.59,
+        "games": 997,
+        "home_win_next_pct": 61.7,
+        "away_win_next_pct": 38.3,
+        "trailing_bounceback_pct": 61.7,
+        "avg_next_margin_home": 2.6,
         "avg_next_total": 112.0
       },
       {
@@ -381,11 +381,11 @@
         "label": "박빙 (-4~+4점)",
         "min": -4,
         "max": 4,
-        "games": 2062,
-        "home_win_next_pct": 55.6,
-        "away_win_next_pct": 44.4,
+        "games": 2065,
+        "home_win_next_pct": 55.5,
+        "away_win_next_pct": 44.5,
         "trailing_bounceback_pct": 50.9,
-        "avg_next_margin_home": 1.26,
+        "avg_next_margin_home": 1.24,
         "avg_next_total": 111.5
       },
       {
@@ -403,11 +403,11 @@
         "label": "홈 +12점 이상 리드",
         "min": 12,
         "max": null,
-        "games": 1317,
+        "games": 1318,
         "home_win_next_pct": 44.9,
         "away_win_next_pct": 55.1,
         "trailing_bounceback_pct": 55.1,
-        "avg_next_margin_home": -0.69,
+        "avg_next_margin_home": -0.67,
         "avg_next_total": 112.2
       }
     ]
@@ -418,19 +418,19 @@
         "label": "47점 이하 (초저득점)",
         "min": null,
         "max": 47,
-        "games": 907,
+        "games": 908,
         "avg_next_total": 52.7,
         "median_next_total": 52.0,
         "delta_vs_league": -1.8,
         "drop_below_prev_pct": 14.0,
-        "over_league_avg_pct": 40.2,
-        "under_league_avg_pct": 59.8
+        "over_league_avg_pct": 40.3,
+        "under_league_avg_pct": 59.7
       },
       {
         "label": "48~53점 (저득점)",
         "min": 48,
         "max": 53,
-        "games": 1479,
+        "games": 1481,
         "avg_next_total": 53.6,
         "median_next_total": 53.0,
         "delta_vs_league": -0.9,
@@ -442,7 +442,7 @@
         "label": "54~59점 (평균)",
         "min": 54,
         "max": 59,
-        "games": 1911,
+        "games": 1912,
         "avg_next_total": 54.4,
         "median_next_total": 54.0,
         "delta_vs_league": -0.1,
@@ -454,7 +454,7 @@
         "label": "60~65점 (고득점)",
         "min": 60,
         "max": 65,
-        "games": 1595,
+        "games": 1596,
         "avg_next_total": 55.3,
         "median_next_total": 55.0,
         "delta_vs_league": 0.8,
@@ -503,7 +503,7 @@
         "label": "원정 +8~14점 리드",
         "min": -14,
         "max": -8,
-        "games": 924,
+        "games": 925,
         "home_win_next_pct": 57.5,
         "away_win_next_pct": 42.5,
         "trailing_bounceback_pct": 57.5,
@@ -514,7 +514,7 @@
         "label": "박빙 (-7~+7점 접전)",
         "min": -7,
         "max": 7,
-        "games": 2863,
+        "games": 2866,
         "home_win_next_pct": 51.7,
         "away_win_next_pct": 48.3,
         "trailing_bounceback_pct": 51.0,
@@ -536,11 +536,11 @@
         "label": "홈 +15점 이상 (가비지)",
         "min": 15,
         "max": null,
-        "games": 1291,
-        "home_win_next_pct": 42.2,
-        "away_win_next_pct": 57.8,
-        "trailing_bounceback_pct": 57.8,
-        "avg_next_margin_home": -1.3,
+        "games": 1292,
+        "home_win_next_pct": 42.3,
+        "away_win_next_pct": 57.7,
+        "trailing_bounceback_pct": 57.7,
+        "avg_next_margin_home": -1.29,
         "avg_next_total": 54.8
       }
     ]
@@ -601,12 +601,12 @@
       }
     },
     "BOS": {
-      "sample_games": 120,
+      "sample_games": 121,
       "after_q1_lead": {
-        "games": 75,
-        "avg_margin": 2.9,
-        "win_pct": 66.7,
-        "avg_total": 56.2
+        "games": 76,
+        "avg_margin": 3.0,
+        "win_pct": 67.1,
+        "avg_total": 56.0
       },
       "after_q1_trail": {
         "games": 39,
@@ -615,10 +615,10 @@
         "avg_total": 54.1
       },
       "after_1h_lead": {
-        "games": 79,
-        "avg_margin": -0.5,
-        "win_pct": 44.7,
-        "avg_total": 56.2
+        "games": 80,
+        "avg_margin": -0.3,
+        "win_pct": 45.5,
+        "avg_total": 56.1
       },
       "after_1h_trail": {
         "games": 36,
@@ -736,7 +736,7 @@
       }
     },
     "DEN": {
-      "sample_games": 116,
+      "sample_games": 117,
       "after_q1_lead": {
         "games": 70,
         "avg_margin": -0.5,
@@ -744,10 +744,10 @@
         "avg_total": 58.0
       },
       "after_q1_trail": {
-        "games": 44,
+        "games": 45,
         "avg_margin": 1.5,
-        "win_pct": 54.8,
-        "avg_total": 57.0
+        "win_pct": 55.8,
+        "avg_total": 57.1
       },
       "after_1h_lead": {
         "games": 62,
@@ -756,9 +756,9 @@
         "avg_total": 59.9
       },
       "after_1h_trail": {
-        "games": 46,
-        "avg_margin": 3.8,
-        "win_pct": 65.1,
+        "games": 47,
+        "avg_margin": 4.0,
+        "win_pct": 65.9,
         "avg_total": 60.4
       }
     },
@@ -790,12 +790,12 @@
       }
     },
     "GSW": {
-      "sample_games": 112,
+      "sample_games": 113,
       "after_q1_lead": {
-        "games": 46,
+        "games": 47,
         "avg_margin": -1.2,
-        "win_pct": 37.8,
-        "avg_total": 54.9
+        "win_pct": 37.0,
+        "avg_total": 55.0
       },
       "after_q1_trail": {
         "games": 62,
@@ -804,10 +804,10 @@
         "avg_total": 55.6
       },
       "after_1h_lead": {
-        "games": 51,
-        "avg_margin": -1.5,
-        "win_pct": 45.1,
-        "avg_total": 58.9
+        "games": 52,
+        "avg_margin": -1.7,
+        "win_pct": 44.2,
+        "avg_total": 59.0
       },
       "after_1h_trail": {
         "games": 59,
@@ -898,11 +898,11 @@
       }
     },
     "LAL": {
-      "sample_games": 122,
+      "sample_games": 123,
       "after_q1_lead": {
-        "games": 62,
-        "avg_margin": -0.9,
-        "win_pct": 45.0,
+        "games": 63,
+        "avg_margin": -1.1,
+        "win_pct": 44.3,
         "avg_total": 55.7
       },
       "after_q1_trail": {
@@ -918,9 +918,9 @@
         "avg_total": 56.8
       },
       "after_1h_trail": {
-        "games": 51,
+        "games": 52,
         "avg_margin": -0.3,
-        "win_pct": 43.8,
+        "win_pct": 42.9,
         "avg_total": 56.7
       }
     },
@@ -952,7 +952,7 @@
       }
     },
     "MIA": {
-      "sample_games": 112,
+      "sample_games": 113,
       "after_q1_lead": {
         "games": 72,
         "avg_margin": -0.6,
@@ -960,10 +960,10 @@
         "avg_total": 59.8
       },
       "after_q1_trail": {
-        "games": 38,
-        "avg_margin": 0.2,
-        "win_pct": 52.8,
-        "avg_total": 60.6
+        "games": 39,
+        "avg_margin": -0.0,
+        "win_pct": 51.4,
+        "avg_total": 60.2
       },
       "after_1h_lead": {
         "games": 62,
@@ -972,10 +972,10 @@
         "avg_total": 58.0
       },
       "after_1h_trail": {
-        "games": 46,
-        "avg_margin": -0.3,
-        "win_pct": 53.5,
-        "avg_total": 60.8
+        "games": 47,
+        "avg_margin": -0.6,
+        "win_pct": 52.3,
+        "avg_total": 60.6
       }
     },
     "MIL": {
@@ -1006,12 +1006,12 @@
       }
     },
     "MIN": {
-      "sample_games": 125,
+      "sample_games": 126,
       "after_q1_lead": {
-        "games": 62,
-        "avg_margin": 0.0,
-        "win_pct": 50.0,
-        "avg_total": 56.4
+        "games": 63,
+        "avg_margin": -0.0,
+        "win_pct": 49.2,
+        "avg_total": 56.3
       },
       "after_q1_trail": {
         "games": 60,
@@ -1020,10 +1020,10 @@
         "avg_total": 55.6
       },
       "after_1h_lead": {
-        "games": 66,
-        "avg_margin": 0.5,
-        "win_pct": 48.4,
-        "avg_total": 58.3
+        "games": 67,
+        "avg_margin": 0.4,
+        "win_pct": 47.7,
+        "avg_total": 58.1
       },
       "after_1h_trail": {
         "games": 49,
@@ -1060,7 +1060,7 @@
       }
     },
     "NYK": {
-      "sample_games": 132,
+      "sample_games": 133,
       "after_q1_lead": {
         "games": 59,
         "avg_margin": 1.4,
@@ -1068,9 +1068,9 @@
         "avg_total": 56.2
       },
       "after_q1_trail": {
-        "games": 69,
-        "avg_margin": 2.9,
-        "win_pct": 71.6,
+        "games": 70,
+        "avg_margin": 2.7,
+        "win_pct": 70.6,
         "avg_total": 56.0
       },
       "after_1h_lead": {
@@ -1080,14 +1080,14 @@
         "avg_total": 56.5
       },
       "after_1h_trail": {
-        "games": 60,
+        "games": 61,
         "avg_margin": 0.4,
-        "win_pct": 46.3,
-        "avg_total": 56.0
+        "win_pct": 47.3,
+        "avg_total": 55.6
       }
     },
     "OKC": {
-      "sample_games": 127,
+      "sample_games": 128,
       "after_q1_lead": {
         "games": 76,
         "avg_margin": 2.0,
@@ -1095,10 +1095,10 @@
         "avg_total": 55.7
       },
       "after_q1_trail": {
-        "games": 41,
-        "avg_margin": 2.9,
-        "win_pct": 47.5,
-        "avg_total": 55.1
+        "games": 42,
+        "avg_margin": 3.0,
+        "win_pct": 48.8,
+        "avg_total": 54.9
       },
       "after_1h_lead": {
         "games": 82,
@@ -1107,10 +1107,10 @@
         "avg_total": 58.8
       },
       "after_1h_trail": {
-        "games": 44,
-        "avg_margin": 3.1,
-        "win_pct": 66.7,
-        "avg_total": 57.0
+        "games": 45,
+        "avg_margin": 3.2,
+        "win_pct": 67.5,
+        "avg_total": 56.8
       }
     },
     "ORL": {
@@ -1141,7 +1141,7 @@
       }
     },
     "PHI": {
-      "sample_games": 123,
+      "sample_games": 124,
       "after_q1_lead": {
         "games": 54,
         "avg_margin": 0.2,
@@ -1149,15 +1149,15 @@
         "avg_total": 58.7
       },
       "after_q1_trail": {
-        "games": 60,
-        "avg_margin": 0.8,
-        "win_pct": 55.2,
+        "games": 61,
+        "avg_margin": 1.0,
+        "win_pct": 55.9,
         "avg_total": 58.6
       },
       "after_1h_lead": {
-        "games": 64,
-        "avg_margin": -2.3,
-        "win_pct": 36.7,
+        "games": 65,
+        "avg_margin": -2.2,
+        "win_pct": 37.7,
         "avg_total": 56.8
       },
       "after_1h_trail": {
@@ -1249,11 +1249,11 @@
       }
     },
     "SAS": {
-      "sample_games": 139,
+      "sample_games": 140,
       "after_q1_lead": {
-        "games": 90,
-        "avg_margin": 1.6,
-        "win_pct": 58.8,
+        "games": 91,
+        "avg_margin": 1.7,
+        "win_pct": 59.3,
         "avg_total": 57.6
       },
       "after_q1_trail": {
@@ -1263,10 +1263,10 @@
         "avg_total": 55.9
       },
       "after_1h_lead": {
-        "games": 93,
-        "avg_margin": 1.5,
-        "win_pct": 60.0,
-        "avg_total": 57.8
+        "games": 94,
+        "avg_margin": 1.4,
+        "win_pct": 59.3,
+        "avg_total": 57.6
       },
       "after_1h_trail": {
         "games": 42,
