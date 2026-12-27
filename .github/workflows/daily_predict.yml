@@ -2,8 +2,8 @@ name: Daily NBA AI Prediction
 
 on:
   schedule:
-    # 매일 한국시간(KST) 오전 07:30 자동 실행 (UTC 22:30) — 대부분의 NBA 경기 시작 1~2시간 전
-    - cron: "30 22 * * *"
+    # 매일 한국시간(KST) 오전 05:00 자동 실행 (UTC 20:00) — 조기 경기(05:30/08:00) 및 큐 지연 대비
+    - cron: "0 20 * * *"
   workflow_dispatch:
 
 permissions:
