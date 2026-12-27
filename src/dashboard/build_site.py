@@ -289,7 +289,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </tbody>
           </table>
           <div style="margin-top:6px;font-size:0.72rem;color:var(--text);">
-            • 1Q 우세: <b>${q.q1.pick_ko}</b> (${fmtPct(q.q1.pick_prob)}) · 전반(1H) 우세: <b>${q.first_half.pick_ko}</b> (${fmtPct(q.first_half.pick_prob)})
+            • 1Q: <b>${q.q1.pick_ko}</b> (${fmtPct(q.q1.pick_prob)}${q.q1.tier ? `, ${q.q1.tier}` : ""}) · 전반(1H): <b>${q.first_half.pick_ko}</b> (${fmtPct(q.first_half.pick_prob)}${q.first_half.tier ? `, ${q.first_half.tier}` : ""})${q.best_quarter_pick ? `<br/>• 🎯 <b>최우선 쿼터 픽</b>: <b>${q.best_quarter_pick.label} ${q.best_quarter_pick.pick_ko}</b> (${fmtPct(q.best_quarter_pick.pick_prob)}, ${q.best_quarter_pick.tier}등급)` : ""}
           </div>
         ` : "";
 
@@ -405,14 +405,29 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
     function renderModel(data) {
       const m = data.backtest_metrics || {};
+      const qm = data.quarter_backtest_metrics || {};
+      const qs = (data.accuracy_summary && data.accuracy_summary.quarters) || {};
       const wrap = document.getElementById("model-info");
       if (!m.win_model) {
         wrap.innerHTML = `<div class="empty">백테스트 지표가 아직 없습니다.</div>`;
         return;
       }
+      const qOrder = [["q1","1Q"],["q2","2Q"],["first_half","전반(1H)"],["q3","3Q"],["q4","4Q"],["second_half","후반(2H)"]];
+      let qHtml = "";
+      if (qm.periods) {
+        qHtml = `<div class="card"><h3 style="margin-bottom:10px;">⏱️ 전용 쿼터 AI 모델 성능 (7,013경기 학습 · ${qm.val_games}경기 검증)</h3>
+          <table><thead><tr><th>구간</th><th>백테스트 승패</th><th>고신뢰</th><th>총점 MAE</th><th>실전 누적</th></tr></thead><tbody>
+          ${qOrder.map(([k, lbl]) => {
+            const p = qm.periods[k];
+            const live = qs[k];
+            const liveTxt = live && live.decided > 0 ? `${live.win_rate}% (${live.wins}승${live.losses}패)` : "-";
+            return p ? `<tr><td><b>${lbl}</b></td><td>${(p.win_accuracy*100).toFixed(1)}%</td><td><b>${(p.high_conf_accuracy*100).toFixed(1)}%</b></td><td>${p.total_mae}점</td><td>${liveTxt}</td></tr>` : "";
+          }).join("")}
+          </tbody></table></div>`;
+      }
       wrap.innerHTML = `
         <div class="card">
-          <h3 style="margin-bottom:10px;">📈 과거 시즌 시계열 백테스트 결과</h3>
+          <h3 style="margin-bottom:10px;">📈 풀게임 시계열 백테스트 결과</h3>
           <table>
             <tr><th>학습 경기 수</th><td>${m.total_games}경기 (검증 ${m.val_games}경기: ${m.val_period.start} ~ ${m.val_period.end})</td></tr>
             <tr><th>승패 예측 정확도</th><td><b>${(m.win_model.accuracy*100).toFixed(2)}%</b> (Elo 단독 기준선 ${(m.win_model.elo_baseline_accuracy*100).toFixed(2)}%)</td></tr>
@@ -421,8 +436,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <tr><th>점수 핸디캡 MAE</th><td>${m.spread_model.mae}점 (표준편차 σ=${m.spread_model.residual_sigma})</td></tr>
             <tr><th>총점(언더오버) MAE</th><td>${m.total_model.mae}점 (표준편차 σ=${m.total_model.residual_sigma})</td></tr>
           </table>
-          <p class="meta" style="margin-top:12px;">※ 본 모델은 Elo 레이팅, 최근 5/10/20경기 Four Factors(eFG%, TOV%, ORB%, FTr), ORtg/DRtg/Pace, 홈·원정 스플릿, 백투백/휴식일 피로도, 당일 부상자 기여도 보정을 통합한 앙상블 모델입니다.</p>
         </div>
+        ${qHtml}
       `;
     }
 
@@ -461,6 +476,14 @@ def build_dashboard(
         except Exception:
             pass
 
+    q_metrics_path = MODELS_DIR / "quarter_metrics.json"
+    quarter_backtest_metrics: dict[str, Any] = {}
+    if q_metrics_path.exists():
+        try:
+            quarter_backtest_metrics = json.loads(q_metrics_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
     payload = {
         "slate_date": slate_date,
         "updated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
@@ -468,6 +491,7 @@ def build_dashboard(
         "recent_history": history[:80],
         "accuracy_summary": accuracy_summary,
         "backtest_metrics": backtest_metrics,
+        "quarter_backtest_metrics": quarter_backtest_metrics,
     }
 
     (DOCS_DIR / "data.json").write_text(

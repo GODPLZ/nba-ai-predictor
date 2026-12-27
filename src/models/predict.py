@@ -8,6 +8,7 @@ from scipy.stats import norm
 
 from config.settings import team_ko
 from src.features.engineer import TeamHistoryState, build_live_feature_row
+from src.models.quarter_ml import TeamQuarterState, predict_quarters_ml
 from src.models.quarters import build_deep_matchup_stats, predict_game_quarters
 
 
@@ -36,6 +37,8 @@ def predict_slate(
     odds_map: dict[tuple[str, str], dict[str, Any]],
     games_df: pd.DataFrame | None = None,
     quarter_profiles: dict[str, dict[str, Any]] | None = None,
+    q_bundle: dict[str, Any] | None = None,
+    q_states: dict[str, TeamQuarterState] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Generate Win (Moneyline), Point Spread (핸디캡), and Over/Under (오버언더) predictions
@@ -248,16 +251,29 @@ def predict_slate(
             "result": None,  # Populated automatically after game finishes
         }
 
-        # Attach 1Q-4Q & 1H/2H quarter predictions
-        pred_item["quarters"] = predict_game_quarters(
-            home_team=h,
-            away_team=a,
-            pred_home_score=pred_home_score,
-            pred_away_score=pred_away_score,
-            home_b2b=bool(feat_dict["h_is_b2b"] >= 1.0),
-            away_b2b=bool(feat_dict["a_is_b2b"] >= 1.0),
-            q_profiles=quarter_profiles or {},
-        )
+        # Attach 1Q-4Q & 1H/2H quarter predictions (prefer dedicated 7,013-game Quarter ML models!)
+        if q_bundle is not None and q_states is not None:
+            pred_item["quarters"] = predict_quarters_ml(
+                home_team=h,
+                away_team=a,
+                full_feat_dict=feat_dict,
+                q_states=q_states,
+                q_bundle=q_bundle,
+                home_inj_pen=h_pen,
+                away_inj_pen=a_pen,
+                pred_home_score=pred_home_score,
+                pred_away_score=pred_away_score,
+            )
+        else:
+            pred_item["quarters"] = predict_game_quarters(
+                home_team=h,
+                away_team=a,
+                pred_home_score=pred_home_score,
+                pred_away_score=pred_away_score,
+                home_b2b=bool(feat_dict["h_is_b2b"] >= 1.0),
+                away_b2b=bool(feat_dict["a_is_b2b"] >= 1.0),
+                q_profiles=quarter_profiles or {},
+            )
 
         # Attach deep stats (Last 5 games, H2H, Four Factors, AI reasoning bullets)
         if games_df is not None and not games_df.empty:

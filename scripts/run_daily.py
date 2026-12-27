@@ -19,6 +19,11 @@ from src.data.fetch_schedule import fetch_upcoming_games
 from src.evaluate.track_results import grade_pending_predictions, upsert_predictions
 from src.features.engineer import build_feature_dataset
 from src.models.predict import predict_slate
+from src.models.quarter_ml import (
+    build_quarter_feature_dataset,
+    load_quarter_model_bundle,
+    train_and_evaluate_quarter_models,
+)
 from src.models.quarter_patterns import build_conditional_quarter_patterns, fetch_multiseason_quarters
 from src.models.quarters import build_team_quarter_profiles
 from src.models.train import load_model_bundle, train_and_evaluate
@@ -45,9 +50,19 @@ def main() -> None:
 
     model_path = MODELS_DIR / "nba_models.joblib"
     if args.retrain or not model_path.exists():
-        print("\n=== [2.5/6] Training / Refreshing Models ===")
+        print("\n=== [2.5/6] Training / Refreshing Full-Game Models ===")
         train_and_evaluate(feature_df, feature_cols)
     bundle = load_model_bundle(model_path)
+
+    # Multi-season quarter linescores -> Dedicated 6-period Quarter ML models + Conditional Patterns
+    ms_q = fetch_multiseason_quarters(refresh_current=True)
+    q_feat_df, q_cols, q_states = build_quarter_feature_dataset(feature_df, ms_q)
+    q_model_path = MODELS_DIR / "nba_quarter_models.joblib"
+    if args.retrain or not q_model_path.exists():
+        print("\n=== [2.6/6] Training / Refreshing Dedicated Quarter ML Models ===")
+        q_bundle, _ = train_and_evaluate_quarter_models(q_feat_df, q_cols)
+    else:
+        q_bundle = load_quarter_model_bundle(q_model_path)
 
     print("\n=== [3/6] Fetching Today's NBA Slate, Injuries & Odds ===")
     slate_date, upcoming_games = fetch_upcoming_games(target_us_date=args.date)
@@ -56,10 +71,8 @@ def main() -> None:
     player_impacts = fetch_player_impact_table()
     injuries = fetch_injury_report(player_impacts)
     odds_map = fetch_nba_odds()
-    quarters_df = fetch_quarter_linescores()
-    quarter_profiles = build_team_quarter_profiles(quarters_df)
 
-    print("\n=== [4/6] Predicting Win / Spread / Over-Under / Quarters ===")
+    print("\n=== [4/6] Predicting Win / Spread / Over-Under / Dedicated ML Quarters ===")
     predictions = predict_slate(
         games=upcoming_games,
         bundle=bundle,
@@ -68,7 +81,8 @@ def main() -> None:
         injuries=injuries,
         odds_map=odds_map,
         games_df=games_df,
-        quarter_profiles=quarter_profiles,
+        q_bundle=q_bundle,
+        q_states=q_states,
     )
 
     # Save daily JSON snapshot & merge into history.json
@@ -84,7 +98,6 @@ def main() -> None:
         accuracy_summary=grading_info["summary"],
     )
     try:
-        ms_q = fetch_multiseason_quarters(refresh_current=True)
         build_conditional_quarter_patterns(ms_q)
     except Exception as exc:
         print(f"[WARN] Could not refresh conditional quarter patterns: {exc}")
