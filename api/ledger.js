@@ -115,18 +115,9 @@ function parseStakeAmount(text) {
   return null;
 }
 
-function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) {
-  // Strip leading command keyword ("기록", "배팅", "벳", "진입", "매수", "/bet")
-  const body = text.replace(/^(?:\/?bet|기록|배팅|베팅|벳|진입|매수)\s*/i, "").trim();
-  if (!body) return null;
-
-  const stake = parseStakeAmount(body);
-  // Strip stake text so numbers in stake never collide with odds/lines!
-  const noStake = body
-    .replace(/\d+(?:\.\d+)?\s*만\s*원?/g, " ")
-    .replace(/\d+(?:\.\d+)?\s*천\s*원?/g, " ")
-    .replace(/(?:\d{1,3}(?:,\d{3})+|\d{4,8})\s*원?/g, " ")
-    .replace(/\d+(?:\.\d+)?\s*(?:u|유닛)/gi, " ");
+function parseSingleLeg(segText, nbaGames, krAll, krModule, nbaFindTeamCodes) {
+  const noStake = segText.trim();
+  if (!noStake) return null;
 
   // Detect period (FULL, Q1..Q4, 1H, 2H, S1)
   let period = "FULL";
@@ -141,7 +132,6 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
 
   const cleaned = noStake.replace(/[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h|전반|후반/gi, " ");
 
-  // Parse market, line, direction, odds
   let market = "MONEYLINE", line = null, totalDir = null, odds = null, span = "";
   const ouM = cleaned.match(/(오버|언더|over|under)\s*(\d{2,3}(?:\.\d)?)/i) || cleaned.match(/(\d{2,3}(?:\.\d)?)\s*(오버|언더|over|under)/i);
   if (ouM) {
@@ -161,16 +151,15 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
 
   let forOdds = span ? cleaned.replace(span, " ") : cleaned;
   forOdds = forOdds.replace(/[+-]\s*\d{1,2}(?:\.\d)?/g, " ");
-  for (const m of forOdds.matchAll(/(?:^|[^\d.+-])(\d\.\d{1,2})(배)?(?=$|[^\d.])/g)) {
+  for (const m of forOdds.matchAll(/(?:^|[^\d.+-])(\d{1,2}\.\d{1,2})(배)?(?=$|[^\d.])/g)) {
     if (m[1].endsWith(".5") && !m[2]) continue;
     const v = Number(m[1]);
-    if (v >= 1.05 && v <= 15.0) { odds = v; break; }
+    if (v >= 1.05 && v <= 50.0) { odds = v; break; }
   }
-  if (!odds) odds = 1.85; // sensible default if user omitted odds
 
-  // Match to KR league first if KR team detected, else NBA
+  // Match KR league first if KR team detected, else NBA
   let league = "NBA", sport = "basketball", game = null, pickSide = "HOME", pickKo = "";
-  const krIntent = krModule.detectKrIntent(body);
+  const krIntent = krModule.detectKrIntent(noStake);
   if (krIntent && krIntent.type === "team") {
     league = krIntent.league.toUpperCase();
     sport = krModule.KR_LEAGUE_META[krIntent.league]?.sport || "basketball";
@@ -184,7 +173,7 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
       pickKo = krIntent.ko;
     }
   } else {
-    const codes = nbaFindTeamCodes(body);
+    const codes = nbaFindTeamCodes(noStake);
     if (codes.size > 0) {
       const codeArr = [...codes];
       game = (nbaGames || []).find((g) => codes.has(g.home_team) || codes.has(g.away_team)) || null;
@@ -198,7 +187,6 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
     }
   }
 
-  // Volleyball set handicap vs point spread distinction
   if (sport === "volleyball" && market === "SPREAD" && line !== null && Math.abs(line) <= 2.5) {
     market = "SET_SPREAD";
   }
@@ -209,11 +197,10 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
       ? `${pickKo} 세트핸디 ${fmtSign(line)}`
       : market === "SPREAD"
         ? `${pickKo} ${period === "FULL" ? "" : `${periodLabel} `}핸디 ${fmtSign(line)}`
-        : `${pickKo || body.slice(0, 12)} ${period === "FULL" ? "승" : `${periodLabel} 승`}`;
+        : `${pickKo || noStake.slice(0, 12)} ${period === "FULL" ? "승" : `${periodLabel} 승`}`;
 
   const nowKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   return {
-    date_kst: nowKst,
     league,
     sport,
     game_key: game?.game_key || null,
@@ -230,9 +217,93 @@ function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) 
     period,
     line,
     total_dir: totalDir,
-    odds: Number(odds),
-    stake: stake || 10000,
+    leg_odds: odds,
     label: label.trim(),
+    status: "PENDING",
+    result_score: null,
+  };
+}
+
+function parseBetRecordInput(text, nbaGames, krAll, krModule, nbaFindTeamCodes) {
+  // Strip leading command keyword ("기록", "배팅", "벳", "진입", "매수", "/bet")
+  const body = text.replace(/^(?:\/?bet|기록|배팅|베팅|벳|진입|매수)\s*/i, "").trim();
+  if (!body) return null;
+
+  const stake = parseStakeAmount(body);
+  // Strip stake text so numbers in stake never collide with odds/lines!
+  const noStake = body
+    .replace(/\d+(?:\.\d+)?\s*만\s*원?/g, " ")
+    .replace(/\d+(?:\.\d+)?\s*천\s*원?/g, " ")
+    .replace(/(?:\d{1,3}(?:,\d{3})+|\d{4,8})\s*원?/g, " ")
+    .replace(/\d+(?:\.\d+)?\s*(?:u|유닛)/gi, " ")
+    .trim();
+
+  // Split multi-leg parlays cleanly by "/", ",", " + ", "랑", "하고", newline
+  // Note: protect "+5.5" handicap sign by ONLY splitting "+" when NOT immediately followed by a digit!
+  const rawSegs = noStake
+    .split(/\s*(?:\/|,|\n|\+(?!\s*\d)|랑\s+|하고\s+|이랑\s+|및\s+)\s*/g)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const nowKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+  // Check if last segment is ONLY a combined parlay odds number (e.g. "대한항공 -1.5 / 흥국 언더180.5 / 3.24")
+  let explicitTotalOdds = null;
+  const segs = [...rawSegs];
+  if (segs.length >= 2 && /^@?\s*\d{1,2}\.\d{1,2}\s*배?$/.test(segs[segs.length - 1])) {
+    explicitTotalOdds = Number(segs.pop().replace(/[@배\s]/g, ""));
+  }
+
+  // Multi-leg Parlay (다폴: 2+ legs)
+  if (segs.length >= 2) {
+    const legs = segs
+      .map((s) => parseSingleLeg(s, nbaGames, krAll, krModule, nbaFindTeamCodes))
+      .filter(Boolean);
+    if (legs.length >= 2) {
+      let totalOdds = explicitTotalOdds;
+      if (!totalOdds) {
+        // Case A: every leg has its own odds -> multiply them!
+        if (legs.every((l) => l.leg_odds && l.leg_odds > 1.0)) {
+          totalOdds = Number(legs.reduce((acc, l) => acc * l.leg_odds, 1.0).toFixed(2));
+        } else {
+          // Case B: user put combined odds at the end of the last leg (e.g. "대한항공 -1.5 + 흥국 언더180.5 3.24 5만")
+          const lastOdds = legs[legs.length - 1].leg_odds;
+          if (lastOdds && lastOdds >= 1.5) {
+            totalOdds = lastOdds;
+            legs[legs.length - 1].leg_odds = null;
+          } else {
+            totalOdds = Number(Math.pow(1.85, legs.length).toFixed(2));
+          }
+        }
+      }
+      const uniqueLeagues = [...new Set(legs.map((l) => l.league))];
+      const parlayLeague = uniqueLeagues.length === 1 ? uniqueLeagues[0] : "PARLAY";
+      return {
+        date_kst: nowKst,
+        is_parlay: true,
+        league: parlayLeague,
+        sport: "parlay",
+        game_key: legs.some((l) => l.game_key) ? `PARLAY_${legs.length}` : null,
+        legs,
+        odds: Number(totalOdds),
+        stake: stake || 10000,
+        label: `[${legs.length}폴] ${legs.map((l) => l.label).join(" + ")}`,
+        status: "PENDING",
+        profit: 0,
+        result_score: null,
+      };
+    }
+  }
+
+  // Single-leg bet
+  const leg = parseSingleLeg(noStake, nbaGames, krAll, krModule, nbaFindTeamCodes);
+  if (!leg) return null;
+  return {
+    date_kst: nowKst,
+    is_parlay: false,
+    ...leg,
+    odds: Number(leg.leg_odds || explicitTotalOdds || 1.85),
+    stake: stake || 10000,
     status: "PENDING",
     profit: 0,
     result_score: null,
@@ -293,16 +364,74 @@ function gradeOutcome(bet, homeScore, awayScore, homeQ = null, awayQ = null, hom
   return { status, profit, result_score: scoreStr };
 }
 
+async function settleSingleUnit(unit, espnEvents, nbaData) {
+  if (unit.league === "NBA") {
+    let ev = espnEvents.find((e) => unit.espn_id && String(e.id) === String(unit.espn_id));
+    if (!ev && unit.home_team && unit.away_team) {
+      ev = espnEvents.find((e) => {
+        const comps = e.competitions?.[0]?.competitors || [];
+        const h = comps.find((c) => c.homeAway === "home")?.team?.abbreviation;
+        const a = comps.find((c) => c.homeAway === "away")?.team?.abbreviation;
+        return h && a && (h === unit.home_team || unit.home_team.startsWith(h)) && (a === unit.away_team || unit.away_team.startsWith(a));
+      });
+    }
+    const comp = ev?.competitions?.[0];
+    if (comp?.status?.type?.completed) {
+      const h = comp.competitors.find((c) => c.homeAway === "home");
+      const a = comp.competitors.find((c) => c.homeAway === "away");
+      const hs = Number(h?.score || 0), as_ = Number(a?.score || 0);
+      const hq = (h?.linescores || []).map((x) => Number(x.value || 0));
+      const aq = (a?.linescores || []).map((x) => Number(x.value || 0));
+      return gradeOutcome({ ...unit, stake: unit.stake || 10000, odds: unit.odds || unit.leg_odds || 1.85 }, hs, as_, hq, aq);
+    }
+    const hItem = (nbaData?.recent_history || []).find((x) => x.game_key === unit.game_key && x.result);
+    if (hItem?.result) {
+      const r = hItem.result;
+      return gradeOutcome({ ...unit, stake: unit.stake || 10000, odds: unit.odds || unit.leg_odds || 1.85 }, r.home_score, r.away_score, r.home_q || null, r.away_q || null);
+    }
+    return null;
+  }
+  if (unit.naver_id) {
+    try {
+      const r = await fetch(`${NAVER_URL}/${encodeURIComponent(unit.naver_id)}`, { headers: NAVER_HDR, cache: "no-store" });
+      if (r.ok) {
+        const g = (await r.json())?.result?.game;
+        if (g && g.statusCode === "RESULT") {
+          const fakeBet = { ...unit, stake: unit.stake || 10000, odds: unit.odds || unit.leg_odds || 1.85 };
+          if (unit.sport === "volleyball") {
+            const sets = g.currentScoreBySet || [];
+            const hSets = Number(g.homeTeamScore || 0), aSets = Number(g.awayTeamScore || 0);
+            const hS = sets.map((s) => Number(s.homeScore || 0)), aS = sets.map((s) => Number(s.awayScore || 0));
+            return gradeOutcome(fakeBet, hS.reduce((x, y) => x + y, 0), aS.reduce((x, y) => x + y, 0), hS, aS, hSets, aSets);
+          }
+          const hs = Number(g.homeTeamScore || 0), as_ = Number(g.awayTeamScore || 0);
+          const hq = (g.homeTeamScoreByQuarter || []).map((x) => Number(x || 0));
+          const aq = (g.awayTeamScoreByQuarter || []).map((x) => Number(x || 0));
+          return gradeOutcome(fakeBet, hs, as_, hq, aq);
+        }
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
 async function autoSettleLedger(ledger, nbaData, krAll) {
   const pending = ledger.bets.filter((b) => b.status === "PENDING");
   if (!pending.length) return [];
 
   const newlySettled = [];
-  // Fetch ESPN scoreboards for pending NBA dates (deduplicated)
-  const nbaDates = [...new Set(pending.filter((b) => b.league === "NBA" && b.us_date).map((b) => b.us_date.replace(/-/g, "")))];
+  // Collect all NBA dates across both single bets and parlay legs
+  const dateSet = new Set();
+  for (const b of pending) {
+    if (b.is_parlay && Array.isArray(b.legs)) {
+      for (const l of b.legs) if (l.league === "NBA" && l.us_date) dateSet.add(l.us_date.replace(/-/g, ""));
+    } else if (b.league === "NBA" && b.us_date) {
+      dateSet.add(b.us_date.replace(/-/g, ""));
+    }
+  }
   const espnEvents = [];
   await Promise.all(
-    nbaDates.slice(0, 4).map(async (d) => {
+    [...dateSet].slice(0, 4).map(async (d) => {
       try {
         const r = await fetch(`${ESPN_SB_URL}?dates=${d}`, { cache: "no-store" });
         if (r.ok) {
@@ -314,76 +443,46 @@ async function autoSettleLedger(ledger, nbaData, krAll) {
   );
 
   for (const bet of pending) {
-    if (bet.league === "NBA") {
-      // 1) Try ESPN finished event directly (includes quarter linescores!)
-      let ev = espnEvents.find((e) => bet.espn_id && String(e.id) === String(bet.espn_id));
-      if (!ev && bet.home_team && bet.away_team) {
-        ev = espnEvents.find((e) => {
-          const comps = e.competitions?.[0]?.competitors || [];
-          const h = comps.find((c) => c.homeAway === "home")?.team?.abbreviation;
-          const a = comps.find((c) => c.homeAway === "away")?.team?.abbreviation;
-          return h && a && (h === bet.home_team || bet.home_team.startsWith(h)) && (a === bet.away_team || bet.away_team.startsWith(a));
-        });
-      }
-      const comp = ev?.competitions?.[0];
-      if (comp?.status?.type?.completed) {
-        const h = comp.competitors.find((c) => c.homeAway === "home");
-        const a = comp.competitors.find((c) => c.homeAway === "away");
-        const hs = Number(h?.score || 0), as_ = Number(a?.score || 0);
-        const hq = (h?.linescores || []).map((x) => Number(x.value || 0));
-        const aq = (a?.linescores || []).map((x) => Number(x.value || 0));
-        const res = gradeOutcome(bet, hs, as_, hq, aq);
+    if (bet.is_parlay && Array.isArray(bet.legs)) {
+      for (const leg of bet.legs) {
+        if (leg.status !== "PENDING") continue;
+        const res = await settleSingleUnit(leg, espnEvents, nbaData);
         if (res) {
-          Object.assign(bet, res, { settled_at: new Date().toISOString() });
-          newlySettled.push(bet);
-          continue;
+          leg.status = res.status;
+          leg.result_score = res.result_score;
         }
       }
-      // 2) Fallback: nbaData.recent_history
-      const hItem = (nbaData?.recent_history || []).find((x) => x.game_key === bet.game_key && x.result);
-      if (hItem?.result) {
-        const r = hItem.result;
-        const hq = r.home_q || null, aq = r.away_q || null;
-        const res = gradeOutcome(bet, r.home_score, r.away_score, hq, aq);
-        if (res) {
-          Object.assign(bet, res, { settled_at: new Date().toISOString() });
-          newlySettled.push(bet);
-        }
-      }
-    } else if (bet.naver_id) {
-      // Korean 4-league direct Naver lookup (works immediately after game finishes!)
-      try {
-        const r = await fetch(`${NAVER_URL}/${encodeURIComponent(bet.naver_id)}`, { headers: NAVER_HDR, cache: "no-store" });
-        if (r.ok) {
-          const g = (await r.json())?.result?.game;
-          if (g && g.statusCode === "RESULT") {
-            if (bet.sport === "volleyball") {
-              const sets = g.currentScoreBySet || [];
-              const hSets = Number(g.homeTeamScore || 0);
-              const aSets = Number(g.awayTeamScore || 0);
-              const hS = sets.map((s) => Number(s.homeScore || 0));
-              const aS = sets.map((s) => Number(s.awayScore || 0));
-              const hPts = hS.reduce((x, y) => x + y, 0);
-              const aPts = aS.reduce((x, y) => x + y, 0);
-              const res = gradeOutcome(bet, hPts, aPts, hS, aS, hSets, aSets);
-              if (res) {
-                Object.assign(bet, res, { settled_at: new Date().toISOString() });
-                newlySettled.push(bet);
-              }
-            } else {
-              const hs = Number(g.homeTeamScore || 0);
-              const as_ = Number(g.awayTeamScore || 0);
-              const hq = (g.homeTeamScoreByQuarter || []).map((x) => Number(x || 0));
-              const aq = (g.awayTeamScoreByQuarter || []).map((x) => Number(x || 0));
-              const res = gradeOutcome(bet, hs, as_, hq, aq);
-              if (res) {
-                Object.assign(bet, res, { settled_at: new Date().toISOString() });
-                newlySettled.push(bet);
-              }
-            }
+      // Standard parlay rules: any LOSS -> entire parlay LOSS immediately!
+      if (bet.legs.some((l) => l.status === "LOSS")) {
+        bet.status = "LOSS";
+        bet.profit = -Math.round(bet.stake);
+        bet.result_score = bet.legs.map((l) => `${l.status === "WIN" ? "✅" : l.status === "LOSS" ? "❌" : l.status === "PUSH" ? "➖" : "⏳"}`).join("");
+        bet.settled_at = new Date().toISOString();
+        newlySettled.push(bet);
+      } else if (bet.legs.every((l) => l.status === "WIN" || l.status === "PUSH")) {
+        const allPush = bet.legs.every((l) => l.status === "PUSH");
+        if (allPush) {
+          bet.status = "PUSH";
+          bet.profit = 0;
+        } else {
+          // If individual leg odds exist and any leg pushed, recompute effective odds (push leg = 1.0)
+          let effOdds = bet.odds;
+          if (bet.legs.some((l) => l.status === "PUSH") && bet.legs.every((l) => l.leg_odds)) {
+            effOdds = Number(bet.legs.reduce((acc, l) => acc * (l.status === "PUSH" ? 1.0 : l.leg_odds), 1.0).toFixed(2));
           }
+          bet.status = "WIN";
+          bet.profit = Math.round(bet.stake * (effOdds - 1.0));
         }
-      } catch (_) {}
+        bet.result_score = bet.legs.map((l) => (l.status === "WIN" ? "✅" : "➖")).join("");
+        bet.settled_at = new Date().toISOString();
+        newlySettled.push(bet);
+      }
+    } else {
+      const res = await settleSingleUnit(bet, espnEvents, nbaData);
+      if (res) {
+        Object.assign(bet, res, { settled_at: new Date().toISOString() });
+        newlySettled.push(bet);
+      }
     }
   }
   return newlySettled;
@@ -397,10 +496,9 @@ function formatLedgerDashboard(ledger, newlySettled = []) {
         "📒 <b>내 비공개 배팅 가계부</b> (100% 본인 텔레그램 전용)\n\n" +
         "아직 기록된 배팅이 없습니다.\n" +
         "아래처럼 한 줄만 보내면 <b>자동 기록 + 경기 종료 후 자동 정산</b>됩니다!\n\n" +
-        "• <code>기록 대한항공 -1.5 1.75 5만</code>\n" +
-        "• <code>기록 애틀 -5.5 1.85 3만</code>\n" +
-        "• <code>기록 흥국생명 180.5언더 1.85 5만</code>\n" +
-        "• <code>기록 보스턴 1쿼 승 1.70 2만</code>",
+        "• <code>기록 대한항공 -1.5 1.75 5만</code> (단폴)\n" +
+        "• <code>기록 대한항공 -1.5 / 흥국생명 180.5언더 3.24 5만</code> (다폴·합산배당)\n" +
+        "• <code>기록 애틀 -5.5 1.85 / 보스턴 승 1.60 3만</code> (다폴·배당 자동곱셈)",
       markup: {
         inline_keyboard: [[{ text: "🏀 NBA 오늘 경기", callback_data: "menu:today" }, { text: "🇰🇷 국내 4종목", callback_data: "kr:hub" }]],
       },
@@ -444,7 +542,7 @@ function formatLedgerDashboard(ledger, newlySettled = []) {
     byLg[k].stake += Number(b.stake || 0);
     byLg[k].profit += Number(b.profit || 0);
   }
-  const lgNames = { NBA: "🇺🇸 NBA", KBL: "🏀 KBL", WKBL: "🏀 WKBL", KOVO_M: "🏐 남배", KOVO_W: "🏐 여배" };
+  const lgNames = { NBA: "🇺🇸 NBA", KBL: "🏀 KBL", WKBL: "🏀 WKBL", KOVO_M: "🏐 남배", KOVO_W: "🏐 여배", PARLAY: "🎯 혼합다폴" };
   const lgEntries = Object.entries(byLg);
   if (lgEntries.length) {
     lines.push(`\n📊 <b>종목별 수익률</b>`);
@@ -458,7 +556,12 @@ function formatLedgerDashboard(ledger, newlySettled = []) {
   if (pending.length) {
     lines.push(`\n⏳ <b>진행/대기 중 (${pending.length}건)</b>`);
     for (const b of pending.slice(-6).reverse()) {
-      lines.push(`• #${b.id} [${b.league}] ${esc(b.label)} @${b.odds} (${fmtStake(b.stake)})`);
+      if (b.is_parlay && Array.isArray(b.legs)) {
+        const legProg = b.legs.map((l) => `${l.status === "WIN" ? "✅" : l.status === "PUSH" ? "➖" : "⏳"}${esc(l.label)}`).join(" + ");
+        lines.push(`• #${b.id} [${b.legs.length}폴] ${legProg} @${b.odds} (${fmtStake(b.stake)})`);
+      } else {
+        lines.push(`• #${b.id} [${b.league}] ${esc(b.label)} @${b.odds} (${fmtStake(b.stake)})`);
+      }
     }
   }
 
