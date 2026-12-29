@@ -1,0 +1,274 @@
+[
+  {
+    "league": "KBL",
+    "sport": "basketball",
+    "game_key": "KBL_20261229_KBL_LG@KBL_KGC",
+    "naver_id": "2026122970504901124",
+    "us_date": "2026-12-29",
+    "tipoff_kst": "12/29 19:00 KST",
+    "home_team": "KBL_KGC",
+    "away_team": "KBL_LG",
+    "home_ko": "정관장",
+    "away_ko": "LG",
+    "elo_home": 1586.9,
+    "elo_away": 1528.0,
+    "pred_home_score": 81.0,
+    "pred_away_score": 79.0,
+    "pred_margin_home": 2.0,
+    "pred_total": 160.0,
+    "moneyline": {
+      "home_win_prob": 0.6272,
+      "away_win_prob": 0.3728,
+      "pick_team": "KBL_KGC",
+      "pick_ko": "정관장",
+      "pick_prob": 0.6272,
+      "tier": "B"
+    },
+    "spread": {
+      "fair_home_spread": -2.0,
+      "pred_home_margin": 2.0,
+      "sigma": 11.66
+    },
+    "total": {
+      "pred_total": 160.0,
+      "sigma": 16.34
+    },
+    "context": {
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "exp_pace": 73.1,
+      "notes": []
+    },
+    "quarters": {
+      "q1": {
+        "home": 20.2,
+        "away": 20.6,
+        "margin_home": -0.4,
+        "total": 40.8,
+        "home_win_prob": 0.4766,
+        "pick_team": "KBL_LG",
+        "pick_ko": "LG",
+        "pick_prob": 0.5234,
+        "tier": "C",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q2": {
+        "home": 21.5,
+        "away": 20.1,
+        "margin_home": 1.4,
+        "total": 41.6,
+        "home_win_prob": 0.5941,
+        "pick_team": "KBL_KGC",
+        "pick_ko": "정관장",
+        "pick_prob": 0.5941,
+        "tier": "B",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q3": {
+        "home": 20.9,
+        "away": 20.2,
+        "margin_home": 0.7,
+        "total": 41.1,
+        "home_win_prob": 0.5459,
+        "pick_team": "KBL_KGC",
+        "pick_ko": "정관장",
+        "pick_prob": 0.5459,
+        "tier": "C",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q4": {
+        "home": 18.4,
+        "away": 18.2,
+        "margin_home": 0.2,
+        "total": 36.5,
+        "home_win_prob": 0.5147,
+        "pick_team": "KBL_KGC",
+        "pick_ko": "정관장",
+        "pick_prob": 0.5147,
+        "tier": "C",
+        "margin_sigma": 6.3,
+        "total_sigma": 7.9
+      },
+      "first_half": {
+        "home": 41.7,
+        "away": 40.7,
+        "margin_home": 1.1,
+        "total": 82.4,
+        "home_win_prob": 0.5504,
+        "pick_team": "KBL_KGC",
+        "pick_ko": "정관장",
+        "pick_prob": 0.5504,
+        "tier": "C",
+        "margin_sigma": 8.5,
+        "total_sigma": 10.6
+      },
+      "second_half": {
+        "home": 39.3,
+        "away": 38.3,
+        "margin_home": 0.9,
+        "total": 77.6,
+        "home_win_prob": 0.5418,
+        "pick_team": "KBL_KGC",
+        "pick_ko": "정관장",
+        "pick_prob": 0.5418,
+        "tier": "C",
+        "margin_sigma": 8.8,
+        "total_sigma": 11.0
+      },
+      "home_profile": {
+        "games": 20,
+        "avg_for": [
+          21.3,
+          21.6,
+          21.2,
+          18.5
+        ],
+        "avg_against": [
+          20.2,
+          20.6,
+          20.5,
+          17.9
+        ],
+        "avg_margin": [
+          1.0,
+          1.0,
+          0.7,
+          0.6
+        ],
+        "for_share": [
+          0.2576640581622327,
+          0.2621273711727914,
+          0.256490151881033,
+          0.2237184187839428
+        ],
+        "against_share": [
+          0.25558806805227313,
+          0.2600953969891646,
+          0.2584009691303081,
+          0.22591556582825414
+        ]
+      },
+      "away_profile": {
+        "games": 20,
+        "avg_for": [
+          22.0,
+          20.8,
+          21.1,
+          19.4
+        ],
+        "avg_against": [
+          19.4,
+          22.1,
+          21.2,
+          18.9
+        ],
+        "avg_margin": [
+          2.6,
+          -1.2,
+          -0.1,
+          0.5
+        ],
+        "for_share": [
+          0.2637200060779153,
+          0.25012041249309247,
+          0.25382894545639595,
+          0.23233063597259634
+        ],
+        "against_share": [
+          0.23770877825250572,
+          0.27050153959373374,
+          0.2599850781554686,
+          0.23180460399829195
+        ]
+      }
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-26",
+          "opp": "DB",
+          "wl": "W",
+          "score": "76-71"
+        },
+        {
+          "date": "2026-12-24",
+          "opp": "KT",
+          "wl": "W",
+          "score": "85-70"
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "가스공사",
+          "wl": "L",
+          "score": "92-99"
+        },
+        {
+          "date": "2026-12-16",
+          "opp": "KCC",
+          "wl": "L",
+          "score": "80-90"
+        },
+        {
+          "date": "2026-12-13",
+          "opp": "SK",
+          "wl": "L",
+          "score": "64-69"
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-27",
+          "opp": "소노",
+          "wl": "L",
+          "score": "66-80"
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "가스공사",
+          "wl": "L",
+          "score": "72-77"
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "KCC",
+          "wl": "W",
+          "score": "90-86"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "KT",
+          "wl": "W",
+          "score": "101-90"
+        },
+        {
+          "date": "2026-12-14",
+          "opp": "삼성",
+          "wl": "W",
+          "score": "83-69"
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 112.5,
+          "drtg_10": 106.5,
+          "netrtg_10": 6.0,
+          "efg_pct_10": 52.0,
+          "pace_10": 73.1
+        },
+        "away": {
+          "ortg_10": 114.1,
+          "drtg_10": 110.2,
+          "netrtg_10": 3.9,
+          "efg_pct_10": 54.5,
+          "pace_10": 71.6
+        }
+      }
+    },
+    "result": null
+  }
+]

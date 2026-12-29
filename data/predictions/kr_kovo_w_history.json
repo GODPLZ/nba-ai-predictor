@@ -1,0 +1,70 @@
+[
+  {
+    "league": "KOVO_W",
+    "sport": "volleyball",
+    "game_key": "KOVO_W_20261229_VW_HEUNG@VW_GS",
+    "naver_id": "20261229023F102",
+    "us_date": "2026-12-29",
+    "tipoff_kst": "12/29 19:00 KST",
+    "home_team": "VW_GS",
+    "away_team": "VW_HEUNG",
+    "home_ko": "GS칼텍스",
+    "away_ko": "흥국생명",
+    "elo_home": 1610.4,
+    "elo_away": 1487.7,
+    "pred_sets": 3.83,
+    "pred_set_margin_home": 0.9,
+    "pred_point_margin_home": 5.7,
+    "pred_total": 169.3,
+    "moneyline": {
+      "home_win_prob": 0.7188,
+      "away_win_prob": 0.2812,
+      "pick_team": "VW_GS",
+      "pick_ko": "GS칼텍스",
+      "pick_prob": 0.7188,
+      "tier": "A"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.394,
+      "away_minus_1_5_prob": 0.1433,
+      "pick_label": "흥국생명 +1.5",
+      "pick_prob": 0.606,
+      "tier": "B"
+    },
+    "spread": {
+      "fair_home_point_spread": -5.5,
+      "pred_home_margin": 5.7,
+      "sigma": 13.91
+    },
+    "total": {
+      "pred_total": 169.3,
+      "sigma": 28.42
+    },
+    "set1": {
+      "pick_team": "VW_GS",
+      "pick_ko": "GS칼텍스",
+      "pick_prob": 0.6623,
+      "pred_total": 45.7,
+      "tier": "A"
+    },
+    "team_stats": {
+      "home": {
+        "atk": 43.8,
+        "blk": 2.84,
+        "srv": 1.24,
+        "rcv": 30.5,
+        "err": 4.5,
+        "rest": 4
+      },
+      "away": {
+        "atk": 36.3,
+        "blk": 2.22,
+        "srv": 0.87,
+        "rcv": 32.9,
+        "err": 4.9,
+        "rest": 5
+      }
+    },
+    "result": null
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "league": "WKBL",
+    "sport": "basketball",
+    "game_key": "WKBL_20261230_WKBL_SHIN@WKBL_BNK",
+    "naver_id": "202612300470151",
+    "us_date": "2026-12-30",
+    "tipoff_kst": "12/30 19:00 KST",
+    "home_team": "WKBL_BNK",
+    "away_team": "WKBL_SHIN",
+    "home_ko": "BNK 썸",
+    "away_ko": "신한은행",
+    "elo_home": 1460.1,
+    "elo_away": 1515.7,
+    "pred_home_score": 66.3,
+    "pred_away_score": 67.7,
+    "pred_margin_home": -1.4,
+    "pred_total": 134.1,
+    "moneyline": {
+      "home_win_prob": 0.4389,
+      "away_win_prob": 0.5611,
+      "pick_team": "WKBL_SHIN",
+      "pick_ko": "신한은행",
+      "pick_prob": 0.5611,
+      "tier": "C"
+    },
+    "spread": {
+      "fair_home_spread": 1.5,
+      "pred_home_margin": -1.4,
+      "sigma": 12.96
+    },
+    "total": {
+      "pred_total": 134.1,
+      "sigma": 11.74
+    },
+    "context": {
+      "home_rest_days": 4,
+      "away_rest_days": 3,
+      "home_b2b": false,
+      "away_b2b": false,
+      "exp_pace": 68.4,
+      "notes": []
+    },
+    "quarters": {
+      "q1": {
+        "home": 16.3,
+        "away": 18.3,
+        "margin_home": -2.0,
+        "total": 34.5,
+        "home_win_prob": 0.3561,
+        "pick_team": "WKBL_SHIN",
+        "pick_ko": "신한은행",
+        "pick_prob": 0.6439,
+        "tier": "A",
+        "margin_sigma": 5.4,
+        "total_sigma": 6.8
+      },
+      "q2": {
+        "home": 17.5,
+        "away": 16.4,
+        "margin_home": 1.1,
+        "total": 33.8,
+        "home_win_prob": 0.5791,
+        "pick_team": "WKBL_BNK",
+        "pick_ko": "BNK 썸",
+        "pick_prob": 0.5791,
+        "tier": "B",
+        "margin_sigma": 5.4,
+        "total_sigma": 6.8
+      },
+      "q3": {
+        "home": 17.2,
+        "away": 16.7,
+        "margin_home": 0.4,
+        "total": 33.9,
+        "home_win_prob": 0.5324,
+        "pick_team": "WKBL_BNK",
+        "pick_ko": "BNK 썸",
+        "pick_prob": 0.5324,
+        "tier": "C",
+        "margin_sigma": 5.4,
+        "total_sigma": 6.8
+      },
+      "q4": {
+        "home": 15.4,
+        "away": 16.3,
+        "margin_home": -0.9,
+        "total": 31.8,
+        "home_win_prob": 0.4355,
+        "pick_team": "WKBL_SHIN",
+        "pick_ko": "신한은행",
+        "pick_prob": 0.5645,
+        "tier": "B",
+        "margin_sigma": 5.7,
+        "total_sigma": 7.1
+      },
+      "first_half": {
+        "home": 33.7,
+        "away": 34.6,
+        "margin_home": -0.9,
+        "total": 68.4,
+        "home_win_prob": 0.4522,
+        "pick_team": "WKBL_SHIN",
+        "pick_ko": "신한은행",
+        "pick_prob": 0.5478,
+        "tier": "C",
+        "margin_sigma": 7.6,
+        "total_sigma": 9.5
+      },
+      "second_half": {
+        "home": 32.6,
+        "away": 33.1,
+        "margin_home": -0.5,
+        "total": 65.6,
+        "home_win_prob": 0.4754,
+        "pick_team": "WKBL_SHIN",
+        "pick_ko": "신한은행",
+        "pick_prob": 0.5246,
+        "tier": "C",
+        "margin_sigma": 7.8999999999999995,
+        "total_sigma": 9.9
+      },
+      "home_profile": {
+        "games": 20,
+        "avg_for": [
+          15.5,
+          17.2,
+          17.2,
+          16.1
+        ],
+        "avg_against": [
+          18.0,
+          17.4,
+          16.6,
+          16.0
+        ],
+        "avg_margin": [
+          -2.4,
+          -0.1,
+          0.6,
+          0.1
+        ],
+        "for_share": [
+          0.23496942935436108,
+          0.26087373328771746,
+          0.2606970796127303,
+          0.24345975774519127
+        ],
+        "against_share": [
+          0.26437468787198354,
+          0.25529763885992063,
+          0.24477728678961946,
+          0.2355503864784764
+        ]
+      },
+      "away_profile": {
+        "games": 20,
+        "avg_for": [
+          18.6,
+          15.9,
+          16.9,
+          16.7
+        ],
+        "avg_against": [
+          17.0,
+          17.4,
+          16.7,
+          14.1
+        ],
+        "avg_margin": [
+          1.6,
+          -1.6,
+          0.2,
+          2.6
+        ],
+        "for_share": [
+          0.2733975378469683,
+          0.23299654315788335,
+          0.24825754405147746,
+          0.24534837494367098
+        ],
+        "against_share": [
+          0.2611570286518778,
+          0.2669178204493333,
+          0.25570648318988215,
+          0.21621866770890655
+        ]
+      }
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-26",
+          "opp": "우리은행",
+          "wl": "L",
+          "score": "67-80"
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "KB스타즈",
+          "wl": "L",
+          "score": "62-73"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "우리은행",
+          "wl": "L",
+          "score": "63-81"
+        },
+        {
+          "date": "2026-12-14",
+          "opp": "삼성생명",
+          "wl": "W",
+          "score": "72-61"
+        },
+        {
+          "date": "2026-12-12",
+          "opp": "신한은행",
+          "wl": "W",
+          "score": "71-64"
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-27",
+          "opp": "KB스타즈",
+          "wl": "L",
+          "score": "67-77"
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "삼성생명",
+          "wl": "L",
+          "score": "66-70"
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "하나은행",
+          "wl": "W",
+          "score": "72-47"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "KB스타즈",
+          "wl": "L",
+          "score": "77-80"
+        },
+        {
+          "date": "2026-12-16",
+          "opp": "우리은행",
+          "wl": "W",
+          "score": "73-59"
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 98.2,
+          "drtg_10": 106.6,
+          "netrtg_10": -8.4,
+          "efg_pct_10": 45.7,
+          "pace_10": 67.5
+        },
+        "away": {
+          "ortg_10": 97.3,
+          "drtg_10": 98.7,
+          "netrtg_10": -1.4,
+          "efg_pct_10": 44.0,
+          "pace_10": 69.7
+        }
+      }
+    },
+    "result": null
+  }
+]

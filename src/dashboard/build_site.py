@@ -155,8 +155,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <div class="container">
     <header>
       <div class="title-row">
-        <h1>🏀 NBA AI Predictor</h1>
+        <h1>🏀 AI Sports Predictor</h1>
         <span class="pill" id="slate-badge">로딩 중...</span>
+      </div>
+      <div class="filters" style="margin:4px 0 2px;">
+        <button class="chip active" id="lg-nba" onclick="switchLeague('nba')">🇺🇸 NBA</button>
+        <button class="chip" id="lg-kbl" onclick="switchLeague('kbl')">🏀 KBL</button>
+        <button class="chip" id="lg-wkbl" onclick="switchLeague('wkbl')">🏀 WKBL</button>
+        <button class="chip" id="lg-kovo_m" onclick="switchLeague('kovo_m')">🏐 남배</button>
+        <button class="chip" id="lg-kovo_w" onclick="switchLeague('kovo_w')">🏐 여배</button>
       </div>
       <div class="meta" id="updated-meta">데이터를 불러오는 중입니다...</div>
     </header>
@@ -192,6 +199,32 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
     let APP_DATA = null;
     let currentFilter = "all";
+    let currentLeague = "nba";
+
+    function switchLeague(lg) {
+      currentLeague = lg;
+      ["nba","kbl","wkbl","kovo_m","kovo_w"].forEach(k => {
+        const el = document.getElementById("lg-" + k);
+        if (el) el.classList.toggle("active", k === lg);
+      });
+      const file = lg === "nba" ? "./data.json?t=" + Date.now() : `./kr_${lg}.json?t=` + Date.now();
+      fetch(file)
+        .then(r => r.json())
+        .then(data => {
+          APP_DATA = data;
+          const lbl = data.label || lg.toUpperCase();
+          document.getElementById("slate-badge").textContent = `${lbl} ${data.slate_date} · ${(data.today_predictions || []).length}경기`;
+          document.getElementById("updated-meta").textContent = `마지막 업데이트: ${data.updated_kst}`;
+          renderKPIs(data);
+          renderToday();
+          renderHistory(data);
+          renderModel(data);
+        })
+        .catch(err => {
+          document.getElementById("updated-meta").textContent = "데이터 로드 실패: " + err;
+        });
+    }
+    window.switchLeague = switchLeague;
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -240,6 +273,40 @@ INDEX_HTML = r"""<!DOCTYPE html>
         return;
       }
       wrap.innerHTML = games.map(g => {
+        if (g.sport === "volleyball") {
+          const ml = g.moneyline || {}, sh = g.set_handicap || {}, s1 = g.set1 || {};
+          const awayPct = ((ml.away_win_prob || 0.5) * 100).toFixed(1);
+          const homePct = ((ml.home_win_prob || 0.5) * 100).toFixed(1);
+          const hts = (g.team_stats && g.team_stats.home) || {}, ats = (g.team_stats && g.team_stats.away) || {};
+          return `
+            <div class="card">
+              <div class="card-top"><span>🏐 ${g.tipoff_kst || g.us_date}</span><span>예상 ${g.pred_sets}세트 · 총점 ${g.pred_total}점</span></div>
+              <div class="matchup">
+                <div class="team"><div class="team-name">${g.away_ko}</div><div class="team-sub">원정 · Elo ${g.elo_away}</div></div>
+                <div class="score-box"><div class="score-val">${g.pred_sets}세트</div><div class="score-lbl">예상 총 ${g.pred_total}점</div></div>
+                <div class="team home"><div class="team-name">${g.home_ko}</div><div class="team-sub">홈 · Elo ${g.elo_home}</div></div>
+              </div>
+              <div class="prob-bar-wrap">
+                <div class="prob-labels"><span>${g.away_ko} ${awayPct}%</span><span>${g.home_ko} ${homePct}%</span></div>
+                <div class="prob-bar"><div class="prob-away" style="width:${awayPct}%"></div><div class="prob-home" style="width:${homePct}%"></div></div>
+              </div>
+              <div class="picks-grid">
+                <div class="pick-box"><div class="pick-head"><span class="pick-type">승패</span><span class="tier tier-${ml.tier}">${ml.tier}등급</span></div><div class="pick-main">${ml.pick_ko} 승</div><div class="pick-detail">승률 ${fmtPct(ml.pick_prob)}</div></div>
+                <div class="pick-box"><div class="pick-head"><span class="pick-type">세트 핸디캡</span><span class="tier tier-${sh.tier}">${sh.tier}등급</span></div><div class="pick-main">${sh.pick_label}</div><div class="pick-detail">확률 ${fmtPct(sh.pick_prob)}</div></div>
+                <div class="pick-box"><div class="pick-head"><span class="pick-type">1세트 · 총점</span><span class="tier tier-${s1.tier}">${s1.tier}등급</span></div><div class="pick-main">1S ${s1.pick_ko}</div><div class="pick-detail">1S ${fmtPct(s1.pick_prob)} · 총 ${g.pred_total}점</div></div>
+              </div>
+              <details><summary>📊 공격성공률 · 블로킹 · 서브 · 리시브 · 범실 비교 ▾</summary>
+                <table class="q-table" style="margin-top:6px;">
+                  <thead><tr><th>팀</th><th>공격%</th><th>블로킹</th><th>서브</th><th>리시브%</th><th>범실</th></tr></thead>
+                  <tbody>
+                    <tr><td>${g.away_ko}</td><td>${ats.atk}%</td><td>${ats.blk}</td><td>${ats.srv}</td><td>${ats.rcv}%</td><td>${ats.err}</td></tr>
+                    <tr><td>${g.home_ko}</td><td>${hts.atk}%</td><td>${hts.blk}</td><td>${hts.srv}</td><td>${hts.rcv}%</td><td>${hts.err}</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </div>
+          `;
+        }
         const ml = g.moneyline, sp = g.spread, tot = g.total, ctx = g.context || {};
         const awayPct = (ml.away_win_prob * 100).toFixed(1);
         const homePct = (ml.home_win_prob * 100).toFixed(1);
@@ -441,20 +508,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       `;
     }
 
-    fetch("./data.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        APP_DATA = data;
-        document.getElementById("slate-badge").textContent = `${data.slate_date} · ${(data.today_predictions || []).length}경기`;
-        document.getElementById("updated-meta").textContent = `마지막 업데이트: ${data.updated_kst}`;
-        renderKPIs(data);
-        renderToday();
-        renderHistory(data);
-        renderModel(data);
-      })
-      .catch(err => {
-        document.getElementById("updated-meta").textContent = "data.json 로드 실패: " + err;
-      });
+    switchLeague("nba");
   </script>
 </body>
 </html>

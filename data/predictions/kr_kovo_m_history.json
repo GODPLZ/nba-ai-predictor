@@ -1,0 +1,70 @@
+[
+  {
+    "league": "KOVO_M",
+    "sport": "volleyball",
+    "game_key": "KOVO_M_20261229_VM_KAL@VM_KB",
+    "naver_id": "20261229023M101",
+    "us_date": "2026-12-29",
+    "tipoff_kst": "12/29 19:00 KST",
+    "home_team": "VM_KB",
+    "away_team": "VM_KAL",
+    "home_ko": "KB손해보험",
+    "away_ko": "대한항공",
+    "elo_home": 1410.8,
+    "elo_away": 1609.3,
+    "pred_sets": 3.88,
+    "pred_set_margin_home": -0.47,
+    "pred_point_margin_home": -2.1,
+    "pred_total": 176.7,
+    "moneyline": {
+      "home_win_prob": 0.3175,
+      "away_win_prob": 0.6825,
+      "pick_team": "VM_KAL",
+      "pick_ko": "대한항공",
+      "pick_prob": 0.6825,
+      "tier": "A"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.1742,
+      "away_minus_1_5_prob": 0.312,
+      "pick_label": "KB손해보험 +1.5",
+      "pick_prob": 0.688,
+      "tier": "A"
+    },
+    "spread": {
+      "fair_home_point_spread": 2.0,
+      "pred_home_margin": -2.1,
+      "sigma": 10.53
+    },
+    "total": {
+      "pred_total": 176.7,
+      "sigma": 27.64
+    },
+    "set1": {
+      "pick_team": "VM_KAL",
+      "pick_ko": "대한항공",
+      "pick_prob": 0.6695,
+      "pred_total": 47.0,
+      "tier": "A"
+    },
+    "team_stats": {
+      "home": {
+        "atk": 49.9,
+        "blk": 2.1,
+        "srv": 0.99,
+        "rcv": 32.9,
+        "err": 6.2,
+        "rest": 5
+      },
+      "away": {
+        "atk": 53.5,
+        "blk": 2.18,
+        "srv": 1.23,
+        "rcv": 31.0,
+        "err": 6.1,
+        "rest": 4
+      }
+    },
+    "result": null
+  }
+]

@@ -7,6 +7,7 @@
  *  - Grounded Gemini 3.5 Flash Lite AI Sports Analyst
  */
 
+const kr = require("./kr_handler");
 const DEFAULT_DATA_URL = "https://godplz.github.io/nba-ai-predictor/data.json";
 const DEFAULT_PATTERNS_URL = "https://godplz.github.io/nba-ai-predictor/quarter_patterns.json";
 const DEFAULT_DASHBOARD_URL = "https://godplz.github.io/nba-ai-predictor/";
@@ -739,18 +740,18 @@ function buildMainMenuKeyboard() {
   return {
     inline_keyboard: [
       [
-        { text: "🔴 실시간 라이브 · 쿼터가이드", callback_data: "menu:live" },
-        { text: "⏱️ 오늘 쿼터 스나이퍼", callback_data: "menu:qpicks" },
+        { text: "🔴 NBA 실시간 라이브", callback_data: "menu:live" },
+        { text: "🇰🇷 국내 4종목 (농구·배구)", callback_data: "kr:hub" },
       ],
       [
-        { text: "🎯 두폴 · 조합 추천", callback_data: "menu:combo" },
-        { text: "🔥 A등급 풀게임 픽", callback_data: "menu:tierA" },
+        { text: "⏱️ NBA 쿼터 스나이퍼", callback_data: "menu:qpicks" },
+        { text: "🎯 NBA 두폴 추천", callback_data: "menu:combo" },
       ],
       [
-        { text: "🏀 오늘 경기 목록", callback_data: "menu:today" },
-        { text: "📊 누적 적중률(쿼터포함)", callback_data: "menu:stats" },
+        { text: "🏀 NBA 오늘 경기", callback_data: "menu:today" },
+        { text: "📊 NBA 누적 적중률", callback_data: "menu:stats" },
       ],
-      [{ text: "📱 모바일 웹 대시보드", url: dashUrl }],
+      [{ text: "📱 모바일 웹 대시보드 (NBA·국내)", url: dashUrl }],
     ],
   };
 }
@@ -1660,7 +1661,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, service: "NBA AI Dedicated Quarter-ML + Live Value Bot" });
+    return res.status(200).json({ ok: true, service: "NBA + KR 4-League (KBL/WKBL/V-League) AI Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
 
@@ -1678,6 +1679,60 @@ module.exports = async function handler(req, res) {
       const cbData = String(cb.data || "");
       await tgCall(token, "answerCallbackQuery", { callback_query_id: cb.id });
       if (allowedChatId && chatId !== allowedChatId) return res.status(200).json({ ok: true });
+
+      // 1A) Korean 4-League Callbacks (completely isolated from NBA!)
+      if (cbData.startsWith("kr:")) {
+        const parts = cbData.split(":");
+        const action = parts[1];
+        if (action === "hub") {
+          const out = kr.buildKrHubMenu();
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (action === "list") {
+          const lk = parts[2];
+          const kd = await kr.loadKrLeagueData(lk);
+          const out = kr.buildKrLeagueList(lk, kd);
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (action === "game") {
+          const lk = parts[2], idx = parseInt(parts[3], 10);
+          const kd = await kr.loadKrLeagueData(lk);
+          const g = kd?.today_predictions?.[idx];
+          if (g) {
+            const out = kr.formatKrGameCard(lk, g, idx);
+            await sendMsg(token, chatId, out.text, out.markup);
+          }
+        } else if (action === "live") {
+          const lgs = await kr.fetchKrLiveGames();
+          const out = kr.buildKrLiveList(lgs);
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (action === "livegame") {
+          const lk = parts[2], gid = parts[3];
+          const kd = await kr.loadKrLeagueData(lk);
+          const out = await kr.formatKrLiveGameCard(lk, gid, kd);
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (action === "ai") {
+          const lk = parts[2], idx = parseInt(parts[3], 10);
+          const kd = await kr.loadKrLeagueData(lk);
+          const g = kd?.today_predictions?.[idx];
+          if (g) {
+            await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+            const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+            let ans = "⚠️ GEMINI_API_KEY가 설정되지 않았습니다.";
+            if (apiKey) {
+              const prompt = `국내 ${kr.KR_LEAGUE_META[lk].label} ${g.away_ko} @ ${g.home_ko} 경기 핵심 승패/핸디/언오버 전략을 아래 데이터만 근거로 딱 3~4줄로 요약해줘.\n${JSON.stringify(g)}`;
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.35, maxOutputTokens: 450 } }),
+              });
+              const j = r.ok ? await r.json() : null;
+              ans = j?.candidates?.[0]?.content?.parts?.[0]?.text || "⚠️ AI 응답 지연";
+            }
+            await sendMsg(token, chatId, `🤖 <b>[${kr.KR_LEAGUE_META[lk].label}] AI 분석</b>\n${escHtml(ans.trim())}`, {
+              inline_keyboard: [[{ text: "⬅️ 경기 카드", callback_data: `kr:game:${lk}:${idx}` }, { text: "🇰🇷 국내 허브", callback_data: "kr:hub" }]],
+            });
+          }
+        }
+        return res.status(200).json({ ok: true });
+      }
 
       if (cbData === "menu:live") {
         const liveGames = await fetchLiveScoreboard();
@@ -1810,10 +1865,88 @@ module.exports = async function handler(req, res) {
     }
 
     if (["/live", "/라이브", "라이브", "실시간", "진행중", "스코어"].includes(low)) {
-      const liveGames = await fetchLiveScoreboard();
-      const out = buildLiveListMessage(liveGames);
-      await sendMsg(token, chatId, out.text, out.markup);
+      const [nbaLive, krLive] = await Promise.all([fetchLiveScoreboard(), kr.fetchKrLiveGames()]);
+      const nbaActive = nbaLive.filter((g) => g.state === "in");
+      const krActive = krLive.filter((g) => g.state === "in");
+      if (krActive.length && !nbaActive.length) {
+        const out = kr.buildKrLiveList(krLive);
+        await sendMsg(token, chatId, out.text, out.markup);
+      } else {
+        const out = buildLiveListMessage(nbaLive);
+        if (krActive.length) {
+          out.markup.inline_keyboard.unshift([{ text: `🔴 국내 4종목 라이브 (${krActive.length}경기 진행중!)`, callback_data: "kr:live" }]);
+        }
+        await sendMsg(token, chatId, out.text, out.markup);
+      }
       return res.status(200).json({ ok: true });
+    }
+
+    // 1.5) Korean 4-League Text Intent Router (KBL, WKBL, V-League Men/Women — isolated from NBA!)
+    const krIntent = kr.detectKrIntent(text);
+    if (krIntent) {
+      if (krIntent.type === "hub") {
+        // If user asked a question about KR sports ("오늘 배구 추천해줘" etc.), answer with Gemini grounded in KR data!
+        if (/추천|분석|어때|좋은|골라|픽/i.test(text) && text.length > 6) {
+          await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+          const allKr = await kr.loadKrAllData();
+          const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+          if (apiKey) {
+            const ctx = {
+              kbl: allKr.kbl?.today_predictions, wkbl: allKr.wkbl?.today_predictions,
+              kovo_m: allKr.kovo_m?.today_predictions, kovo_w: allKr.kovo_w?.today_predictions,
+            };
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: "당신은 한국 프로농구(KBL/WKBL) 및 프로배구(V-리그 남녀) 정량 분석가입니다. 제공된 데이터만 근거로 군더더기 없이 4~5줄(350자 이내)로 핵심 추천 픽과 근거를 한국어로 답하세요." }] },
+                contents: [{ role: "user", parts: [{ text: `[국내 4종목 데이터]\n${JSON.stringify(ctx)}\n\n[질문]\n${text}` }] }],
+                generationConfig: { temperature: 0.35, maxOutputTokens: 600 },
+              }),
+            });
+            const j = r.ok ? await r.json() : null;
+            const ans = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (ans) {
+              await sendMsg(token, chatId, `🤖 <b>국내 4종목 AI 분석</b>\n${escHtml(ans.trim())}`, kr.buildKrHubMenu().markup);
+              return res.status(200).json({ ok: true });
+            }
+          }
+        }
+        const out = kr.buildKrHubMenu();
+        await sendMsg(token, chatId, out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
+      if (krIntent.type === "league") {
+        const kd = await kr.loadKrLeagueData(krIntent.league);
+        const out = kr.buildKrLeagueList(krIntent.league, kd);
+        await sendMsg(token, chatId, out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
+      if (krIntent.type === "team") {
+        const kd = await kr.loadKrLeagueData(krIntent.league);
+        const games = kd?.today_predictions || [];
+        const idx = games.findIndex((g) => g.home_team === krIntent.code || g.away_team === krIntent.code);
+        if (idx >= 0) {
+          const g = games[idx];
+          const evCard = kr.evaluateKrBet(text, krIntent.league, g);
+          if (evCard) {
+            await sendMsg(token, chatId, evCard, {
+              inline_keyboard: [[{ text: "📊 경기 상세", callback_data: `kr:game:${krIntent.league}:${idx}` }, { text: "🔴 라이브 체크", callback_data: `kr:livegame:${krIntent.league}:${g.naver_id}` }]],
+            });
+            return res.status(200).json({ ok: true });
+          }
+          if (/라이브|실시간|지금/i.test(text)) {
+            const out = await kr.formatKrLiveGameCard(krIntent.league, g.naver_id, kd);
+            await sendMsg(token, chatId, out.text, out.markup);
+            return res.status(200).json({ ok: true });
+          }
+          const out = kr.formatKrGameCard(krIntent.league, g, idx);
+          await sendMsg(token, chatId, out.text, out.markup);
+          return res.status(200).json({ ok: true });
+        }
+        const out = kr.buildKrLeagueList(krIntent.league, kd);
+        await sendMsg(token, chatId, `${krIntent.ko}은(는) 다음 일정(${kd?.slate_date || "-"})에 경기가 없습니다.\n\n` + out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
     }
 
     const [data, liveGames, patterns] = await Promise.all([

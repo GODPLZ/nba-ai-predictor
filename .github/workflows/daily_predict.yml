@@ -36,7 +36,7 @@ jobs:
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
           export DASHBOARD_URL="${CUSTOM_DASHBOARD_URL:-https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/}"
-          python -u scripts/run_daily.py --retrain
+          python -u scripts/run_daily.py --retrain --no-telegram
 
       - name: Commit updated predictions, history & mobile dashboard
         run: |
