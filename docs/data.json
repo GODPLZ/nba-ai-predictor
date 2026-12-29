@@ -1,9 +1,10 @@
 {
   "slate_date": "2026-12-29",
-  "updated_kst": "2026-12-29 15:35 KST",
+  "updated_kst": "2026-12-29 17:10 KST",
   "today_predictions": [
     {
       "game_key": "20261229_CHI@ATL",
+      "espn_id": "401910211",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -26,10 +27,10 @@
         "pick_ko": "애틀랜타",
         "pick_prob": 0.5521,
         "tier": "C",
-        "home_ml_decimal": 1.5,
-        "away_ml_decimal": 2.73,
-        "market_home_prob": 0.6454,
-        "edge_pct": -9.3
+        "home_ml_decimal": 1.48,
+        "away_ml_decimal": 2.81,
+        "market_home_prob": 0.655,
+        "edge_pct": -10.3
       },
       "spread": {
         "market_home_spread": -5.5,
@@ -42,11 +43,11 @@
         "tier": "A"
       },
       "total": {
-        "market_total_line": 231.5,
+        "market_total_line": 233.0,
         "pred_total": 226.5,
         "pick": "UNDER",
-        "edge_pts": 5.0,
-        "hit_prob": 0.6059,
+        "edge_pts": 6.5,
+        "hit_prob": 0.6363,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
@@ -60,11 +61,11 @@
         "total_move": 1.0,
         "open_home_prob": 0.6293,
         "soft_home_prob": 0.6444,
-        "pinnacle_home_prob": 0.6454,
+        "pinnacle_home_prob": 0.655,
         "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": 0.1,
+        "sharp_prob_diff_pp": 1.1,
         "sharp_spread_diff": 0.0,
-        "sharp_total_diff": -1.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "CHI leads series 1-0",
@@ -456,12 +457,13 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 시카고이(가) 3.8점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 애틀랜타이(가) +165 우위",
-          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(231.5) 대비 언더 5.0점 엣지"
+          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(233.0) 대비 언더 6.5점 엣지"
         ]
       }
     },
     {
       "game_key": "20261229_ORL@CHA",
+      "espn_id": "401910212",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -935,6 +937,7 @@
     },
     {
       "game_key": "20261229_LAC@IND",
+      "espn_id": "401910213",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -957,10 +960,10 @@
         "pick_ko": "인디애나",
         "pick_prob": 0.7541,
         "tier": "A",
-        "home_ml_decimal": 1.37,
-        "away_ml_decimal": 3.27,
-        "market_home_prob": 0.7047,
-        "edge_pct": 4.9
+        "home_ml_decimal": 1.39,
+        "away_ml_decimal": 3.19,
+        "market_home_prob": 0.6965,
+        "edge_pct": 5.8
       },
       "spread": {
         "market_home_spread": -7.0,
@@ -991,9 +994,9 @@
         "total_move": 0.0,
         "open_home_prob": 0.6969,
         "soft_home_prob": 0.7055,
-        "pinnacle_home_prob": 0.7047,
+        "pinnacle_home_prob": 0.6965,
         "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": -0.1,
+        "sharp_prob_diff_pp": -0.9,
         "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -1417,6 +1420,7 @@
     },
     {
       "game_key": "20261229_MIA@DAL",
+      "espn_id": "401910214",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -1439,10 +1443,10 @@
         "pick_ko": "댈러스",
         "pick_prob": 0.6066,
         "tier": "B",
-        "home_ml_decimal": 2.0,
-        "away_ml_decimal": 1.88,
-        "market_home_prob": 0.4845,
-        "edge_pct": 12.2
+        "home_ml_decimal": 1.97,
+        "away_ml_decimal": 1.92,
+        "market_home_prob": 0.4936,
+        "edge_pct": 11.3
       },
       "spread": {
         "market_home_spread": 1.5,
@@ -1473,9 +1477,9 @@
         "total_move": 2.0,
         "open_home_prob": 0.5087,
         "soft_home_prob": 0.4824,
-        "pinnacle_home_prob": 0.4845,
+        "pinnacle_home_prob": 0.4936,
         "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": 0.2,
+        "sharp_prob_diff_pp": 1.1,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": -0.5,
         "ats_home": null,
@@ -1858,6 +1862,7 @@
     },
     {
       "game_key": "20261229_SAS@MEM",
+      "espn_id": "401910215",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -1880,10 +1885,10 @@
         "pick_ko": "샌안토니오",
         "pick_prob": 0.6289,
         "tier": "B",
-        "home_ml_decimal": 2.59,
-        "away_ml_decimal": 1.55,
-        "market_home_prob": 0.3744,
-        "edge_pct": 0.3
+        "home_ml_decimal": 2.68,
+        "away_ml_decimal": 1.52,
+        "market_home_prob": 0.3619,
+        "edge_pct": -0.9
       },
       "spread": {
         "market_home_spread": 5.0,
@@ -1896,11 +1901,11 @@
         "tier": "C"
       },
       "total": {
-        "market_total_line": 217.5,
+        "market_total_line": 218.0,
         "pred_total": 212.8,
         "pick": "UNDER",
-        "edge_pts": 4.7,
-        "hit_prob": 0.5991,
+        "edge_pts": 5.2,
+        "hit_prob": 0.6094,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
@@ -1914,11 +1919,11 @@
         "total_move": 0.0,
         "open_home_prob": 0.3627,
         "soft_home_prob": 0.3779,
-        "pinnacle_home_prob": 0.3744,
+        "pinnacle_home_prob": 0.3619,
         "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": -0.4,
+        "sharp_prob_diff_pp": -1.6,
         "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "SA leads series 1-0",
@@ -1933,7 +1938,8 @@
         "h_streak": -1,
         "a_streak": 5,
         "tags": [
-          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)"
+          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)",
+          "피나클 샤프 샌안토니오 선호 (-1.6%p)"
         ]
       },
       "injuries": {
@@ -2334,12 +2340,13 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 샌안토니오이(가) 3.0점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 샌안토니오이(가) +121 우위",
-          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(217.5) 대비 언더 4.7점 엣지"
+          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(218.0) 대비 언더 5.2점 엣지"
         ]
       }
     },
     {
       "game_key": "20261229_MIL@OKC",
+      "espn_id": "401910216",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -2395,10 +2402,10 @@
         "close_total": 224.5,
         "total_move": 0.0,
         "open_home_prob": 0.8253,
-        "soft_home_prob": 0.8218,
+        "soft_home_prob": 0.8259,
         "pinnacle_home_prob": 0.8324,
-        "ml_prob_move_pp": -0.4,
-        "sharp_prob_diff_pp": 1.1,
+        "ml_prob_move_pp": 0.1,
+        "sharp_prob_diff_pp": 0.7,
         "sharp_spread_diff": -0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -2805,6 +2812,7 @@
     },
     {
       "game_key": "20261229_BKN@POR",
+      "espn_id": "401910217",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:00 KST",
       "tipoff_utc": "2026-12-30T03:00Z",
@@ -2827,10 +2835,10 @@
         "pick_ko": "포틀랜드",
         "pick_prob": 0.5171,
         "tier": "C",
-        "home_ml_decimal": 1.4,
-        "away_ml_decimal": 3.15,
-        "market_home_prob": 0.6923,
-        "edge_pct": -17.5
+        "home_ml_decimal": 1.38,
+        "away_ml_decimal": 3.2,
+        "market_home_prob": 0.6987,
+        "edge_pct": -18.2
       },
       "spread": {
         "market_home_spread": -7.0,
@@ -2861,9 +2869,9 @@
         "total_move": -1.0,
         "open_home_prob": 0.6777,
         "soft_home_prob": 0.6864,
-        "pinnacle_home_prob": 0.6923,
+        "pinnacle_home_prob": 0.6987,
         "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": 0.6,
+        "sharp_prob_diff_pp": 1.2,
         "sharp_spread_diff": -0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -3243,6 +3251,7 @@
     },
     {
       "game_key": "20261229_PHI@SAC",
+      "espn_id": "401910218",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:00 KST",
       "tipoff_utc": "2026-12-30T03:00Z",
@@ -3265,10 +3274,10 @@
         "pick_ko": "필라델피아",
         "pick_prob": 0.7452,
         "tier": "A",
-        "home_ml_decimal": 3.84,
+        "home_ml_decimal": 3.82,
         "away_ml_decimal": 1.29,
-        "market_home_prob": 0.2515,
-        "edge_pct": -0.3
+        "market_home_prob": 0.2524,
+        "edge_pct": -0.2
       },
       "spread": {
         "market_home_spread": 9.0,
@@ -3298,10 +3307,10 @@
         "close_total": 227.5,
         "total_move": 1.0,
         "open_home_prob": 0.2617,
-        "soft_home_prob": 0.2617,
-        "pinnacle_home_prob": 0.2515,
-        "ml_prob_move_pp": 0.0,
-        "sharp_prob_diff_pp": -1.0,
+        "soft_home_prob": 0.2562,
+        "pinnacle_home_prob": 0.2524,
+        "ml_prob_move_pp": -0.6,
+        "sharp_prob_diff_pp": -0.4,
         "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -3688,6 +3697,7 @@
     },
     {
       "game_key": "20261229_HOU@LAL",
+      "espn_id": "401910219",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:30 KST",
       "tipoff_utc": "2026-12-30T03:30Z",
@@ -3710,10 +3720,10 @@
         "pick_ko": "휴스턴",
         "pick_prob": 0.5706,
         "tier": "C",
-        "home_ml_decimal": 2.23,
-        "away_ml_decimal": 1.72,
-        "market_home_prob": 0.4354,
-        "edge_pct": 0.6
+        "home_ml_decimal": 2.25,
+        "away_ml_decimal": 1.71,
+        "market_home_prob": 0.4318,
+        "edge_pct": 0.2
       },
       "spread": {
         "market_home_spread": 2.5,
@@ -3743,10 +3753,10 @@
         "close_total": 226.5,
         "total_move": 1.0,
         "open_home_prob": 0.4663,
-        "soft_home_prob": 0.4402,
-        "pinnacle_home_prob": 0.4354,
-        "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": -0.5,
+        "soft_home_prob": 0.4383,
+        "pinnacle_home_prob": 0.4318,
+        "ml_prob_move_pp": -2.8,
+        "sharp_prob_diff_pp": -0.7,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -4104,6 +4114,7 @@
   "recent_history": [
     {
       "game_key": "20261229_HOU@LAL",
+      "espn_id": "401910219",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:30 KST",
       "tipoff_utc": "2026-12-30T03:30Z",
@@ -4126,10 +4137,10 @@
         "pick_ko": "휴스턴",
         "pick_prob": 0.5706,
         "tier": "C",
-        "home_ml_decimal": 2.23,
-        "away_ml_decimal": 1.72,
-        "market_home_prob": 0.4354,
-        "edge_pct": 0.6
+        "home_ml_decimal": 2.25,
+        "away_ml_decimal": 1.71,
+        "market_home_prob": 0.4318,
+        "edge_pct": 0.2
       },
       "spread": {
         "market_home_spread": 2.5,
@@ -4159,10 +4170,10 @@
         "close_total": 226.5,
         "total_move": 1.0,
         "open_home_prob": 0.4663,
-        "soft_home_prob": 0.4402,
-        "pinnacle_home_prob": 0.4354,
-        "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": -0.5,
+        "soft_home_prob": 0.4383,
+        "pinnacle_home_prob": 0.4318,
+        "ml_prob_move_pp": -2.8,
+        "sharp_prob_diff_pp": -0.7,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -4518,6 +4529,7 @@
     },
     {
       "game_key": "20261229_BKN@POR",
+      "espn_id": "401910217",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:00 KST",
       "tipoff_utc": "2026-12-30T03:00Z",
@@ -4540,10 +4552,10 @@
         "pick_ko": "포틀랜드",
         "pick_prob": 0.5171,
         "tier": "C",
-        "home_ml_decimal": 1.4,
-        "away_ml_decimal": 3.15,
-        "market_home_prob": 0.6923,
-        "edge_pct": -17.5
+        "home_ml_decimal": 1.38,
+        "away_ml_decimal": 3.2,
+        "market_home_prob": 0.6987,
+        "edge_pct": -18.2
       },
       "spread": {
         "market_home_spread": -7.0,
@@ -4574,9 +4586,9 @@
         "total_move": -1.0,
         "open_home_prob": 0.6777,
         "soft_home_prob": 0.6864,
-        "pinnacle_home_prob": 0.6923,
+        "pinnacle_home_prob": 0.6987,
         "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": 0.6,
+        "sharp_prob_diff_pp": 1.2,
         "sharp_spread_diff": -0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -4956,6 +4968,7 @@
     },
     {
       "game_key": "20261229_PHI@SAC",
+      "espn_id": "401910218",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 12:00 KST",
       "tipoff_utc": "2026-12-30T03:00Z",
@@ -4978,10 +4991,10 @@
         "pick_ko": "필라델피아",
         "pick_prob": 0.7452,
         "tier": "A",
-        "home_ml_decimal": 3.84,
+        "home_ml_decimal": 3.82,
         "away_ml_decimal": 1.29,
-        "market_home_prob": 0.2515,
-        "edge_pct": -0.3
+        "market_home_prob": 0.2524,
+        "edge_pct": -0.2
       },
       "spread": {
         "market_home_spread": 9.0,
@@ -5011,10 +5024,10 @@
         "close_total": 227.5,
         "total_move": 1.0,
         "open_home_prob": 0.2617,
-        "soft_home_prob": 0.2617,
-        "pinnacle_home_prob": 0.2515,
-        "ml_prob_move_pp": 0.0,
-        "sharp_prob_diff_pp": -1.0,
+        "soft_home_prob": 0.2562,
+        "pinnacle_home_prob": 0.2524,
+        "ml_prob_move_pp": -0.6,
+        "sharp_prob_diff_pp": -0.4,
         "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -5401,6 +5414,7 @@
     },
     {
       "game_key": "20261229_MIA@DAL",
+      "espn_id": "401910214",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -5423,10 +5437,10 @@
         "pick_ko": "댈러스",
         "pick_prob": 0.6066,
         "tier": "B",
-        "home_ml_decimal": 2.0,
-        "away_ml_decimal": 1.88,
-        "market_home_prob": 0.4845,
-        "edge_pct": 12.2
+        "home_ml_decimal": 1.97,
+        "away_ml_decimal": 1.92,
+        "market_home_prob": 0.4936,
+        "edge_pct": 11.3
       },
       "spread": {
         "market_home_spread": 1.5,
@@ -5457,9 +5471,9 @@
         "total_move": 2.0,
         "open_home_prob": 0.5087,
         "soft_home_prob": 0.4824,
-        "pinnacle_home_prob": 0.4845,
+        "pinnacle_home_prob": 0.4936,
         "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": 0.2,
+        "sharp_prob_diff_pp": 1.1,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": -0.5,
         "ats_home": null,
@@ -5842,6 +5856,7 @@
     },
     {
       "game_key": "20261229_SAS@MEM",
+      "espn_id": "401910215",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -5864,10 +5879,10 @@
         "pick_ko": "샌안토니오",
         "pick_prob": 0.6289,
         "tier": "B",
-        "home_ml_decimal": 2.59,
-        "away_ml_decimal": 1.55,
-        "market_home_prob": 0.3744,
-        "edge_pct": 0.3
+        "home_ml_decimal": 2.68,
+        "away_ml_decimal": 1.52,
+        "market_home_prob": 0.3619,
+        "edge_pct": -0.9
       },
       "spread": {
         "market_home_spread": 5.0,
@@ -5880,11 +5895,11 @@
         "tier": "C"
       },
       "total": {
-        "market_total_line": 217.5,
+        "market_total_line": 218.0,
         "pred_total": 212.8,
         "pick": "UNDER",
-        "edge_pts": 4.7,
-        "hit_prob": 0.5991,
+        "edge_pts": 5.2,
+        "hit_prob": 0.6094,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
@@ -5898,11 +5913,11 @@
         "total_move": 0.0,
         "open_home_prob": 0.3627,
         "soft_home_prob": 0.3779,
-        "pinnacle_home_prob": 0.3744,
+        "pinnacle_home_prob": 0.3619,
         "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": -0.4,
+        "sharp_prob_diff_pp": -1.6,
         "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "SA leads series 1-0",
@@ -5917,7 +5932,8 @@
         "h_streak": -1,
         "a_streak": 5,
         "tags": [
-          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)"
+          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)",
+          "피나클 샤프 샌안토니오 선호 (-1.6%p)"
         ]
       },
       "injuries": {
@@ -6318,12 +6334,13 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 샌안토니오이(가) 3.0점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 샌안토니오이(가) +121 우위",
-          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(217.5) 대비 언더 4.7점 엣지"
+          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(218.0) 대비 언더 5.2점 엣지"
         ]
       }
     },
     {
       "game_key": "20261229_MIL@OKC",
+      "espn_id": "401910216",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 10:00 KST",
       "tipoff_utc": "2026-12-30T01:00Z",
@@ -6379,10 +6396,10 @@
         "close_total": 224.5,
         "total_move": 0.0,
         "open_home_prob": 0.8253,
-        "soft_home_prob": 0.8218,
+        "soft_home_prob": 0.8259,
         "pinnacle_home_prob": 0.8324,
-        "ml_prob_move_pp": -0.4,
-        "sharp_prob_diff_pp": 1.1,
+        "ml_prob_move_pp": 0.1,
+        "sharp_prob_diff_pp": 0.7,
         "sharp_spread_diff": -0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
@@ -6789,6 +6806,7 @@
     },
     {
       "game_key": "20261229_CHI@ATL",
+      "espn_id": "401910211",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -6811,10 +6829,10 @@
         "pick_ko": "애틀랜타",
         "pick_prob": 0.5521,
         "tier": "C",
-        "home_ml_decimal": 1.5,
-        "away_ml_decimal": 2.73,
-        "market_home_prob": 0.6454,
-        "edge_pct": -9.3
+        "home_ml_decimal": 1.48,
+        "away_ml_decimal": 2.81,
+        "market_home_prob": 0.655,
+        "edge_pct": -10.3
       },
       "spread": {
         "market_home_spread": -5.5,
@@ -6827,11 +6845,11 @@
         "tier": "A"
       },
       "total": {
-        "market_total_line": 231.5,
+        "market_total_line": 233.0,
         "pred_total": 226.5,
         "pick": "UNDER",
-        "edge_pts": 5.0,
-        "hit_prob": 0.6059,
+        "edge_pts": 6.5,
+        "hit_prob": 0.6363,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
@@ -6845,11 +6863,11 @@
         "total_move": 1.0,
         "open_home_prob": 0.6293,
         "soft_home_prob": 0.6444,
-        "pinnacle_home_prob": 0.6454,
+        "pinnacle_home_prob": 0.655,
         "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": 0.1,
+        "sharp_prob_diff_pp": 1.1,
         "sharp_spread_diff": 0.0,
-        "sharp_total_diff": -1.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "CHI leads series 1-0",
@@ -7241,12 +7259,13 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 시카고이(가) 3.8점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 애틀랜타이(가) +165 우위",
-          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(231.5) 대비 언더 5.0점 엣지"
+          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(233.0) 대비 언더 6.5점 엣지"
         ]
       }
     },
     {
       "game_key": "20261229_ORL@CHA",
+      "espn_id": "401910212",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -7720,6 +7739,7 @@
     },
     {
       "game_key": "20261229_LAC@IND",
+      "espn_id": "401910213",
       "us_date": "2026-12-29",
       "tipoff_kst": "12/30 09:00 KST",
       "tipoff_utc": "2026-12-30T00:00Z",
@@ -7742,10 +7762,10 @@
         "pick_ko": "인디애나",
         "pick_prob": 0.7541,
         "tier": "A",
-        "home_ml_decimal": 1.37,
-        "away_ml_decimal": 3.27,
-        "market_home_prob": 0.7047,
-        "edge_pct": 4.9
+        "home_ml_decimal": 1.39,
+        "away_ml_decimal": 3.19,
+        "market_home_prob": 0.6965,
+        "edge_pct": 5.8
       },
       "spread": {
         "market_home_spread": -7.0,
@@ -7776,9 +7796,9 @@
         "total_move": 0.0,
         "open_home_prob": 0.6969,
         "soft_home_prob": 0.7055,
-        "pinnacle_home_prob": 0.7047,
+        "pinnacle_home_prob": 0.6965,
         "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": -0.1,
+        "sharp_prob_diff_pp": -0.9,
         "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,

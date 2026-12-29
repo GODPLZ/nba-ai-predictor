@@ -8,6 +8,7 @@
  */
 
 const kr = require("./kr_handler");
+const ledgerMod = require("./ledger");
 const DEFAULT_DATA_URL = "https://godplz.github.io/nba-ai-predictor/data.json";
 const DEFAULT_PATTERNS_URL = "https://godplz.github.io/nba-ai-predictor/quarter_patterns.json";
 const DEFAULT_DASHBOARD_URL = "https://godplz.github.io/nba-ai-predictor/";
@@ -215,6 +216,97 @@ function calcElapsedMinutes(lg) {
   const perLen = p <= 4 ? 12.0 : 5.0;
   const completedMin = p <= 4 ? (p - 1) * 12.0 : 48.0 + (p - 5) * 5.0;
   return Math.max(1.0, completedMin + Math.max(0, perLen - remMin));
+}
+
+async function fetchPreTipoffLiveReport(preGame, liveGame = null) {
+  const espnId = preGame?.espn_id || liveGame?.id;
+  if (!espnId) return null;
+  try {
+    const resp = await fetch(`${ESPN_SUMMARY_URL}?event=${encodeURIComponent(espnId)}`, { cache: "no-store" });
+    if (!resp.ok) return null;
+    const sm = await resp.json();
+
+    const hCode = preGame?.home_team || liveGame?.home_team;
+    const aCode = preGame?.away_team || liveGame?.away_team;
+
+    // 1) Real-time Injuries (Out / Doubtful / Questionable / Day-To-Day)
+    const injByTeam = { [hCode]: { out: [], gtd: [] }, [aCode]: { out: [], gtd: [] } };
+    for (const block of sm.injuries || []) {
+      const abbr = normAbbr(block.team?.abbreviation);
+      if (!injByTeam[abbr]) continue;
+      for (const item of block.injuries || []) {
+        const name = item.athlete?.shortName || item.athlete?.displayName || "";
+        const st = String(item.status || "").toLowerCase();
+        if (!name) continue;
+        if (st.includes("out")) injByTeam[abbr].out.push(name);
+        else if (st.includes("doubt") || st.includes("quest") || st.includes("day-to-day")) {
+          const tag = st.includes("doubt") ? "D" : "GTD";
+          injByTeam[abbr].gtd.push(`${name}(${tag})`);
+        }
+      }
+    }
+
+    // Compare against 05:00 KST snapshot -> detect NEW late OUTs!
+    const oldOutNames = new Set([
+      ...(preGame?.injuries?.home_key_out || []).map((p) => String(p.name || "").split(" ").slice(-1)[0].toLowerCase()),
+      ...(preGame?.injuries?.away_key_out || []).map((p) => String(p.name || "").split(" ").slice(-1)[0].toLowerCase()),
+    ]);
+    const lateChanges = [];
+    for (const [code, label] of [[aCode, preGame?.away_ko || aCode], [hCode, preGame?.home_ko || hCode]]) {
+      for (const nm of injByTeam[code]?.out || []) {
+        const last = nm.split(" ").slice(-1)[0].toLowerCase();
+        if (last && !oldOutNames.has(last)) lateChanges.push(`${label} ${nm} 신규 OUT`);
+      }
+    }
+
+    // 2) Confirmed Starting 5 (~30 min before tip-off)
+    const starters = { [hCode]: [], [aCode]: [] };
+    for (const pb of sm.boxscore?.players || []) {
+      const abbr = normAbbr(pb.team?.abbreviation);
+      if (!starters[abbr]) continue;
+      for (const grp of pb.statistics || []) {
+        for (const ath of grp.athletes || []) {
+          if (ath.starter && ath.athlete?.shortName) starters[abbr].push(ath.athlete.shortName);
+        }
+      }
+    }
+
+    // 3) Up-to-the-second Pickcenter spread & total (catch last-minute sharp line swings!)
+    const pc = (sm.pickcenter || [])[0];
+    const parseLn = (v) => {
+      if (v == null) return null;
+      const s = String(v).trim().toLowerCase().replace(/^[ou]/, "");
+      if (s === "even" || s === "pk") return 0;
+      const n = Number(s);
+      return Number.isNaN(n) ? null : n;
+    };
+    const liveSpreadHome = parseLn(pc?.pointSpread?.home?.close?.line ?? pc?.spread);
+    const liveTotal = parseLn(pc?.total?.over?.close?.line ?? pc?.overUnder);
+    const baseSpread = preGame?.spread?.market_home_spread;
+    const baseTotal = preGame?.total?.market_total_line;
+    const lateSpreadShift = (liveSpreadHome != null && baseSpread != null)
+      ? Number((liveSpreadHome - baseSpread).toFixed(1))
+      : null;
+    const lateTotalShift = (liveTotal != null && baseTotal != null)
+      ? Number((liveTotal - baseTotal).toFixed(1))
+      : null;
+
+    return {
+      home_out: (injByTeam[hCode]?.out || []).slice(0, 6),
+      home_gtd: (injByTeam[hCode]?.gtd || []).slice(0, 5),
+      away_out: (injByTeam[aCode]?.out || []).slice(0, 6),
+      away_gtd: (injByTeam[aCode]?.gtd || []).slice(0, 5),
+      late_changes: lateChanges.slice(0, 4),
+      home_starters: [...new Set(starters[hCode] || [])].slice(0, 5),
+      away_starters: [...new Set(starters[aCode] || [])].slice(0, 5),
+      live_spread_home: liveSpreadHome,
+      live_total: liveTotal,
+      late_spread_shift: lateSpreadShift,
+      late_total_shift: lateTotalShift,
+    };
+  } catch (_) {
+    return null;
+  }
 }
 
 async function fetchLiveBoxscore(lg, preGame = null) {
@@ -721,7 +813,7 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
   };
 }
 
-function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = null) {
+function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = null, preLive = null) {
   const lines = [
     `🧮 <b>${escHtml(ev.bet_title)}${ev.odds ? ` @ ${ev.odds}` : ""}</b>`,
     `🎯 <b>${ev.verdict}</b>` + (ev.ev_pct !== null ? ` (<b>EV ${ev.ev_pct > 0 ? "+" : ""}${ev.ev_pct}%</b>)` : ""),
@@ -733,6 +825,22 @@ function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = nu
     if (bk) {
       const bSign = bk.bias_pp > 0 ? `+${bk.bias_pp}` : `${bk.bias_pp}`;
       lines.push(`• 📊 NBA 배당구간(${bk.side_ko} ${bk.bucket}, ${bk.n}G): 실측 <b>${(bk.actual_win_rate * 100).toFixed(1)}%</b> (기대대비 ${bSign}%p · ${bk.tag})`);
+    }
+  }
+  if (preLive && (!liveGame || liveGame.state === "pre")) {
+    const alerts = [];
+    if (preLive.late_changes?.length) alerts.push(`🚨직전변동: ${preLive.late_changes.slice(0, 2).join(", ")}`);
+    if (preLive.late_spread_shift != null && Math.abs(preLive.late_spread_shift) >= 1.5) {
+      alerts.push(`⚡직전핸디급변 ${fmtSign(preGame?.spread?.market_home_spread)}→${fmtSign(preLive.live_spread_home)}`);
+    }
+    if (alerts.length) lines.push(`• ${escHtml(alerts.join(" | "))}`);
+    const outSummary = [
+      preLive.away_out?.length ? `${preGame?.away_ko} OUT(${preLive.away_out.slice(0, 3).join(",")})` : "",
+      preLive.home_out?.length ? `${preGame?.home_ko} OUT(${preLive.home_out.slice(0, 3).join(",")})` : "",
+    ].filter(Boolean);
+    if (outSummary.length) lines.push(`• 🏥 최신결장: ${escHtml(outSummary.join(" / "))}`);
+    if (preLive.home_starters?.length === 5 && preLive.away_starters?.length === 5) {
+      lines.push(`• 📋 선발확정: ${preGame?.away_ko}(${escHtml(preLive.away_starters.join(","))}) vs ${preGame?.home_ko}(${escHtml(preLive.home_starters.join(","))})`);
     }
   }
   if (preGame?.market_signals?.tags?.length) {
@@ -761,12 +869,13 @@ function buildMainMenuKeyboard() {
       ],
       [
         { text: "🏀 NBA 오늘 경기", callback_data: "menu:today" },
-        { text: "📊 배당구간 실측", callback_data: "odds:nba" },
+        { text: "📒 내 배팅 가계부", callback_data: "ledger:view" },
       ],
       [
+        { text: "📊 배당구간 실측", callback_data: "odds:nba" },
         { text: "📈 NBA 누적 적중률", callback_data: "menu:stats" },
-        { text: "📱 웹 대시보드", url: dashUrl },
       ],
+      [{ text: "📱 모바일 웹 대시보드", url: dashUrl }],
     ],
   };
 }
@@ -1415,7 +1524,7 @@ function buildGameListMessage(data) {
   };
 }
 
-function formatGameDetail(g, idx) {
+function formatGameDetail(g, idx, preLive = null) {
   const ml = g.moneyline || {}, sp = g.spread || {}, tot = g.total || {}, ctx = g.context || {}, q = g.quarters, ds = g.deep_stats;
   const lines = [
     `🏀 <b>${g.away_ko}(${g.away_team}) @ ${g.home_ko}(${g.home_team})</b>`,
@@ -1452,6 +1561,24 @@ function formatGameDetail(g, idx) {
     if (metaParts.length) msLines.push(`• ${metaParts.join(" | ")}`);
     if (ms.tags?.length) msLines.push(`• 🔥 <b>${escHtml(ms.tags.slice(0, 2).join(" · "))}</b>`);
     if (msLines.length) lines.push(`\n⚡ <b>시장·프로 시그널</b>\n` + msLines.join("\n"));
+  }
+  if (preLive) {
+    const plLines = [];
+    if (preLive.late_changes?.length) {
+      plLines.push(`• 🚨 <b>직전 변동</b>: ${escHtml(preLive.late_changes.join(", "))}`);
+    }
+    if (preLive.live_spread_home != null && preLive.late_spread_shift != null && Math.abs(preLive.late_spread_shift) >= 1.0) {
+      plLines.push(`• 📉 <b>실시간 라인</b>: 핸디 ${fmtSign(preLive.live_spread_home)} (오전대비 ${fmtSign(preLive.late_spread_shift)}p) · 총점 ${preLive.live_total ?? "-"}`);
+    }
+    const aInj = [...(preLive.away_out || []), ...(preLive.away_gtd || [])];
+    const hInj = [...(preLive.home_out || []), ...(preLive.home_gtd || [])];
+    if (aInj.length) plLines.push(`• ${g.away_ko} 결장/GTD: ${escHtml(aInj.slice(0, 5).join(", "))}`);
+    if (hInj.length) plLines.push(`• ${g.home_ko} 결장/GTD: ${escHtml(hInj.slice(0, 5).join(", "))}`);
+    if (preLive.away_starters?.length === 5 && preLive.home_starters?.length === 5) {
+      plLines.push(`• 📋 선발(${g.away_ko}): ${escHtml(preLive.away_starters.join(", "))}`);
+      plLines.push(`• 📋 선발(${g.home_ko}): ${escHtml(preLive.home_starters.join(", "))}`);
+    }
+    if (plLines.length) lines.push(`\n🏥 <b>방금 시점 결장 · 선발 · 최신 배당</b>\n` + plLines.join("\n"));
   }
   if (ds?.reasons?.length) lines.push(`\n💡 <b>핵심 근거</b>\n` + ds.reasons.map((r) => `• ${escHtml(r)}`).join("\n"));
   if (ds?.team_compare) {
@@ -1565,7 +1692,7 @@ function formatStats(data) {
   return { text: lines.join("\n"), markup: buildMainMenuKeyboard() };
 }
 
-async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames = null, patterns = null, liveBox = null, betEv = null, liveBoxMap = null) {
+async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames = null, patterns = null, liveBox = null, betEv = null, liveBoxMap = null, preLive = null) {
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return null;
 
@@ -1665,6 +1792,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
   const compactContext = {
     slate_date: data.slate_date,
     bet_ev_calculation: betEv,
+    latest_pre_tipoff_lineup_and_injuries: preLive,
     currently_live_games: liveGamesContext,
     upcoming_not_started_games: upcomingGamesContext,
     already_finished_games_do_not_pick: finishedGamesContext,
@@ -1743,7 +1871,8 @@ module.exports = async function handler(req, res) {
           const kd = await kr.loadKrLeagueData(lk);
           const g = kd?.today_predictions?.[idx];
           if (g) {
-            const out = kr.formatKrGameCard(lk, g, idx);
+            const preLive = await kr.fetchKrPreTipoffLiveReport(lk, g);
+            const out = kr.formatKrGameCard(lk, g, idx, preLive);
             await sendMsg(token, chatId, out.text, out.markup);
           }
         } else if (action === "live") {
@@ -1804,6 +1933,47 @@ module.exports = async function handler(req, res) {
         const mode = cbData === "menu:livecombo" ? "live" : "pre";
         const out = await buildComboRecommendation(mode, 2, data, liveGames, patterns);
         await sendMsg(token, chatId, out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
+
+      if (cbData.startsWith("ledger:")) {
+        const parts = cbData.split(":");
+        const act = parts[1];
+        const { ledger, pinMsgId } = await ledgerMod.loadLedger(token, chatId);
+        if (act === "view") {
+          const [nbaData, krAll] = await Promise.all([loadNbaData().catch(() => null), kr.loadKrAllData().catch(() => null)]);
+          const settledNow = await ledgerMod.autoSettleLedger(ledger, nbaData, krAll);
+          if (settledNow.length) await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+          const out = ledgerMod.formatLedgerDashboard(ledger, settledNow);
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (act === "manage") {
+          const out = ledgerMod.formatLedgerManage(ledger);
+          await sendMsg(token, chatId, out.text, out.markup);
+        } else if (act === "pick") {
+          const id = Number(parts[2]);
+          const bet = ledger.bets.find((b) => b.id === id);
+          if (bet) {
+            const out = ledgerMod.formatLedgerItemActions(bet);
+            await sendMsg(token, chatId, out.text, out.markup);
+          }
+        } else if (act === "set") {
+          const id = Number(parts[2]), st = parts[3];
+          const bet = ledger.bets.find((b) => b.id === id);
+          if (bet && ["WIN", "LOSS", "PUSH"].includes(st)) {
+            bet.status = st;
+            bet.profit = st === "WIN" ? Math.round(bet.stake * (bet.odds - 1.0)) : st === "PUSH" ? 0 : -Math.round(bet.stake);
+            bet.settled_at = new Date().toISOString();
+            await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+            const out = ledgerMod.formatLedgerDashboard(ledger, [bet]);
+            await sendMsg(token, chatId, out.text, out.markup);
+          }
+        } else if (act === "del") {
+          const id = Number(parts[2]);
+          ledger.bets = ledger.bets.filter((b) => b.id !== id);
+          await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+          const out = ledgerMod.formatLedgerDashboard(ledger, []);
+          await sendMsg(token, chatId, `🗑️ #${id} 배팅 기록을 삭제했습니다.\n\n` + out.text, out.markup);
+        }
         return res.status(200).json({ ok: true });
       }
 
@@ -1876,7 +2046,13 @@ module.exports = async function handler(req, res) {
         );
       } else if (cbData.startsWith("game:")) {
         const idx = parseInt(cbData.split(":")[1], 10);
-        if (games[idx]) { const out = formatGameDetail(games[idx], idx); await sendMsg(token, chatId, out.text, out.markup); }
+        if (games[idx]) {
+          const liveGames = await fetchLiveScoreboard();
+          const lg = liveGames.find((x) => x.away_team === games[idx].away_team && x.home_team === games[idx].home_team);
+          const preLive = (!lg || lg.state === "pre") ? await fetchPreTipoffLiveReport(games[idx], lg) : null;
+          const out = formatGameDetail(games[idx], idx, preLive);
+          await sendMsg(token, chatId, out.text, out.markup);
+        }
       } else if (cbData.startsWith("quarter:")) {
         const idx = parseInt(cbData.split(":")[1], 10);
         if (games[idx]) { const out = formatQuarterDetail(games[idx], idx); await sendMsg(token, chatId, out.text, out.markup); }
@@ -1935,6 +2111,56 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (/^\/?(?:ledger|가계부|수익률|배팅내역|정산)$|가계부\s*보/i.test(text)) {
+      await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+      const [{ ledger, pinMsgId }, nbaData, krAll] = await Promise.all([
+        ledgerMod.loadLedger(token, chatId),
+        loadNbaData().catch(() => null),
+        kr.loadKrAllData().catch(() => null),
+      ]);
+      const settledNow = await ledgerMod.autoSettleLedger(ledger, nbaData, krAll);
+      if (settledNow.length) await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+      const out = ledgerMod.formatLedgerDashboard(ledger, settledNow);
+      await sendMsg(token, chatId, out.text, out.markup);
+      return res.status(200).json({ ok: true });
+    }
+
+    if (/^(?:\/?bet|기록|배팅|베팅|벳|진입|매수)\s+\S+/i.test(text)) {
+      await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+      const [{ ledger, pinMsgId }, nbaData, krAll] = await Promise.all([
+        ledgerMod.loadLedger(token, chatId),
+        loadNbaData().catch(() => null),
+        kr.loadKrAllData().catch(() => null),
+      ]);
+      const item = ledgerMod.parseBetRecordInput(text, nbaData?.today_predictions || [], krAll, kr, findTeamCodes);
+      if (!item) {
+        await sendMsg(token, chatId, "⚠️ 형식을 인식하지 못했습니다. 예: <code>기록 대한항공 -1.5 1.75 5만</code>");
+        return res.status(200).json({ ok: true });
+      }
+      item.id = ledger.next_id || 1;
+      ledger.next_id = item.id + 1;
+      ledger.bets.push(item);
+      await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+      const potWin = Math.round(item.stake * (item.odds - 1.0));
+      await sendMsg(
+        token,
+        chatId,
+        `✅ <b>배팅 기록 완료 (#${item.id})</b>\n` +
+          `• [${item.league}] <b>${escHtml(item.label)}</b> @ <b>${item.odds}</b>\n` +
+          `• 배팅금: <b>${ledgerMod.fmtStake(item.stake)}</b> (적중 시 순수익 ${ledgerMod.fmtWon(potWin)})\n` +
+          `• ${item.game_key ? "🤖 경기 종료 후 <b>/ledger</b>(가계부) 누르면 자동 정산됩니다!" : "⚙️ 매칭된 오늘 경기가 없어 수동 정산으로 처리할 수 있습니다."}`,
+        {
+          inline_keyboard: [
+            [
+              { text: "📒 내 가계부 & ROI", callback_data: "ledger:view" },
+              { text: "🗑️ 방금 기록 취소", callback_data: `ledger:del:${item.id}` },
+            ],
+          ],
+        }
+      );
+      return res.status(200).json({ ok: true });
+    }
+
     if (/^\/?odds$|배당\s*통계|배당\s*구간|배당\s*승률|배당별|거품\s*구간/i.test(text)) {
       const buckets = await kr.loadOddsBuckets();
       const targetLk = /여배|wkovo/.test(low) ? "kovo_w" : /남배|배구|kovo/.test(low) ? "kovo_m" : /wkbl|여농/.test(low) ? "wkbl" : /kbl|남농|국내/.test(low) ? "kbl" : "nba";
@@ -1989,8 +2215,11 @@ module.exports = async function handler(req, res) {
         const idx = games.findIndex((g) => g.home_team === krIntent.code || g.away_team === krIntent.code);
         if (idx >= 0) {
           const g = games[idx];
-          const oddsBuckets = await kr.loadOddsBuckets();
-          const evCard = kr.evaluateKrBet(text, krIntent.league, g, oddsBuckets);
+          const [oddsBuckets, preLive] = await Promise.all([
+            kr.loadOddsBuckets(),
+            kr.fetchKrPreTipoffLiveReport(krIntent.league, g),
+          ]);
+          const evCard = kr.evaluateKrBet(text, krIntent.league, g, oddsBuckets, preLive);
           if (evCard) {
             await sendMsg(token, chatId, evCard, {
               inline_keyboard: [[{ text: "📊 경기 상세", callback_data: `kr:game:${krIntent.league}:${idx}` }, { text: "🔴 라이브 체크", callback_data: `kr:livegame:${krIntent.league}:${g.naver_id}` }]],
@@ -2002,7 +2231,7 @@ module.exports = async function handler(req, res) {
             await sendMsg(token, chatId, out.text, out.markup);
             return res.status(200).json({ ok: true });
           }
-          const out = kr.formatKrGameCard(krIntent.league, g, idx);
+          const out = kr.formatKrGameCard(krIntent.league, g, idx, preLive);
           await sendMsg(token, chatId, out.text, out.markup);
           return res.status(200).json({ ok: true });
         }
@@ -2058,9 +2287,12 @@ module.exports = async function handler(req, res) {
         const liveBox = liveBoxes[0];
         const ev = evaluateBetEV(bet, preGame, liveGame, liveBox, patterns);
         if (ev) {
-          const oddsBuckets = ev.odds ? await kr.loadOddsBuckets() : null;
-          const card = formatBetEvCard(ev, liveGame, liveBox, preGame, oddsBuckets);
-          const aiComment = await askGeminiAnalyst(text, data, preGame, liveGame ? [liveGame] : [], patterns, liveBox, ev);
+          const [oddsBuckets, preLive] = await Promise.all([
+            ev.odds ? kr.loadOddsBuckets() : Promise.resolve(null),
+            (!liveGame || liveGame.state === "pre") ? fetchPreTipoffLiveReport(preGame, liveGame) : Promise.resolve(null),
+          ]);
+          const card = formatBetEvCard(ev, liveGame, liveBox, preGame, oddsBuckets, preLive);
+          const aiComment = await askGeminiAnalyst(text, data, preGame, liveGame ? [liveGame] : [], patterns, liveBox, ev, null, preLive);
           const fullText = aiComment ? `${card}\n\n🤖 <b>AI 핵심 의견</b>\n${escHtml(aiComment)}` : card;
           const pair = `${preGame.away_team}@${preGame.home_team}`;
           const gIdx = games.findIndex((x) => x.game_key === preGame.game_key);
@@ -2151,8 +2383,15 @@ module.exports = async function handler(req, res) {
 
     if (matches.length > 0 && isShortLookup) {
       const top = matches[0];
-      const out = wantsQuarter ? formatQuarterDetail(top.game, top.idx) : formatGameDetail(top.game, top.idx);
-      await sendMsg(token, chatId, out.text, out.markup);
+      if (wantsQuarter) {
+        const out = formatQuarterDetail(top.game, top.idx);
+        await sendMsg(token, chatId, out.text, out.markup);
+      } else {
+        const lg = liveGames.find((x) => x.away_team === top.game.away_team && x.home_team === top.game.home_team);
+        const preLive = (!lg || lg.state === "pre") ? await fetchPreTipoffLiveReport(top.game, lg) : null;
+        const out = formatGameDetail(top.game, top.idx, preLive);
+        await sendMsg(token, chatId, out.text, out.markup);
+      }
       return res.status(200).json({ ok: true });
     }
 
@@ -2180,8 +2419,11 @@ module.exports = async function handler(req, res) {
       });
     }
     const liveBox = focusLive ? (liveBoxMap.get(`${focusLive.away_team}@${focusLive.home_team}`) || null) : null;
+    const focusPreLive = (focusGame && (!focusLive || focusLive.state === "pre"))
+      ? await fetchPreTipoffLiveReport(focusGame, focusLive)
+      : null;
 
-    const aiRaw = await askGeminiAnalyst(text, data, focusGame, liveGames, patterns, liveBox, null, liveBoxMap);
+    const aiRaw = await askGeminiAnalyst(text, data, focusGame, liveGames, patterns, liveBox, null, liveBoxMap, focusPreLive);
     const aiText = aiRaw ? `🤖 <b>NBA AI 실시간 · 정량 분석</b>\n\n${escHtml(aiRaw)}` : "⚠️ AI 응답이 지연되었습니다. 잠시 후 다시 시도해 주세요.";
     const replyMarkup = focusGame
       ? {

@@ -261,6 +261,7 @@ def predict_slate(
 
         pred_item: dict[str, Any] = {
             "game_key": g["game_key"],
+            "espn_id": g.get("espn_id", ""),
             "us_date": us_date,
             "tipoff_kst": g["tipoff_kst"],
             "tipoff_utc": g["tipoff_utc"],

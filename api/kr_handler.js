@@ -201,6 +201,43 @@ async function fetchKrLiveGames(onlyLeague = null) {
   return all.flat();
 }
 
+async function fetchKrPreTipoffLiveReport(lk, g) {
+  if (!g?.naver_id) return null;
+  try {
+    const [rLu, rPv] = await Promise.all([
+      fetch(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/lineup`, { headers: NAVER_HDR, cache: "no-store" }),
+      fetch(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/preview`, { headers: NAVER_HDR, cache: "no-store" }),
+    ]);
+    const lu = rLu.ok ? (await rLu.json())?.result?.lineUpData : null;
+    const pv = rPv.ok ? (await rPv.json())?.result?.previewData : null;
+
+    const extractNames = (arr) => {
+      if (!Array.isArray(arr)) return [];
+      return arr
+        .map((p) => p?.playerName || p?.name || p?.korName)
+        .filter(Boolean)
+        .slice(0, 7);
+    };
+    const homeStarters = extractNames(lu?.homeLineUp || lu?.home || lu?.homePlayers);
+    const awayStarters = extractNames(lu?.awayLineUp || lu?.away || lu?.awayPlayers);
+
+    const pickAce = (side) => {
+      const tp = pv?.teamTopPlayer?.[side] || pv?.topPlayer?.[side] || pv?.hotPlayer?.[side];
+      if (!tp) return null;
+      if (tp.playerName) return `${tp.playerName}(${tp.statValue ?? ""})`;
+      const first = Object.values(tp).find((v) => v && typeof v === "object" && v.playerName);
+      return first ? `${first.playerName}(${first.statValue ?? ""})` : null;
+    };
+
+    const homeAce = pickAce("home");
+    const awayAce = pickAce("away");
+    if (!homeStarters.length && !awayStarters.length && !homeAce && !awayAce) return null;
+    return { home_starters: homeStarters, away_starters: awayStarters, home_ace: homeAce, away_ace: awayAce };
+  } catch (_) {
+    return null;
+  }
+}
+
 async function fetchKrLiveDetail(lg) {
   try {
     const [rDet, rRec] = await Promise.all([
@@ -232,7 +269,10 @@ function buildKrHubMenu() {
           { text: "🔴 국내 실시간 라이브", callback_data: "kr:live" },
           { text: "📊 배당구간 실측", callback_data: "odds:kbl" },
         ],
-        [{ text: "🇺🇸 NBA 메뉴로", callback_data: "menu:today" }],
+        [
+          { text: "📒 내 배팅 가계부", callback_data: "ledger:view" },
+          { text: "🇺🇸 NBA 메뉴로", callback_data: "menu:today" },
+        ],
       ],
     },
   };
@@ -265,7 +305,7 @@ function buildKrLeagueList(lk, data) {
   };
 }
 
-function formatKrGameCard(lk, g, idx) {
+function formatKrGameCard(lk, g, idx, preLive = null) {
   const m = KR_LEAGUE_META[lk];
   const ml = g.moneyline || {};
   if (m.sport === "volleyball") {
@@ -285,6 +325,16 @@ function formatKrGameCard(lk, g, idx) {
     ];
     if (g.signals?.tags?.length) {
       lines.push(`\n⚡ <b>프로 시그널 (피로·상성·상대전적)</b>\n` + g.signals.tags.slice(0, 3).map((t) => `• ${esc(t)}`).join("\n"));
+    }
+    if (preLive) {
+      const luLines = [];
+      if (preLive.away_starters?.length || preLive.home_starters?.length) {
+        if (preLive.away_starters?.length) luLines.push(`• ${g.away_ko} 선발: ${esc(preLive.away_starters.join(", "))}`);
+        if (preLive.home_starters?.length) luLines.push(`• ${g.home_ko} 선발: ${esc(preLive.home_starters.join(", "))}`);
+      } else if (preLive.away_ace || preLive.home_ace) {
+        luLines.push(`• 핵심 에이스: ${g.away_ko} ${esc(preLive.away_ace || "-")} vs ${g.home_ko} ${esc(preLive.home_ace || "-")} (선발은 경기 직전 공개)`);
+      }
+      if (luLines.length) lines.push(`\n📋 <b>직전 라인업·에이스 체크</b>\n` + luLines.join("\n"));
     }
     return {
       text: lines.join("\n"),
@@ -321,6 +371,16 @@ function formatKrGameCard(lk, g, idx) {
   }
   if (g.signals?.tags?.length) {
     lines.push(`\n⚡ <b>프로 시그널</b>\n` + g.signals.tags.slice(0, 3).map((t) => `• ${esc(t)}`).join("\n"));
+  }
+  if (preLive) {
+    const luLines = [];
+    if (preLive.away_starters?.length || preLive.home_starters?.length) {
+      if (preLive.away_starters?.length) luLines.push(`• ${g.away_ko} 선발: ${esc(preLive.away_starters.join(", "))}`);
+      if (preLive.home_starters?.length) luLines.push(`• ${g.home_ko} 선발: ${esc(preLive.home_starters.join(", "))}`);
+    } else if (preLive.away_ace || preLive.home_ace) {
+      luLines.push(`• 핵심 에이스: ${g.away_ko} ${esc(preLive.away_ace || "-")} vs ${g.home_ko} ${esc(preLive.home_ace || "-")}`);
+    }
+    if (luLines.length) lines.push(`\n📋 <b>직전 라인업·에이스 체크</b>\n` + luLines.join("\n"));
   }
   return {
     text: lines.join("\n"),
@@ -486,7 +546,7 @@ function detectKrIntent(text) {
   return null;
 }
 
-function evaluateKrBet(text, lk, g, oddsBuckets = null) {
+function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null) {
   // Quick quantitative EV evaluation for KR Basketball OR Volleyball bets!
   const cleaned = text.replace(/[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h/gi, " ");
   let market = null, dir = null, line = null, odds = null, span = "";
@@ -588,6 +648,9 @@ function evaluateKrBet(text, lk, g, oddsBuckets = null) {
   if (g.signals?.tags?.length) {
     extra += `\n• ⚡ 참고: ${esc(g.signals.tags.slice(0, 2).join(" | "))}`;
   }
+  if (preLive?.home_starters?.length || preLive?.away_starters?.length) {
+    extra += `\n• 📋 선발확정: ${g.away_ko}(${esc((preLive.away_starters || []).slice(0, 4).join(","))}) vs ${g.home_ko}(${esc((preLive.home_starters || []).slice(0, 4).join(","))})`;
+  }
   return `🧮 <b>[${KR_LEAGUE_META[lk].label}] ${esc(title)}${odds ? ` @ ${odds}` : ""}</b>\n🎯 <b>${verdict}</b>\n• 모델 확률 <b>${(pWin * 100).toFixed(1)}%</b> (적정 ${fairOdds})${evTxt}\n• ${esc(detail)}${extra}`;
 }
 
@@ -599,6 +662,7 @@ module.exports = {
   lookupOddsBucket,
   formatOddsBucketTable,
   fetchKrLiveGames,
+  fetchKrPreTipoffLiveReport,
   buildKrHubMenu,
   buildKrLeagueList,
   formatKrGameCard,
