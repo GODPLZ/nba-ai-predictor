@@ -1,6 +1,6 @@
 {
   "slate_date": "2026-12-29",
-  "updated_kst": "2026-12-29 17:10 KST",
+  "updated_kst": "2026-12-30 05:33 KST",
   "today_predictions": [
     {
       "game_key": "20261229_CHI@ATL",
@@ -21,16 +21,16 @@
       "pred_margin_home": 1.9,
       "pred_total": 226.5,
       "moneyline": {
-        "home_win_prob": 0.5521,
-        "away_win_prob": 0.4479,
+        "home_win_prob": 0.5534,
+        "away_win_prob": 0.4466,
         "pick_team": "ATL",
         "pick_ko": "애틀랜타",
-        "pick_prob": 0.5521,
+        "pick_prob": 0.5534,
         "tier": "C",
-        "home_ml_decimal": 1.48,
-        "away_ml_decimal": 2.81,
-        "market_home_prob": 0.655,
-        "edge_pct": -10.3
+        "home_ml_decimal": 1.5,
+        "away_ml_decimal": 2.82,
+        "market_home_prob": 0.6528,
+        "edge_pct": -9.9
       },
       "spread": {
         "market_home_spread": -5.5,
@@ -39,31 +39,31 @@
         "pick_ko": "시카고",
         "pick_line": 5.5,
         "edge_pts": 3.6,
-        "cover_prob": 0.5963,
+        "cover_prob": 0.595,
         "tier": "A"
       },
       "total": {
-        "market_total_line": 233.0,
+        "market_total_line": 234.0,
         "pred_total": 226.5,
         "pick": "UNDER",
-        "edge_pts": 6.5,
-        "hit_prob": 0.6363,
+        "edge_pts": 7.5,
+        "hit_prob": 0.6563,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -4.5,
         "close_spread_home": -5.5,
         "spread_move": -1.0,
         "open_total": 231.5,
-        "close_total": 232.5,
-        "total_move": 1.0,
+        "close_total": 233.5,
+        "total_move": 2.0,
         "open_home_prob": 0.6293,
-        "soft_home_prob": 0.6444,
-        "pinnacle_home_prob": 0.655,
-        "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": 1.1,
+        "soft_home_prob": 0.6568,
+        "pinnacle_home_prob": 0.6528,
+        "ml_prob_move_pp": 2.8,
+        "sharp_prob_diff_pp": -0.4,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": 0.5,
         "ats_home": null,
@@ -80,12 +80,13 @@
         "h_streak": -2,
         "a_streak": -1,
         "tags": [
-          "핸디무빙 -4.5→-5.5 (애틀랜타쪽 자금)"
+          "핸디무빙 -4.5→-5.5 (애틀랜타쪽 자금)",
+          "총점무빙 231.5→233.5 (오버 유입)"
         ]
       },
       "injuries": {
         "home_penalty_pts": 3.11,
-        "away_penalty_pts": 1.04,
+        "away_penalty_pts": 1.11,
         "home_key_out": [
           {
             "name": "Jalen Johnson",
@@ -109,7 +110,7 @@
             "base_impact": 1.9,
             "freshness": 0.15,
             "weighted_impact": 0.28,
-            "note": "McCollum (calf) is listed as questionable for Tuesday's game against the Bulls."
+            "note": "McCollum (calf) has been upgraded to probable for Tuesday's game against the Bulls, Kevin Chouinard of the Hawks' offici"
           },
           {
             "name": "Corey Kispert",
@@ -143,7 +144,15 @@
             "base_impact": 1.15,
             "freshness": 1.0,
             "weighted_impact": 0.34,
-            "note": "Claxton (left midfoot sprain) is questionable for Tuesday's game against the Hawks."
+            "note": "Claxton (foot) has been upgraded to probable for Tuesday's game at Atlanta."
+          },
+          {
+            "name": "Zach Collins",
+            "status": "Day-To-Day",
+            "base_impact": 0.24,
+            "freshness": 1.0,
+            "weighted_impact": 0.07,
+            "note": "Collins (illness) has been downgraded to questionable for Tuesday's game at Atlanta."
           }
         ]
       },
@@ -166,41 +175,41 @@
           "away": 27.9,
           "margin_home": 1.0,
           "total": 56.8,
-          "home_win_prob": 0.5729,
+          "home_win_prob": 0.5735,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5729,
+          "pick_prob": 0.5735,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -1.0
         },
         "q2": {
           "home": 28.5,
-          "away": 28.6,
-          "margin_home": -0.1,
-          "total": 57.1,
-          "home_win_prob": 0.4915,
+          "away": 28.5,
+          "margin_home": 0.0,
+          "total": 57.0,
+          "home_win_prob": 0.495,
           "pick_team": "CHI",
           "pick_ko": "시카고",
-          "pick_prob": 0.5085,
+          "pick_prob": 0.505,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 0.0
         },
         "first_half": {
-          "home": 57.1,
+          "home": 57.2,
           "away": 56.0,
-          "margin_home": 1.1,
+          "margin_home": 1.2,
           "total": 113.2,
-          "home_win_prob": 0.5572,
+          "home_win_prob": 0.5589,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5572,
+          "pick_prob": 0.5589,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -1.0
         },
         "q3": {
@@ -208,13 +217,13 @@
           "away": 28.1,
           "margin_home": 0.7,
           "total": 56.9,
-          "home_win_prob": 0.5145,
+          "home_win_prob": 0.5146,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5145,
+          "pick_prob": 0.5146,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -0.5
         },
         "q4": {
@@ -222,12 +231,12 @@
           "away": 27.5,
           "margin_home": -0.4,
           "total": 54.6,
-          "home_win_prob": 0.46,
+          "home_win_prob": 0.4592,
           "pick_team": "CHI",
           "pick_ko": "시카고",
-          "pick_prob": 0.54,
+          "pick_prob": 0.5408,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
@@ -235,25 +244,25 @@
           "home": 56.0,
           "away": 55.5,
           "margin_home": 0.5,
-          "total": 111.5,
-          "home_win_prob": 0.5068,
+          "total": 111.4,
+          "home_win_prob": 0.5066,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5068,
+          "pick_prob": 0.5066,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -0.5
         },
         "best_quarter_pick": {
-          "period": "q1",
-          "label": "1Q",
+          "period": "first_half",
+          "label": "전반(1H)",
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5729,
-          "tier": "B",
-          "margin_home": 1.0,
-          "total": 56.8
+          "pick_prob": 0.5589,
+          "tier": "C",
+          "margin_home": 1.2,
+          "total": 113.2
         },
         "home_profile": {
           "games": 30,
@@ -457,7 +466,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 시카고이(가) 3.8점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 애틀랜타이(가) +165 우위",
-          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(233.0) 대비 언더 6.5점 엣지"
+          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(234.0) 대비 언더 7.5점 엣지"
         ]
       }
     },
@@ -475,56 +484,56 @@
       "away_record": "17-14",
       "elo_home": 1513.6,
       "elo_away": 1524.8,
-      "pred_home_score": 105.0,
-      "pred_away_score": 106.6,
-      "pred_margin_home": -1.6,
+      "pred_home_score": 104.9,
+      "pred_away_score": 106.7,
+      "pred_margin_home": -1.8,
       "pred_total": 211.6,
       "moneyline": {
-        "home_win_prob": 0.4879,
-        "away_win_prob": 0.5121,
+        "home_win_prob": 0.4826,
+        "away_win_prob": 0.5174,
         "pick_team": "ORL",
         "pick_ko": "올랜도",
-        "pick_prob": 0.5121,
+        "pick_prob": 0.5174,
         "tier": "C",
-        "home_ml_decimal": 1.9,
-        "away_ml_decimal": 1.98,
-        "market_home_prob": 0.5103,
-        "edge_pct": 2.2
+        "home_ml_decimal": 1.92,
+        "away_ml_decimal": 2.01,
+        "market_home_prob": 0.5115,
+        "edge_pct": 2.9
       },
       "spread": {
         "market_home_spread": -1.0,
-        "pred_home_margin": -1.6,
+        "pred_home_margin": -1.8,
         "pick_team": "ORL",
         "pick_ko": "올랜도",
         "pick_line": 1.0,
-        "edge_pts": 2.6,
-        "cover_prob": 0.5686,
+        "edge_pts": 2.8,
+        "cover_prob": 0.5738,
         "tier": "B"
       },
       "total": {
-        "market_total_line": 205.0,
+        "market_total_line": 203.0,
         "pred_total": 211.6,
         "pick": "OVER",
-        "edge_pts": 6.6,
-        "hit_prob": 0.6366,
+        "edge_pts": 8.6,
+        "hit_prob": 0.6772,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
         "close_spread_home": -1.5,
         "spread_move": -3.0,
         "open_total": 205.5,
-        "close_total": 204.5,
-        "total_move": -1.0,
+        "close_total": 203.5,
+        "total_move": -2.0,
         "open_home_prob": 0.4966,
-        "soft_home_prob": 0.5131,
-        "pinnacle_home_prob": 0.5103,
-        "ml_prob_move_pp": 1.7,
-        "sharp_prob_diff_pp": -0.3,
+        "soft_home_prob": 0.5176,
+        "pinnacle_home_prob": 0.5115,
+        "ml_prob_move_pp": 2.1,
+        "sharp_prob_diff_pp": -0.6,
         "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.5,
+        "sharp_total_diff": -0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "CHA leads series 1-0",
@@ -539,12 +548,13 @@
         "h_streak": 4,
         "a_streak": 2,
         "tags": [
-          "핸디무빙 +1.5→-1.5 (샬럿쪽 자금)"
+          "핸디무빙 +1.5→-1.5 (샬럿쪽 자금)",
+          "총점무빙 205.5→203.5 (언더 유입)"
         ]
       },
       "injuries": {
         "home_penalty_pts": 3.94,
-        "away_penalty_pts": 3.89,
+        "away_penalty_pts": 3.59,
         "home_key_out": [
           {
             "name": "Coby White",
@@ -552,7 +562,7 @@
             "base_impact": 1.82,
             "freshness": 1.0,
             "weighted_impact": 1.82,
-            "note": "White (groin) won't play Tuesday against the Magic."
+            "note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte."
           },
           {
             "name": "Moussa Diabate",
@@ -576,7 +586,7 @@
             "base_impact": 0.0,
             "freshness": 0.15,
             "weighted_impact": 0.0,
-            "note": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
+            "note": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni o"
           }
         ],
         "away_key_out": [
@@ -605,20 +615,20 @@
             "note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
           },
           {
-            "name": "Jase Richardson",
-            "status": "Out",
-            "base_impact": 0.3,
-            "freshness": 1.0,
-            "weighted_impact": 0.3,
-            "note": "Richardson (concussion) is questionable for Tuesday's game against the Hornets."
-          },
-          {
             "name": "Jonathan Isaac",
             "status": "Out",
             "base_impact": 0.6,
             "freshness": 0.15,
             "weighted_impact": 0.09,
             "note": "Isaac (knee) is out for Tuesday's game against Charlotte."
+          },
+          {
+            "name": "Noah Penda",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
           }
         ]
       },
@@ -638,59 +648,59 @@
       "result": null,
       "quarters": {
         "q1": {
-          "home": 27.1,
+          "home": 27.0,
           "away": 27.0,
-          "margin_home": 0.1,
-          "total": 54.1,
-          "home_win_prob": 0.5124,
+          "margin_home": 0.0,
+          "total": 54.0,
+          "home_win_prob": 0.5078,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5124,
+          "pick_prob": 0.5078,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
-          "home": 26.6,
-          "away": 27.1,
-          "margin_home": -0.5,
+          "home": 26.5,
+          "away": 27.2,
+          "margin_home": -0.7,
           "total": 53.7,
-          "home_win_prob": 0.4826,
+          "home_win_prob": 0.4797,
           "pick_team": "ORL",
           "pick_ko": "올랜도",
-          "pick_prob": 0.5174,
+          "pick_prob": 0.5203,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 0.5
         },
         "first_half": {
           "home": 53.2,
-          "away": 53.7,
-          "margin_home": -0.5,
+          "away": 53.8,
+          "margin_home": -0.6,
           "total": 106.9,
-          "home_win_prob": 0.5133,
+          "home_win_prob": 0.5093,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5133,
+          "pick_prob": 0.5093,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 0.5
         },
         "q3": {
-          "home": 26.9,
-          "away": 26.9,
-          "margin_home": 0.0,
+          "home": 26.8,
+          "away": 27.0,
+          "margin_home": -0.2,
           "total": 53.8,
-          "home_win_prob": 0.478,
+          "home_win_prob": 0.4738,
           "pick_team": "ORL",
           "pick_ko": "올랜도",
-          "pick_prob": 0.522,
+          "pick_prob": 0.5262,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
@@ -698,38 +708,38 @@
           "away": 25.0,
           "margin_home": -0.1,
           "total": 49.9,
-          "home_win_prob": 0.5115,
+          "home_win_prob": 0.5086,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5115,
+          "pick_prob": 0.5086,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.0
         },
         "second_half": {
           "home": 52.0,
-          "away": 51.7,
-          "margin_home": 0.3,
-          "total": 103.6,
-          "home_win_prob": 0.5161,
+          "away": 51.8,
+          "margin_home": 0.2,
+          "total": 103.7,
+          "home_win_prob": 0.5107,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5161,
+          "pick_prob": 0.5107,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": -0.5
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": 0.0
         },
         "best_quarter_pick": {
-          "period": "second_half",
-          "label": "후반(2H)",
-          "pick_team": "CHA",
-          "pick_ko": "샬럿",
-          "pick_prob": 0.5161,
+          "period": "q3",
+          "label": "3Q",
+          "pick_team": "ORL",
+          "pick_ko": "올랜도",
+          "pick_prob": 0.5262,
           "tier": "C",
-          "margin_home": 0.3,
-          "total": 103.6
+          "margin_home": -0.2,
+          "total": 53.8
         },
         "home_profile": {
           "games": 30,
@@ -931,7 +941,7 @@
           }
         },
         "reasons": [
-          "예상 페이스 96.3 기준 모델 총점(211.6)이 기준선(205.0) 대비 오버 6.6점 엣지"
+          "예상 페이스 96.3 기준 모델 총점(211.6)이 기준선(203.0) 대비 오버 8.6점 엣지"
         ]
       }
     },
@@ -960,45 +970,45 @@
         "pick_ko": "인디애나",
         "pick_prob": 0.7541,
         "tier": "A",
-        "home_ml_decimal": 1.39,
-        "away_ml_decimal": 3.19,
-        "market_home_prob": 0.6965,
-        "edge_pct": 5.8
+        "home_ml_decimal": 1.27,
+        "away_ml_decimal": 3.98,
+        "market_home_prob": 0.7581,
+        "edge_pct": -0.4
       },
       "spread": {
-        "market_home_spread": -7.0,
+        "market_home_spread": -9.5,
         "pred_home_margin": 9.5,
-        "pick_team": "IND",
-        "pick_ko": "인디애나",
-        "pick_line": -7.0,
-        "edge_pts": 2.5,
-        "cover_prob": 0.5665,
-        "tier": "B"
+        "pick_team": "LAC",
+        "pick_ko": "LA 클리퍼스",
+        "pick_line": 9.5,
+        "edge_pts": 0.0,
+        "cover_prob": 0.5002,
+        "tier": "C"
       },
       "total": {
-        "market_total_line": 224.5,
+        "market_total_line": 222.0,
         "pred_total": 224.2,
-        "pick": "UNDER",
-        "edge_pts": 0.3,
-        "hit_prob": 0.5069,
-        "tier": "C"
+        "pick": "OVER",
+        "edge_pts": 2.2,
+        "hit_prob": 0.5461,
+        "tier": "B"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -6.5,
-        "close_spread_home": -7.5,
-        "spread_move": -1.0,
+        "close_spread_home": -9.5,
+        "spread_move": -3.0,
         "open_total": 224.5,
-        "close_total": 224.5,
-        "total_move": 0.0,
+        "close_total": 221.5,
+        "total_move": -3.0,
         "open_home_prob": 0.6969,
-        "soft_home_prob": 0.7055,
-        "pinnacle_home_prob": 0.6965,
-        "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": -0.9,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.7497,
+        "pinnacle_home_prob": 0.7581,
+        "ml_prob_move_pp": 5.3,
+        "sharp_prob_diff_pp": 0.8,
+        "sharp_spread_diff": 0.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "IND leads series 1-0",
@@ -1013,7 +1023,8 @@
         "h_streak": -1,
         "a_streak": -2,
         "tags": [
-          "핸디무빙 -6.5→-7.5 (인디애나쪽 자금)",
+          "핸디무빙 -6.5→-9.5 (인디애나쪽 자금)",
+          "총점무빙 224.5→221.5 (언더 유입)",
           "LA 클리퍼스 서→동 시차피로(+3h)"
         ]
       },
@@ -1069,7 +1080,7 @@
             "base_impact": 1.92,
             "freshness": 1.0,
             "weighted_impact": 0.58,
-            "note": "Garland (ankle) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
+            "note": "Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury re"
           },
           {
             "name": "Isaiah Jackson",
@@ -1077,7 +1088,7 @@
             "base_impact": 0.54,
             "freshness": 1.0,
             "weighted_impact": 0.54,
-            "note": "Jackson (illness) is listed as questionable for Tuesday's game against the Pacers, per Tomer Azarly of ClutchPoints.com."
+            "note": "Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury re"
           },
           {
             "name": "Bradley Beal",
@@ -1101,7 +1112,7 @@
             "base_impact": 0.24,
             "freshness": 1.0,
             "weighted_impact": 0.07,
-            "note": "Miller (foot) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
+            "note": "Miller (foot) has been upgraded to probable for Tuesday's game at Indiana."
           }
         ]
       },
@@ -1130,7 +1141,7 @@
           "pick_prob": 0.594,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -2.0
         },
         "q2": {
@@ -1138,13 +1149,13 @@
           "away": 26.4,
           "margin_home": 2.3,
           "total": 55.1,
-          "home_win_prob": 0.6323,
+          "home_win_prob": 0.6339,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6323,
+          "pick_prob": 0.6339,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": -2.5
         },
         "first_half": {
@@ -1152,13 +1163,13 @@
           "away": 53.0,
           "margin_home": 4.4,
           "total": 110.5,
-          "home_win_prob": 0.6771,
+          "home_win_prob": 0.6784,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6771,
+          "pick_prob": 0.6784,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -4.5
         },
         "q3": {
@@ -1166,13 +1177,13 @@
           "away": 27.4,
           "margin_home": 2.2,
           "total": 57.0,
-          "home_win_prob": 0.6019,
+          "home_win_prob": 0.6023,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6019,
+          "pick_prob": 0.6023,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -2.0
         },
         "q4": {
@@ -1180,12 +1191,12 @@
           "away": 26.1,
           "margin_home": 2.0,
           "total": 54.2,
-          "home_win_prob": 0.6146,
+          "home_win_prob": 0.6136,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6146,
+          "pick_prob": 0.6136,
           "tier": "A",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -2.0
         },
@@ -1193,14 +1204,14 @@
           "home": 57.3,
           "away": 53.6,
           "margin_home": 3.7,
-          "total": 110.8,
-          "home_win_prob": 0.6359,
+          "total": 110.9,
+          "home_win_prob": 0.6374,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6359,
+          "pick_prob": 0.6374,
           "tier": "A",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -3.5
         },
         "best_quarter_pick": {
@@ -1208,7 +1219,7 @@
           "label": "전반(1H)",
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6771,
+          "pick_prob": 0.6784,
           "tier": "A",
           "margin_home": 4.4,
           "total": 110.5
@@ -1414,7 +1425,8 @@
         },
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 인디애나이(가) 18.9점 우세",
-          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 인디애나이(가) +198 우위"
+          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 인디애나이(가) +198 우위",
+          "예상 페이스 101.1 기준 모델 총점(224.2)이 기준선(222.0) 대비 오버 2.2점 엣지"
         ]
       }
     },
@@ -1443,10 +1455,10 @@
         "pick_ko": "댈러스",
         "pick_prob": 0.6066,
         "tier": "B",
-        "home_ml_decimal": 1.97,
-        "away_ml_decimal": 1.92,
-        "market_home_prob": 0.4936,
-        "edge_pct": 11.3
+        "home_ml_decimal": 2.11,
+        "away_ml_decimal": 1.83,
+        "market_home_prob": 0.4645,
+        "edge_pct": 14.2
       },
       "spread": {
         "market_home_spread": 1.5,
@@ -1459,29 +1471,29 @@
         "tier": "A"
       },
       "total": {
-        "market_total_line": 232.0,
+        "market_total_line": 229.5,
         "pred_total": 229.2,
         "pick": "UNDER",
-        "edge_pts": 2.8,
-        "hit_prob": 0.56,
-        "tier": "B"
+        "edge_pts": 0.3,
+        "hit_prob": 0.5071,
+        "tier": "C"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
         "close_spread_home": 1.5,
         "spread_move": 0.0,
         "open_total": 230.5,
-        "close_total": 232.5,
-        "total_move": 2.0,
+        "close_total": 229.5,
+        "total_move": -1.0,
         "open_home_prob": 0.5087,
-        "soft_home_prob": 0.4824,
-        "pinnacle_home_prob": 0.4936,
-        "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": 1.1,
+        "soft_home_prob": 0.4727,
+        "pinnacle_home_prob": 0.4645,
+        "ml_prob_move_pp": -3.6,
+        "sharp_prob_diff_pp": -0.8,
         "sharp_spread_diff": 0.0,
-        "sharp_total_diff": -0.5,
+        "sharp_total_diff": 0.0,
         "ats_home": null,
         "ats_away": null,
         "season_series": "DAL leads series 1-0",
@@ -1495,9 +1507,7 @@
         "a_margin_std": 24.8,
         "h_streak": 4,
         "a_streak": -3,
-        "tags": [
-          "총점무빙 230.5→232.5 (오버 유입)"
-        ]
+        "tags": []
       },
       "injuries": {
         "home_penalty_pts": 2.61,
@@ -1565,13 +1575,13 @@
           "away": 28.4,
           "margin_home": 0.3,
           "total": 57.1,
-          "home_win_prob": 0.4885,
+          "home_win_prob": 0.4887,
           "pick_team": "MIA",
           "pick_ko": "마이애미",
-          "pick_prob": 0.5115,
+          "pick_prob": 0.5113,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -0.5
         },
         "q2": {
@@ -1579,41 +1589,41 @@
           "away": 28.0,
           "margin_home": 0.6,
           "total": 56.6,
-          "home_win_prob": 0.5303,
+          "home_win_prob": 0.5306,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5303,
+          "pick_prob": 0.5306,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": -0.5
         },
         "first_half": {
           "home": 57.2,
-          "away": 55.9,
+          "away": 56.0,
           "margin_home": 1.2,
           "total": 113.1,
-          "home_win_prob": 0.5439,
+          "home_win_prob": 0.5437,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5439,
+          "pick_prob": 0.5437,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -1.0
         },
         "q3": {
           "home": 29.8,
-          "away": 28.0,
-          "margin_home": 1.8,
-          "total": 57.8,
-          "home_win_prob": 0.603,
+          "away": 27.9,
+          "margin_home": 1.9,
+          "total": 57.7,
+          "home_win_prob": 0.6035,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.603,
+          "pick_prob": 0.6035,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -2.0
         },
         "q4": {
@@ -1621,27 +1631,27 @@
           "away": 27.2,
           "margin_home": 0.7,
           "total": 55.1,
-          "home_win_prob": 0.5433,
+          "home_win_prob": 0.5414,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5433,
+          "pick_prob": 0.5414,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -0.5
         },
         "second_half": {
-          "home": 57.4,
+          "home": 57.3,
           "away": 55.3,
           "margin_home": 2.0,
-          "total": 112.7,
-          "home_win_prob": 0.5773,
+          "total": 112.6,
+          "home_win_prob": 0.5776,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5773,
+          "pick_prob": 0.5776,
           "tier": "B",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -2.0
         },
         "best_quarter_pick": {
@@ -1649,10 +1659,10 @@
           "label": "3Q",
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.603,
+          "pick_prob": 0.6035,
           "tier": "A",
-          "margin_home": 1.8,
-          "total": 57.8
+          "margin_home": 1.9,
+          "total": 57.7
         },
         "home_profile": {
           "games": 30,
@@ -1855,8 +1865,7 @@
         },
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 댈러스이(가) 8.3점 우세",
-          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 댈러스이(가) +87 우위",
-          "예상 페이스 99.7 기준 모델 총점(229.2)이 기준선(232.0) 대비 언더 2.8점 엣지"
+          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 댈러스이(가) +87 우위"
         ]
       }
     },
@@ -1885,45 +1894,45 @@
         "pick_ko": "샌안토니오",
         "pick_prob": 0.6289,
         "tier": "B",
-        "home_ml_decimal": 2.68,
-        "away_ml_decimal": 1.52,
-        "market_home_prob": 0.3619,
-        "edge_pct": -0.9
+        "home_ml_decimal": 2.48,
+        "away_ml_decimal": 1.6,
+        "market_home_prob": 0.3922,
+        "edge_pct": 2.1
       },
       "spread": {
-        "market_home_spread": 5.0,
+        "market_home_spread": 3.5,
         "pred_home_margin": -4.0,
-        "pick_team": "MEM",
-        "pick_ko": "멤피스",
-        "pick_line": 5.0,
-        "edge_pts": 1.0,
-        "cover_prob": 0.528,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_line": -3.5,
+        "edge_pts": 0.5,
+        "cover_prob": 0.5122,
         "tier": "C"
       },
       "total": {
-        "market_total_line": 218.0,
+        "market_total_line": 219.5,
         "pred_total": 212.8,
         "pick": "UNDER",
-        "edge_pts": 5.2,
-        "hit_prob": 0.6094,
+        "edge_pts": 6.7,
+        "hit_prob": 0.6397,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 5.5,
-        "close_spread_home": 4.5,
-        "spread_move": -1.0,
+        "close_spread_home": 3.5,
+        "spread_move": -2.0,
         "open_total": 217.5,
-        "close_total": 217.5,
-        "total_move": 0.0,
+        "close_total": 218.5,
+        "total_move": 1.0,
         "open_home_prob": 0.3627,
-        "soft_home_prob": 0.3779,
-        "pinnacle_home_prob": 0.3619,
-        "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": -1.6,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.5,
+        "soft_home_prob": 0.3918,
+        "pinnacle_home_prob": 0.3922,
+        "ml_prob_move_pp": 2.9,
+        "sharp_prob_diff_pp": 0.0,
+        "sharp_spread_diff": 0.0,
+        "sharp_total_diff": 1.0,
         "ats_home": null,
         "ats_away": null,
         "season_series": "SA leads series 1-0",
@@ -1938,8 +1947,7 @@
         "h_streak": -1,
         "a_streak": 5,
         "tags": [
-          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)",
-          "피나클 샤프 샌안토니오 선호 (-1.6%p)"
+          "핸디무빙 +5.5→+3.5 (멤피스쪽 자금)"
         ]
       },
       "injuries": {
@@ -2049,13 +2057,13 @@
           "away": 27.1,
           "margin_home": -0.1,
           "total": 54.1,
-          "home_win_prob": 0.4879,
+          "home_win_prob": 0.4883,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5121,
+          "pick_prob": 0.5117,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
@@ -2063,13 +2071,13 @@
           "away": 27.4,
           "margin_home": -1.4,
           "total": 53.4,
-          "home_win_prob": 0.4478,
+          "home_win_prob": 0.4476,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5522,
+          "pick_prob": 0.5524,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 1.5
         },
         "first_half": {
@@ -2077,55 +2085,55 @@
           "away": 54.9,
           "margin_home": -2.0,
           "total": 107.8,
-          "home_win_prob": 0.4191,
+          "home_win_prob": 0.4206,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5809,
+          "pick_prob": 0.5794,
           "tier": "B",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 2.0
         },
         "q3": {
-          "home": 26.9,
+          "home": 27.0,
           "away": 26.8,
-          "margin_home": 0.1,
-          "total": 53.7,
-          "home_win_prob": 0.5309,
+          "margin_home": 0.2,
+          "total": 53.8,
+          "home_win_prob": 0.5316,
           "pick_team": "MEM",
           "pick_ko": "멤피스",
-          "pick_prob": 0.5309,
+          "pick_prob": 0.5316,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
           "home": 25.6,
-          "away": 26.0,
-          "margin_home": -0.4,
-          "total": 51.6,
-          "home_win_prob": 0.4933,
+          "away": 25.9,
+          "margin_home": -0.3,
+          "total": 51.5,
+          "home_win_prob": 0.4945,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5067,
+          "pick_prob": 0.5055,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
         "second_half": {
           "home": 52.7,
-          "away": 52.9,
+          "away": 52.8,
           "margin_home": -0.2,
           "total": 105.5,
-          "home_win_prob": 0.5213,
+          "home_win_prob": 0.5223,
           "pick_team": "MEM",
           "pick_ko": "멤피스",
-          "pick_prob": 0.5213,
+          "pick_prob": 0.5223,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": 0.0
         },
         "best_quarter_pick": {
@@ -2133,7 +2141,7 @@
           "label": "전반(1H)",
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5809,
+          "pick_prob": 0.5794,
           "tier": "B",
           "margin_home": -2.0,
           "total": 107.8
@@ -2340,7 +2348,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 샌안토니오이(가) 3.0점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 샌안토니오이(가) +121 우위",
-          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(218.0) 대비 언더 5.2점 엣지"
+          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(219.5) 대비 언더 6.7점 엣지"
         ]
       }
     },
@@ -2358,55 +2366,55 @@
       "away_record": "5-28",
       "elo_home": 1606.2,
       "elo_away": 1299.6,
-      "pred_home_score": 115.9,
-      "pred_away_score": 105.8,
-      "pred_margin_home": 10.1,
-      "pred_total": 221.6,
+      "pred_home_score": 116.1,
+      "pred_away_score": 105.2,
+      "pred_margin_home": 10.9,
+      "pred_total": 221.4,
       "moneyline": {
-        "home_win_prob": 0.7786,
-        "away_win_prob": 0.2214,
+        "home_win_prob": 0.7953,
+        "away_win_prob": 0.2047,
         "pick_team": "OKC",
         "pick_ko": "오클라호마시티",
-        "pick_prob": 0.7786,
+        "pick_prob": 0.7953,
         "tier": "A",
-        "home_ml_decimal": 1.16,
-        "away_ml_decimal": 5.76,
-        "market_home_prob": 0.8324,
-        "edge_pct": -5.4
+        "home_ml_decimal": 1.18,
+        "away_ml_decimal": 5.48,
+        "market_home_prob": 0.8228,
+        "edge_pct": -2.7
       },
       "spread": {
-        "market_home_spread": -13.0,
-        "pred_home_margin": 10.1,
+        "market_home_spread": -12.0,
+        "pred_home_margin": 10.9,
         "pick_team": "MIL",
         "pick_ko": "밀워키",
-        "pick_line": 13.0,
-        "edge_pts": 2.9,
-        "cover_prob": 0.5775,
-        "tier": "B"
+        "pick_line": 12.0,
+        "edge_pts": 1.1,
+        "cover_prob": 0.5297,
+        "tier": "C"
       },
       "total": {
-        "market_total_line": 224.5,
-        "pred_total": 221.6,
+        "market_total_line": 226.5,
+        "pred_total": 221.4,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.5605,
-        "tier": "B"
+        "edge_pts": 5.1,
+        "hit_prob": 0.6076,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -12.5,
         "close_spread_home": -12.5,
         "spread_move": 0.0,
         "open_total": 224.5,
-        "close_total": 224.5,
-        "total_move": 0.0,
+        "close_total": 226.5,
+        "total_move": 2.0,
         "open_home_prob": 0.8253,
-        "soft_home_prob": 0.8259,
-        "pinnacle_home_prob": 0.8324,
+        "soft_home_prob": 0.8267,
+        "pinnacle_home_prob": 0.8228,
         "ml_prob_move_pp": 0.1,
-        "sharp_prob_diff_pp": 0.7,
-        "sharp_spread_diff": -0.5,
+        "sharp_prob_diff_pp": -0.4,
+        "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
         "ats_away": null,
@@ -2421,11 +2429,13 @@
         "a_margin_std": 8.1,
         "h_streak": 3,
         "a_streak": -5,
-        "tags": []
+        "tags": [
+          "총점무빙 224.5→226.5 (오버 유입)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 2.21,
-        "away_penalty_pts": 2.0,
+        "away_penalty_pts": 3.22,
         "home_key_out": [
           {
             "name": "Ajay Mitchell",
@@ -2470,6 +2480,14 @@
         ],
         "away_key_out": [
           {
+            "name": "Ryan Rollins",
+            "status": "Out",
+            "base_impact": 1.22,
+            "freshness": 1.0,
+            "weighted_impact": 1.22,
+            "note": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder."
+          },
+          {
             "name": "Kyle Kuzma",
             "status": "Out",
             "base_impact": 1.22,
@@ -2505,104 +2523,104 @@
         "exp_pace": 98.7,
         "notes": [
           "오클라호마시티 부상변수(Ajay Mitchell, Jalen Williams)",
-          "밀워키 부상변수(Kyle Kuzma, Jaime Jaquez Jr.)"
+          "밀워키 부상변수(Ryan Rollins, Kyle Kuzma)"
         ]
       },
       "result": null,
       "quarters": {
         "q1": {
           "home": 28.8,
-          "away": 24.9,
-          "margin_home": 3.9,
-          "total": 53.7,
-          "home_win_prob": 0.7044,
+          "away": 24.8,
+          "margin_home": 4.0,
+          "total": 53.6,
+          "home_win_prob": 0.7121,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7044,
+          "pick_prob": 0.7121,
           "tier": "A",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -4.0
         },
         "q2": {
-          "home": 28.4,
-          "away": 25.8,
-          "margin_home": 2.6,
+          "home": 28.5,
+          "away": 25.7,
+          "margin_home": 2.8,
           "total": 54.2,
-          "home_win_prob": 0.6514,
+          "home_win_prob": 0.6609,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.6514,
+          "pick_prob": 0.6609,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
-          "fair_home_spread": -2.5
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
+          "fair_home_spread": -3.0
         },
         "first_half": {
-          "home": 58.2,
-          "away": 50.5,
-          "margin_home": 7.6,
-          "total": 108.7,
-          "home_win_prob": 0.7559,
+          "home": 58.3,
+          "away": 50.2,
+          "margin_home": 8.1,
+          "total": 108.6,
+          "home_win_prob": 0.7687,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7559,
+          "pick_prob": 0.7687,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
-          "fair_home_spread": -7.5
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
+          "fair_home_spread": -8.0
         },
         "q3": {
           "home": 31.2,
-          "away": 27.3,
-          "margin_home": 3.9,
-          "total": 58.5,
-          "home_win_prob": 0.704,
+          "away": 27.1,
+          "margin_home": 4.1,
+          "total": 58.3,
+          "home_win_prob": 0.7124,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.704,
+          "pick_prob": 0.7124,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -4.0
         },
         "q4": {
           "home": 29.0,
-          "away": 27.3,
-          "margin_home": 1.7,
-          "total": 56.3,
-          "home_win_prob": 0.6171,
+          "away": 27.1,
+          "margin_home": 1.9,
+          "total": 56.1,
+          "home_win_prob": 0.624,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.6171,
+          "pick_prob": 0.624,
           "tier": "A",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
-          "fair_home_spread": -1.5
+          "fair_home_spread": -2.0
         },
         "second_half": {
-          "home": 60.4,
-          "away": 53.9,
-          "margin_home": 6.5,
-          "total": 114.2,
-          "home_win_prob": 0.7308,
+          "home": 60.5,
+          "away": 53.6,
+          "margin_home": 6.9,
+          "total": 114.1,
+          "home_win_prob": 0.742,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7308,
+          "pick_prob": 0.742,
           "tier": "A",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": -6.5
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": -7.0
         },
         "best_quarter_pick": {
           "period": "first_half",
           "label": "전반(1H)",
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7559,
+          "pick_prob": 0.7687,
           "tier": "A",
-          "margin_home": 7.6,
-          "total": 108.7
+          "margin_home": 8.1,
+          "total": 108.6
         },
         "home_profile": {
           "games": 30,
@@ -2806,7 +2824,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 오클라호마시티이(가) 21.5점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 오클라호마시티이(가) +377 우위",
-          "예상 페이스 98.7 기준 모델 총점(221.6)이 기준선(224.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 98.7 기준 모델 총점(221.4)이 기준선(226.5) 대비 언더 5.1점 엣지"
         ]
       }
     },
@@ -2835,45 +2853,45 @@
         "pick_ko": "포틀랜드",
         "pick_prob": 0.5171,
         "tier": "C",
-        "home_ml_decimal": 1.38,
-        "away_ml_decimal": 3.2,
-        "market_home_prob": 0.6987,
-        "edge_pct": -18.2
+        "home_ml_decimal": 1.28,
+        "away_ml_decimal": 3.88,
+        "market_home_prob": 0.7519,
+        "edge_pct": -23.5
       },
       "spread": {
-        "market_home_spread": -7.0,
+        "market_home_spread": -9.0,
         "pred_home_margin": 0.1,
         "pick_team": "BKN",
         "pick_ko": "브루클린",
-        "pick_line": 7.0,
-        "edge_pts": 6.9,
-        "cover_prob": 0.6781,
+        "pick_line": 9.0,
+        "edge_pts": 8.9,
+        "cover_prob": 0.7247,
         "tier": "A"
       },
       "total": {
-        "market_total_line": 221.5,
+        "market_total_line": 223.0,
         "pred_total": 218.6,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.562,
-        "tier": "B"
+        "edge_pts": 4.4,
+        "hit_prob": 0.5933,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -6.5,
-        "close_spread_home": -6.5,
-        "spread_move": 0.0,
+        "close_spread_home": -9.5,
+        "spread_move": -3.0,
         "open_total": 222.5,
-        "close_total": 221.5,
-        "total_move": -1.0,
+        "close_total": 223.5,
+        "total_move": 1.0,
         "open_home_prob": 0.6777,
-        "soft_home_prob": 0.6864,
-        "pinnacle_home_prob": 0.6987,
-        "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": 1.2,
-        "sharp_spread_diff": -0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.7575,
+        "pinnacle_home_prob": 0.7519,
+        "ml_prob_move_pp": 8.0,
+        "sharp_prob_diff_pp": -0.6,
+        "sharp_spread_diff": 0.5,
+        "sharp_total_diff": -0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "BKN leads series 1-0",
@@ -2887,7 +2905,9 @@
         "a_margin_std": 7.6,
         "h_streak": -4,
         "a_streak": -1,
-        "tags": []
+        "tags": [
+          "핸디무빙 -6.5→-9.5 (포틀랜드쪽 자금)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 1.26,
@@ -2907,7 +2927,7 @@
             "base_impact": 3.33,
             "freshness": 0.15,
             "weighted_impact": 0.5,
-            "note": "Lillard (calf) is questionable to play in Tuesday's game against the Nets."
+            "note": "Lillard (calf), who remains listed as questionable, has been cleared to return to game action by the NBA's Fitness-to-Pl"
           },
           {
             "name": "Shaedon Sharpe",
@@ -2954,13 +2974,13 @@
           "away": 27.6,
           "margin_home": 0.1,
           "total": 55.3,
-          "home_win_prob": 0.491,
+          "home_win_prob": 0.4948,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.509,
+          "pick_prob": 0.5052,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
@@ -2968,13 +2988,13 @@
           "away": 28.7,
           "margin_home": -1.3,
           "total": 56.1,
-          "home_win_prob": 0.4217,
+          "home_win_prob": 0.4185,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5783,
+          "pick_prob": 0.5815,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 1.5
         },
         "first_half": {
@@ -2982,13 +3002,13 @@
           "away": 56.2,
           "margin_home": -0.9,
           "total": 111.5,
-          "home_win_prob": 0.4456,
+          "home_win_prob": 0.4464,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5544,
+          "pick_prob": 0.5536,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 1.0
         },
         "q3": {
@@ -2996,13 +3016,13 @@
           "away": 27.4,
           "margin_home": 0.0,
           "total": 54.8,
-          "home_win_prob": 0.4789,
+          "home_win_prob": 0.4786,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5211,
+          "pick_prob": 0.5214,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
@@ -3010,27 +3030,27 @@
           "away": 25.8,
           "margin_home": 1.1,
           "total": 52.7,
-          "home_win_prob": 0.5647,
+          "home_win_prob": 0.5652,
           "pick_team": "POR",
           "pick_ko": "포틀랜드",
-          "pick_prob": 0.5647,
+          "pick_prob": 0.5652,
           "tier": "B",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -1.0
         },
         "second_half": {
-          "home": 54.3,
-          "away": 53.5,
+          "home": 54.4,
+          "away": 53.6,
           "margin_home": 0.8,
           "total": 107.9,
-          "home_win_prob": 0.5288,
+          "home_win_prob": 0.5304,
           "pick_team": "POR",
           "pick_ko": "포틀랜드",
-          "pick_prob": 0.5288,
+          "pick_prob": 0.5304,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -1.0
         },
         "best_quarter_pick": {
@@ -3038,7 +3058,7 @@
           "label": "2Q",
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5783,
+          "pick_prob": 0.5815,
           "tier": "B",
           "margin_home": -1.3,
           "total": 56.1
@@ -3245,7 +3265,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 브루클린이(가) 7.4점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 포틀랜드이(가) +182 우위",
-          "예상 페이스 101.2 기준 모델 총점(218.6)이 기준선(221.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 101.2 기준 모델 총점(218.6)이 기준선(223.0) 대비 언더 4.4점 엣지"
         ]
       }
     },
@@ -3263,56 +3283,56 @@
       "away_record": "21-11",
       "elo_home": 1278.0,
       "elo_away": 1523.6,
-      "pred_home_score": 108.7,
-      "pred_away_score": 116.0,
-      "pred_margin_home": -7.3,
-      "pred_total": 224.6,
+      "pred_home_score": 108.8,
+      "pred_away_score": 115.6,
+      "pred_margin_home": -6.8,
+      "pred_total": 224.4,
       "moneyline": {
-        "home_win_prob": 0.2548,
-        "away_win_prob": 0.7452,
+        "home_win_prob": 0.2679,
+        "away_win_prob": 0.7321,
         "pick_team": "PHI",
         "pick_ko": "필라델피아",
-        "pick_prob": 0.7452,
+        "pick_prob": 0.7321,
         "tier": "A",
-        "home_ml_decimal": 3.82,
-        "away_ml_decimal": 1.29,
-        "market_home_prob": 0.2524,
-        "edge_pct": -0.2
+        "home_ml_decimal": 4.05,
+        "away_ml_decimal": 1.27,
+        "market_home_prob": 0.2387,
+        "edge_pct": -2.9
       },
       "spread": {
         "market_home_spread": 9.0,
-        "pred_home_margin": -7.3,
+        "pred_home_margin": -6.8,
         "pick_team": "SAC",
         "pick_ko": "새크라멘토",
         "pick_line": 9.0,
-        "edge_pts": 1.7,
-        "cover_prob": 0.545,
-        "tier": "C"
+        "edge_pts": 2.2,
+        "cover_prob": 0.5596,
+        "tier": "B"
       },
       "total": {
-        "market_total_line": 227.5,
-        "pred_total": 224.6,
+        "market_total_line": 229.0,
+        "pred_total": 224.4,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.5609,
-        "tier": "B"
+        "edge_pts": 4.6,
+        "hit_prob": 0.5962,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 8.5,
-        "close_spread_home": 8.5,
-        "spread_move": 0.0,
+        "close_spread_home": 9.5,
+        "spread_move": 1.0,
         "open_total": 226.5,
-        "close_total": 227.5,
-        "total_move": 1.0,
+        "close_total": 228.5,
+        "total_move": 2.0,
         "open_home_prob": 0.2617,
-        "soft_home_prob": 0.2562,
-        "pinnacle_home_prob": 0.2524,
-        "ml_prob_move_pp": -0.6,
-        "sharp_prob_diff_pp": -0.4,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.2328,
+        "pinnacle_home_prob": 0.2387,
+        "ml_prob_move_pp": -2.9,
+        "sharp_prob_diff_pp": 0.6,
+        "sharp_spread_diff": -0.5,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "Series starts 12/29",
@@ -3326,11 +3346,14 @@
         "a_margin_std": 16.8,
         "h_streak": -4,
         "a_streak": 2,
-        "tags": []
+        "tags": [
+          "핸디무빙 +8.5→+9.5 (필라델피아쪽 자금)",
+          "총점무빙 226.5→228.5 (오버 유입)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 0.81,
-        "away_penalty_pts": 1.94,
+        "away_penalty_pts": 2.78,
         "home_key_out": [
           {
             "name": "Keegan Murray",
@@ -3375,6 +3398,14 @@
             "note": "James (back) is listed as questionable for Tuesday's game against the Kings."
           },
           {
+            "name": "Jaylen Brown",
+            "status": "Day-To-Day",
+            "base_impact": 2.8,
+            "freshness": 1.0,
+            "weighted_impact": 0.84,
+            "note": "Brown (hamstring) is questionable for Tuesday's game against Sacramento due to left hamstring injury management."
+          },
+          {
             "name": "Ariel Hukporti",
             "status": "Out",
             "base_impact": 0.6,
@@ -3392,103 +3423,105 @@
         "home_netrtg_10": -9.0,
         "away_netrtg_10": -7.4,
         "exp_pace": 99.8,
-        "notes": []
+        "notes": [
+          "필라델피아 부상변수(Joel Embiid, LeBron James)"
+        ]
       },
       "result": null,
       "quarters": {
         "q1": {
           "home": 27.9,
-          "away": 30.0,
-          "margin_home": -2.1,
-          "total": 57.9,
-          "home_win_prob": 0.4024,
+          "away": 29.8,
+          "margin_home": -1.9,
+          "total": 57.7,
+          "home_win_prob": 0.4108,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5976,
+          "pick_prob": 0.5892,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 2.0
         },
         "q2": {
           "home": 27.7,
-          "away": 30.0,
-          "margin_home": -2.3,
-          "total": 57.7,
-          "home_win_prob": 0.3836,
+          "away": 29.9,
+          "margin_home": -2.2,
+          "total": 57.6,
+          "home_win_prob": 0.3915,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6164,
+          "pick_prob": 0.6085,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
-          "fair_home_spread": 2.5
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
+          "fair_home_spread": 2.0
         },
         "first_half": {
-          "home": 55.2,
-          "away": 59.9,
-          "margin_home": -4.7,
-          "total": 115.0,
-          "home_win_prob": 0.3201,
+          "home": 55.3,
+          "away": 59.7,
+          "margin_home": -4.4,
+          "total": 114.9,
+          "home_win_prob": 0.3299,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6799,
+          "pick_prob": 0.6701,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 4.5
         },
         "q3": {
           "home": 27.3,
-          "away": 28.8,
-          "margin_home": -1.5,
-          "total": 56.1,
-          "home_win_prob": 0.4099,
+          "away": 28.7,
+          "margin_home": -1.4,
+          "total": 56.0,
+          "home_win_prob": 0.4172,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5901,
+          "pick_prob": 0.5828,
           "tier": "B",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 1.5
         },
         "q4": {
-          "home": 26.3,
-          "away": 26.8,
-          "margin_home": -0.5,
+          "home": 26.4,
+          "away": 26.7,
+          "margin_home": -0.3,
           "total": 53.1,
-          "home_win_prob": 0.4766,
+          "home_win_prob": 0.4792,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5234,
+          "pick_prob": 0.5208,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
         "second_half": {
-          "home": 53.5,
-          "away": 55.5,
-          "margin_home": -2.0,
-          "total": 109.0,
-          "home_win_prob": 0.4182,
+          "home": 53.6,
+          "away": 55.3,
+          "margin_home": -1.7,
+          "total": 108.9,
+          "home_win_prob": 0.4269,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5818,
+          "pick_prob": 0.5731,
           "tier": "B",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": 2.0
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": 1.5
         },
         "best_quarter_pick": {
           "period": "first_half",
           "label": "전반(1H)",
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6799,
+          "pick_prob": 0.6701,
           "tier": "A",
-          "margin_home": -4.7,
-          "total": 115.0
+          "margin_home": -4.4,
+          "total": 114.9
         },
         "home_profile": {
           "games": 30,
@@ -3691,7 +3724,7 @@
         },
         "reasons": [
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 필라델피아이(가) +176 우위",
-          "예상 페이스 99.8 기준 모델 총점(224.6)이 기준선(227.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 99.8 기준 모델 총점(224.4)이 기준선(229.0) 대비 언더 4.6점 엣지"
         ]
       }
     },
@@ -3720,45 +3753,45 @@
         "pick_ko": "휴스턴",
         "pick_prob": 0.5706,
         "tier": "C",
-        "home_ml_decimal": 2.25,
-        "away_ml_decimal": 1.71,
-        "market_home_prob": 0.4318,
-        "edge_pct": 0.2
+        "home_ml_decimal": 2.04,
+        "away_ml_decimal": 1.85,
+        "market_home_prob": 0.4756,
+        "edge_pct": 4.6
       },
       "spread": {
-        "market_home_spread": 2.5,
+        "market_home_spread": 1.0,
         "pred_home_margin": -3.8,
         "pick_team": "HOU",
         "pick_ko": "휴스턴",
-        "pick_line": -2.5,
-        "edge_pts": 1.3,
-        "cover_prob": 0.5343,
-        "tier": "C"
+        "pick_line": -1.0,
+        "edge_pts": 2.8,
+        "cover_prob": 0.5741,
+        "tier": "B"
       },
       "total": {
-        "market_total_line": 226.5,
+        "market_total_line": 225.0,
         "pred_total": 224.2,
         "pick": "UNDER",
-        "edge_pts": 2.3,
-        "hit_prob": 0.5487,
-        "tier": "B"
+        "edge_pts": 0.8,
+        "hit_prob": 0.5169,
+        "tier": "C"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
-        "close_spread_home": 2.5,
-        "spread_move": 1.0,
+        "close_spread_home": 1.5,
+        "spread_move": 0.0,
         "open_total": 225.5,
-        "close_total": 226.5,
-        "total_move": 1.0,
+        "close_total": 224.5,
+        "total_move": -1.0,
         "open_home_prob": 0.4663,
-        "soft_home_prob": 0.4383,
-        "pinnacle_home_prob": 0.4318,
-        "ml_prob_move_pp": -2.8,
-        "sharp_prob_diff_pp": -0.7,
-        "sharp_spread_diff": 0.0,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.4846,
+        "pinnacle_home_prob": 0.4756,
+        "ml_prob_move_pp": 1.8,
+        "sharp_prob_diff_pp": -0.9,
+        "sharp_spread_diff": -0.5,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "HOU leads series 1-0",
@@ -3772,9 +3805,7 @@
         "a_margin_std": 13.9,
         "h_streak": 1,
         "a_streak": -1,
-        "tags": [
-          "핸디무빙 +1.5→+2.5 (휴스턴쪽 자금)"
-        ]
+        "tags": []
       },
       "injuries": {
         "home_penalty_pts": 1.98,
@@ -3816,27 +3847,27 @@
           "away": 29.4,
           "margin_home": -1.3,
           "total": 57.5,
-          "home_win_prob": 0.4429,
+          "home_win_prob": 0.4435,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5571,
+          "pick_prob": 0.5565,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 1.5
         },
         "q2": {
-          "home": 27.0,
+          "home": 26.9,
           "away": 28.9,
-          "margin_home": -1.9,
-          "total": 55.9,
-          "home_win_prob": 0.4031,
+          "margin_home": -2.0,
+          "total": 55.8,
+          "home_win_prob": 0.4008,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5969,
+          "pick_prob": 0.5992,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 2.0
         },
         "first_half": {
@@ -3844,27 +3875,27 @@
           "away": 58.2,
           "margin_home": -3.0,
           "total": 113.4,
-          "home_win_prob": 0.4155,
+          "home_win_prob": 0.4147,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5845,
+          "pick_prob": 0.5853,
           "tier": "B",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 3.0
         },
         "q3": {
           "home": 28.2,
-          "away": 28.7,
-          "margin_home": -0.5,
-          "total": 56.9,
-          "home_win_prob": 0.4805,
+          "away": 28.6,
+          "margin_home": -0.4,
+          "total": 56.8,
+          "home_win_prob": 0.4828,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5195,
+          "pick_prob": 0.5172,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.5
         },
         "q4": {
@@ -3872,12 +3903,12 @@
           "away": 26.9,
           "margin_home": 0.2,
           "total": 54.0,
-          "home_win_prob": 0.5252,
+          "home_win_prob": 0.5247,
           "pick_team": "LAL",
           "pick_ko": "LA 레이커스",
-          "pick_prob": 0.5252,
+          "pick_prob": 0.5247,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.0
         },
@@ -3886,13 +3917,13 @@
           "away": 55.6,
           "margin_home": -0.6,
           "total": 110.6,
-          "home_win_prob": 0.4784,
+          "home_win_prob": 0.4819,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5216,
+          "pick_prob": 0.5181,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": 0.5
         },
         "best_quarter_pick": {
@@ -3900,7 +3931,7 @@
           "label": "전반(1H)",
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5845,
+          "pick_prob": 0.5853,
           "tier": "B",
           "margin_home": -3.0,
           "total": 113.4
@@ -4105,8 +4136,7 @@
           }
         },
         "reasons": [
-          "최근 10경기 순효율(NetRtg)에서 휴스턴이(가) 5.4점 우세",
-          "예상 페이스 100.0 기준 모델 총점(224.2)이 기준선(226.5) 대비 언더 2.3점 엣지"
+          "최근 10경기 순효율(NetRtg)에서 휴스턴이(가) 5.4점 우세"
         ]
       }
     }
@@ -4137,45 +4167,45 @@
         "pick_ko": "휴스턴",
         "pick_prob": 0.5706,
         "tier": "C",
-        "home_ml_decimal": 2.25,
-        "away_ml_decimal": 1.71,
-        "market_home_prob": 0.4318,
-        "edge_pct": 0.2
+        "home_ml_decimal": 2.04,
+        "away_ml_decimal": 1.85,
+        "market_home_prob": 0.4756,
+        "edge_pct": 4.6
       },
       "spread": {
-        "market_home_spread": 2.5,
+        "market_home_spread": 1.0,
         "pred_home_margin": -3.8,
         "pick_team": "HOU",
         "pick_ko": "휴스턴",
-        "pick_line": -2.5,
-        "edge_pts": 1.3,
-        "cover_prob": 0.5343,
-        "tier": "C"
+        "pick_line": -1.0,
+        "edge_pts": 2.8,
+        "cover_prob": 0.5741,
+        "tier": "B"
       },
       "total": {
-        "market_total_line": 226.5,
+        "market_total_line": 225.0,
         "pred_total": 224.2,
         "pick": "UNDER",
-        "edge_pts": 2.3,
-        "hit_prob": 0.5487,
-        "tier": "B"
+        "edge_pts": 0.8,
+        "hit_prob": 0.5169,
+        "tier": "C"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
-        "close_spread_home": 2.5,
-        "spread_move": 1.0,
+        "close_spread_home": 1.5,
+        "spread_move": 0.0,
         "open_total": 225.5,
-        "close_total": 226.5,
-        "total_move": 1.0,
+        "close_total": 224.5,
+        "total_move": -1.0,
         "open_home_prob": 0.4663,
-        "soft_home_prob": 0.4383,
-        "pinnacle_home_prob": 0.4318,
-        "ml_prob_move_pp": -2.8,
-        "sharp_prob_diff_pp": -0.7,
-        "sharp_spread_diff": 0.0,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.4846,
+        "pinnacle_home_prob": 0.4756,
+        "ml_prob_move_pp": 1.8,
+        "sharp_prob_diff_pp": -0.9,
+        "sharp_spread_diff": -0.5,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "HOU leads series 1-0",
@@ -4189,9 +4219,7 @@
         "a_margin_std": 13.9,
         "h_streak": 1,
         "a_streak": -1,
-        "tags": [
-          "핸디무빙 +1.5→+2.5 (휴스턴쪽 자금)"
-        ]
+        "tags": []
       },
       "injuries": {
         "home_penalty_pts": 1.98,
@@ -4233,27 +4261,27 @@
           "away": 29.4,
           "margin_home": -1.3,
           "total": 57.5,
-          "home_win_prob": 0.4429,
+          "home_win_prob": 0.4435,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5571,
+          "pick_prob": 0.5565,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 1.5
         },
         "q2": {
-          "home": 27.0,
+          "home": 26.9,
           "away": 28.9,
-          "margin_home": -1.9,
-          "total": 55.9,
-          "home_win_prob": 0.4031,
+          "margin_home": -2.0,
+          "total": 55.8,
+          "home_win_prob": 0.4008,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5969,
+          "pick_prob": 0.5992,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 2.0
         },
         "first_half": {
@@ -4261,27 +4289,27 @@
           "away": 58.2,
           "margin_home": -3.0,
           "total": 113.4,
-          "home_win_prob": 0.4155,
+          "home_win_prob": 0.4147,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5845,
+          "pick_prob": 0.5853,
           "tier": "B",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 3.0
         },
         "q3": {
           "home": 28.2,
-          "away": 28.7,
-          "margin_home": -0.5,
-          "total": 56.9,
-          "home_win_prob": 0.4805,
+          "away": 28.6,
+          "margin_home": -0.4,
+          "total": 56.8,
+          "home_win_prob": 0.4828,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5195,
+          "pick_prob": 0.5172,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.5
         },
         "q4": {
@@ -4289,12 +4317,12 @@
           "away": 26.9,
           "margin_home": 0.2,
           "total": 54.0,
-          "home_win_prob": 0.5252,
+          "home_win_prob": 0.5247,
           "pick_team": "LAL",
           "pick_ko": "LA 레이커스",
-          "pick_prob": 0.5252,
+          "pick_prob": 0.5247,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.0
         },
@@ -4303,13 +4331,13 @@
           "away": 55.6,
           "margin_home": -0.6,
           "total": 110.6,
-          "home_win_prob": 0.4784,
+          "home_win_prob": 0.4819,
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5216,
+          "pick_prob": 0.5181,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": 0.5
         },
         "best_quarter_pick": {
@@ -4317,7 +4345,7 @@
           "label": "전반(1H)",
           "pick_team": "HOU",
           "pick_ko": "휴스턴",
-          "pick_prob": 0.5845,
+          "pick_prob": 0.5853,
           "tier": "B",
           "margin_home": -3.0,
           "total": 113.4
@@ -4522,8 +4550,7 @@
           }
         },
         "reasons": [
-          "최근 10경기 순효율(NetRtg)에서 휴스턴이(가) 5.4점 우세",
-          "예상 페이스 100.0 기준 모델 총점(224.2)이 기준선(226.5) 대비 언더 2.3점 엣지"
+          "최근 10경기 순효율(NetRtg)에서 휴스턴이(가) 5.4점 우세"
         ]
       }
     },
@@ -4552,45 +4579,45 @@
         "pick_ko": "포틀랜드",
         "pick_prob": 0.5171,
         "tier": "C",
-        "home_ml_decimal": 1.38,
-        "away_ml_decimal": 3.2,
-        "market_home_prob": 0.6987,
-        "edge_pct": -18.2
+        "home_ml_decimal": 1.28,
+        "away_ml_decimal": 3.88,
+        "market_home_prob": 0.7519,
+        "edge_pct": -23.5
       },
       "spread": {
-        "market_home_spread": -7.0,
+        "market_home_spread": -9.0,
         "pred_home_margin": 0.1,
         "pick_team": "BKN",
         "pick_ko": "브루클린",
-        "pick_line": 7.0,
-        "edge_pts": 6.9,
-        "cover_prob": 0.6781,
+        "pick_line": 9.0,
+        "edge_pts": 8.9,
+        "cover_prob": 0.7247,
         "tier": "A"
       },
       "total": {
-        "market_total_line": 221.5,
+        "market_total_line": 223.0,
         "pred_total": 218.6,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.562,
-        "tier": "B"
+        "edge_pts": 4.4,
+        "hit_prob": 0.5933,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -6.5,
-        "close_spread_home": -6.5,
-        "spread_move": 0.0,
+        "close_spread_home": -9.5,
+        "spread_move": -3.0,
         "open_total": 222.5,
-        "close_total": 221.5,
-        "total_move": -1.0,
+        "close_total": 223.5,
+        "total_move": 1.0,
         "open_home_prob": 0.6777,
-        "soft_home_prob": 0.6864,
-        "pinnacle_home_prob": 0.6987,
-        "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": 1.2,
-        "sharp_spread_diff": -0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.7575,
+        "pinnacle_home_prob": 0.7519,
+        "ml_prob_move_pp": 8.0,
+        "sharp_prob_diff_pp": -0.6,
+        "sharp_spread_diff": 0.5,
+        "sharp_total_diff": -0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "BKN leads series 1-0",
@@ -4604,7 +4631,9 @@
         "a_margin_std": 7.6,
         "h_streak": -4,
         "a_streak": -1,
-        "tags": []
+        "tags": [
+          "핸디무빙 -6.5→-9.5 (포틀랜드쪽 자금)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 1.26,
@@ -4624,7 +4653,7 @@
             "base_impact": 3.33,
             "freshness": 0.15,
             "weighted_impact": 0.5,
-            "note": "Lillard (calf) is questionable to play in Tuesday's game against the Nets."
+            "note": "Lillard (calf), who remains listed as questionable, has been cleared to return to game action by the NBA's Fitness-to-Pl"
           },
           {
             "name": "Shaedon Sharpe",
@@ -4671,13 +4700,13 @@
           "away": 27.6,
           "margin_home": 0.1,
           "total": 55.3,
-          "home_win_prob": 0.491,
+          "home_win_prob": 0.4948,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.509,
+          "pick_prob": 0.5052,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
@@ -4685,13 +4714,13 @@
           "away": 28.7,
           "margin_home": -1.3,
           "total": 56.1,
-          "home_win_prob": 0.4217,
+          "home_win_prob": 0.4185,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5783,
+          "pick_prob": 0.5815,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 1.5
         },
         "first_half": {
@@ -4699,13 +4728,13 @@
           "away": 56.2,
           "margin_home": -0.9,
           "total": 111.5,
-          "home_win_prob": 0.4456,
+          "home_win_prob": 0.4464,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5544,
+          "pick_prob": 0.5536,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 1.0
         },
         "q3": {
@@ -4713,13 +4742,13 @@
           "away": 27.4,
           "margin_home": 0.0,
           "total": 54.8,
-          "home_win_prob": 0.4789,
+          "home_win_prob": 0.4786,
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5211,
+          "pick_prob": 0.5214,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
@@ -4727,27 +4756,27 @@
           "away": 25.8,
           "margin_home": 1.1,
           "total": 52.7,
-          "home_win_prob": 0.5647,
+          "home_win_prob": 0.5652,
           "pick_team": "POR",
           "pick_ko": "포틀랜드",
-          "pick_prob": 0.5647,
+          "pick_prob": 0.5652,
           "tier": "B",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -1.0
         },
         "second_half": {
-          "home": 54.3,
-          "away": 53.5,
+          "home": 54.4,
+          "away": 53.6,
           "margin_home": 0.8,
           "total": 107.9,
-          "home_win_prob": 0.5288,
+          "home_win_prob": 0.5304,
           "pick_team": "POR",
           "pick_ko": "포틀랜드",
-          "pick_prob": 0.5288,
+          "pick_prob": 0.5304,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -1.0
         },
         "best_quarter_pick": {
@@ -4755,7 +4784,7 @@
           "label": "2Q",
           "pick_team": "BKN",
           "pick_ko": "브루클린",
-          "pick_prob": 0.5783,
+          "pick_prob": 0.5815,
           "tier": "B",
           "margin_home": -1.3,
           "total": 56.1
@@ -4962,7 +4991,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 브루클린이(가) 7.4점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 포틀랜드이(가) +182 우위",
-          "예상 페이스 101.2 기준 모델 총점(218.6)이 기준선(221.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 101.2 기준 모델 총점(218.6)이 기준선(223.0) 대비 언더 4.4점 엣지"
         ]
       }
     },
@@ -4980,56 +5009,56 @@
       "away_record": "21-11",
       "elo_home": 1278.0,
       "elo_away": 1523.6,
-      "pred_home_score": 108.7,
-      "pred_away_score": 116.0,
-      "pred_margin_home": -7.3,
-      "pred_total": 224.6,
+      "pred_home_score": 108.8,
+      "pred_away_score": 115.6,
+      "pred_margin_home": -6.8,
+      "pred_total": 224.4,
       "moneyline": {
-        "home_win_prob": 0.2548,
-        "away_win_prob": 0.7452,
+        "home_win_prob": 0.2679,
+        "away_win_prob": 0.7321,
         "pick_team": "PHI",
         "pick_ko": "필라델피아",
-        "pick_prob": 0.7452,
+        "pick_prob": 0.7321,
         "tier": "A",
-        "home_ml_decimal": 3.82,
-        "away_ml_decimal": 1.29,
-        "market_home_prob": 0.2524,
-        "edge_pct": -0.2
+        "home_ml_decimal": 4.05,
+        "away_ml_decimal": 1.27,
+        "market_home_prob": 0.2387,
+        "edge_pct": -2.9
       },
       "spread": {
         "market_home_spread": 9.0,
-        "pred_home_margin": -7.3,
+        "pred_home_margin": -6.8,
         "pick_team": "SAC",
         "pick_ko": "새크라멘토",
         "pick_line": 9.0,
-        "edge_pts": 1.7,
-        "cover_prob": 0.545,
-        "tier": "C"
+        "edge_pts": 2.2,
+        "cover_prob": 0.5596,
+        "tier": "B"
       },
       "total": {
-        "market_total_line": 227.5,
-        "pred_total": 224.6,
+        "market_total_line": 229.0,
+        "pred_total": 224.4,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.5609,
-        "tier": "B"
+        "edge_pts": 4.6,
+        "hit_prob": 0.5962,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 8.5,
-        "close_spread_home": 8.5,
-        "spread_move": 0.0,
+        "close_spread_home": 9.5,
+        "spread_move": 1.0,
         "open_total": 226.5,
-        "close_total": 227.5,
-        "total_move": 1.0,
+        "close_total": 228.5,
+        "total_move": 2.0,
         "open_home_prob": 0.2617,
-        "soft_home_prob": 0.2562,
-        "pinnacle_home_prob": 0.2524,
-        "ml_prob_move_pp": -0.6,
-        "sharp_prob_diff_pp": -0.4,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.2328,
+        "pinnacle_home_prob": 0.2387,
+        "ml_prob_move_pp": -2.9,
+        "sharp_prob_diff_pp": 0.6,
+        "sharp_spread_diff": -0.5,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "Series starts 12/29",
@@ -5043,11 +5072,14 @@
         "a_margin_std": 16.8,
         "h_streak": -4,
         "a_streak": 2,
-        "tags": []
+        "tags": [
+          "핸디무빙 +8.5→+9.5 (필라델피아쪽 자금)",
+          "총점무빙 226.5→228.5 (오버 유입)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 0.81,
-        "away_penalty_pts": 1.94,
+        "away_penalty_pts": 2.78,
         "home_key_out": [
           {
             "name": "Keegan Murray",
@@ -5092,6 +5124,14 @@
             "note": "James (back) is listed as questionable for Tuesday's game against the Kings."
           },
           {
+            "name": "Jaylen Brown",
+            "status": "Day-To-Day",
+            "base_impact": 2.8,
+            "freshness": 1.0,
+            "weighted_impact": 0.84,
+            "note": "Brown (hamstring) is questionable for Tuesday's game against Sacramento due to left hamstring injury management."
+          },
+          {
             "name": "Ariel Hukporti",
             "status": "Out",
             "base_impact": 0.6,
@@ -5109,103 +5149,105 @@
         "home_netrtg_10": -9.0,
         "away_netrtg_10": -7.4,
         "exp_pace": 99.8,
-        "notes": []
+        "notes": [
+          "필라델피아 부상변수(Joel Embiid, LeBron James)"
+        ]
       },
       "result": null,
       "quarters": {
         "q1": {
           "home": 27.9,
-          "away": 30.0,
-          "margin_home": -2.1,
-          "total": 57.9,
-          "home_win_prob": 0.4024,
+          "away": 29.8,
+          "margin_home": -1.9,
+          "total": 57.7,
+          "home_win_prob": 0.4108,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5976,
+          "pick_prob": 0.5892,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 2.0
         },
         "q2": {
           "home": 27.7,
-          "away": 30.0,
-          "margin_home": -2.3,
-          "total": 57.7,
-          "home_win_prob": 0.3836,
+          "away": 29.9,
+          "margin_home": -2.2,
+          "total": 57.6,
+          "home_win_prob": 0.3915,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6164,
+          "pick_prob": 0.6085,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
-          "fair_home_spread": 2.5
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
+          "fair_home_spread": 2.0
         },
         "first_half": {
-          "home": 55.2,
-          "away": 59.9,
-          "margin_home": -4.7,
-          "total": 115.0,
-          "home_win_prob": 0.3201,
+          "home": 55.3,
+          "away": 59.7,
+          "margin_home": -4.4,
+          "total": 114.9,
+          "home_win_prob": 0.3299,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6799,
+          "pick_prob": 0.6701,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 4.5
         },
         "q3": {
           "home": 27.3,
-          "away": 28.8,
-          "margin_home": -1.5,
-          "total": 56.1,
-          "home_win_prob": 0.4099,
+          "away": 28.7,
+          "margin_home": -1.4,
+          "total": 56.0,
+          "home_win_prob": 0.4172,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5901,
+          "pick_prob": 0.5828,
           "tier": "B",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 1.5
         },
         "q4": {
-          "home": 26.3,
-          "away": 26.8,
-          "margin_home": -0.5,
+          "home": 26.4,
+          "away": 26.7,
+          "margin_home": -0.3,
           "total": 53.1,
-          "home_win_prob": 0.4766,
+          "home_win_prob": 0.4792,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5234,
+          "pick_prob": 0.5208,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
         "second_half": {
-          "home": 53.5,
-          "away": 55.5,
-          "margin_home": -2.0,
-          "total": 109.0,
-          "home_win_prob": 0.4182,
+          "home": 53.6,
+          "away": 55.3,
+          "margin_home": -1.7,
+          "total": 108.9,
+          "home_win_prob": 0.4269,
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.5818,
+          "pick_prob": 0.5731,
           "tier": "B",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": 2.0
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": 1.5
         },
         "best_quarter_pick": {
           "period": "first_half",
           "label": "전반(1H)",
           "pick_team": "PHI",
           "pick_ko": "필라델피아",
-          "pick_prob": 0.6799,
+          "pick_prob": 0.6701,
           "tier": "A",
-          "margin_home": -4.7,
-          "total": 115.0
+          "margin_home": -4.4,
+          "total": 114.9
         },
         "home_profile": {
           "games": 30,
@@ -5408,7 +5450,7 @@
         },
         "reasons": [
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 필라델피아이(가) +176 우위",
-          "예상 페이스 99.8 기준 모델 총점(224.6)이 기준선(227.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 99.8 기준 모델 총점(224.4)이 기준선(229.0) 대비 언더 4.6점 엣지"
         ]
       }
     },
@@ -5437,10 +5479,10 @@
         "pick_ko": "댈러스",
         "pick_prob": 0.6066,
         "tier": "B",
-        "home_ml_decimal": 1.97,
-        "away_ml_decimal": 1.92,
-        "market_home_prob": 0.4936,
-        "edge_pct": 11.3
+        "home_ml_decimal": 2.11,
+        "away_ml_decimal": 1.83,
+        "market_home_prob": 0.4645,
+        "edge_pct": 14.2
       },
       "spread": {
         "market_home_spread": 1.5,
@@ -5453,29 +5495,29 @@
         "tier": "A"
       },
       "total": {
-        "market_total_line": 232.0,
+        "market_total_line": 229.5,
         "pred_total": 229.2,
         "pick": "UNDER",
-        "edge_pts": 2.8,
-        "hit_prob": 0.56,
-        "tier": "B"
+        "edge_pts": 0.3,
+        "hit_prob": 0.5071,
+        "tier": "C"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
         "close_spread_home": 1.5,
         "spread_move": 0.0,
         "open_total": 230.5,
-        "close_total": 232.5,
-        "total_move": 2.0,
+        "close_total": 229.5,
+        "total_move": -1.0,
         "open_home_prob": 0.5087,
-        "soft_home_prob": 0.4824,
-        "pinnacle_home_prob": 0.4936,
-        "ml_prob_move_pp": -2.6,
-        "sharp_prob_diff_pp": 1.1,
+        "soft_home_prob": 0.4727,
+        "pinnacle_home_prob": 0.4645,
+        "ml_prob_move_pp": -3.6,
+        "sharp_prob_diff_pp": -0.8,
         "sharp_spread_diff": 0.0,
-        "sharp_total_diff": -0.5,
+        "sharp_total_diff": 0.0,
         "ats_home": null,
         "ats_away": null,
         "season_series": "DAL leads series 1-0",
@@ -5489,9 +5531,7 @@
         "a_margin_std": 24.8,
         "h_streak": 4,
         "a_streak": -3,
-        "tags": [
-          "총점무빙 230.5→232.5 (오버 유입)"
-        ]
+        "tags": []
       },
       "injuries": {
         "home_penalty_pts": 2.61,
@@ -5559,13 +5599,13 @@
           "away": 28.4,
           "margin_home": 0.3,
           "total": 57.1,
-          "home_win_prob": 0.4885,
+          "home_win_prob": 0.4887,
           "pick_team": "MIA",
           "pick_ko": "마이애미",
-          "pick_prob": 0.5115,
+          "pick_prob": 0.5113,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -0.5
         },
         "q2": {
@@ -5573,41 +5613,41 @@
           "away": 28.0,
           "margin_home": 0.6,
           "total": 56.6,
-          "home_win_prob": 0.5303,
+          "home_win_prob": 0.5306,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5303,
+          "pick_prob": 0.5306,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": -0.5
         },
         "first_half": {
           "home": 57.2,
-          "away": 55.9,
+          "away": 56.0,
           "margin_home": 1.2,
           "total": 113.1,
-          "home_win_prob": 0.5439,
+          "home_win_prob": 0.5437,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5439,
+          "pick_prob": 0.5437,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -1.0
         },
         "q3": {
           "home": 29.8,
-          "away": 28.0,
-          "margin_home": 1.8,
-          "total": 57.8,
-          "home_win_prob": 0.603,
+          "away": 27.9,
+          "margin_home": 1.9,
+          "total": 57.7,
+          "home_win_prob": 0.6035,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.603,
+          "pick_prob": 0.6035,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -2.0
         },
         "q4": {
@@ -5615,27 +5655,27 @@
           "away": 27.2,
           "margin_home": 0.7,
           "total": 55.1,
-          "home_win_prob": 0.5433,
+          "home_win_prob": 0.5414,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5433,
+          "pick_prob": 0.5414,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -0.5
         },
         "second_half": {
-          "home": 57.4,
+          "home": 57.3,
           "away": 55.3,
           "margin_home": 2.0,
-          "total": 112.7,
-          "home_win_prob": 0.5773,
+          "total": 112.6,
+          "home_win_prob": 0.5776,
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.5773,
+          "pick_prob": 0.5776,
           "tier": "B",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -2.0
         },
         "best_quarter_pick": {
@@ -5643,10 +5683,10 @@
           "label": "3Q",
           "pick_team": "DAL",
           "pick_ko": "댈러스",
-          "pick_prob": 0.603,
+          "pick_prob": 0.6035,
           "tier": "A",
-          "margin_home": 1.8,
-          "total": 57.8
+          "margin_home": 1.9,
+          "total": 57.7
         },
         "home_profile": {
           "games": 30,
@@ -5849,8 +5889,7 @@
         },
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 댈러스이(가) 8.3점 우세",
-          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 댈러스이(가) +87 우위",
-          "예상 페이스 99.7 기준 모델 총점(229.2)이 기준선(232.0) 대비 언더 2.8점 엣지"
+          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 댈러스이(가) +87 우위"
         ]
       }
     },
@@ -5879,45 +5918,45 @@
         "pick_ko": "샌안토니오",
         "pick_prob": 0.6289,
         "tier": "B",
-        "home_ml_decimal": 2.68,
-        "away_ml_decimal": 1.52,
-        "market_home_prob": 0.3619,
-        "edge_pct": -0.9
+        "home_ml_decimal": 2.48,
+        "away_ml_decimal": 1.6,
+        "market_home_prob": 0.3922,
+        "edge_pct": 2.1
       },
       "spread": {
-        "market_home_spread": 5.0,
+        "market_home_spread": 3.5,
         "pred_home_margin": -4.0,
-        "pick_team": "MEM",
-        "pick_ko": "멤피스",
-        "pick_line": 5.0,
-        "edge_pts": 1.0,
-        "cover_prob": 0.528,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_line": -3.5,
+        "edge_pts": 0.5,
+        "cover_prob": 0.5122,
         "tier": "C"
       },
       "total": {
-        "market_total_line": 218.0,
+        "market_total_line": 219.5,
         "pred_total": 212.8,
         "pick": "UNDER",
-        "edge_pts": 5.2,
-        "hit_prob": 0.6094,
+        "edge_pts": 6.7,
+        "hit_prob": 0.6397,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 5.5,
-        "close_spread_home": 4.5,
-        "spread_move": -1.0,
+        "close_spread_home": 3.5,
+        "spread_move": -2.0,
         "open_total": 217.5,
-        "close_total": 217.5,
-        "total_move": 0.0,
+        "close_total": 218.5,
+        "total_move": 1.0,
         "open_home_prob": 0.3627,
-        "soft_home_prob": 0.3779,
-        "pinnacle_home_prob": 0.3619,
-        "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": -1.6,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.5,
+        "soft_home_prob": 0.3918,
+        "pinnacle_home_prob": 0.3922,
+        "ml_prob_move_pp": 2.9,
+        "sharp_prob_diff_pp": 0.0,
+        "sharp_spread_diff": 0.0,
+        "sharp_total_diff": 1.0,
         "ats_home": null,
         "ats_away": null,
         "season_series": "SA leads series 1-0",
@@ -5932,8 +5971,7 @@
         "h_streak": -1,
         "a_streak": 5,
         "tags": [
-          "핸디무빙 +5.5→+4.5 (멤피스쪽 자금)",
-          "피나클 샤프 샌안토니오 선호 (-1.6%p)"
+          "핸디무빙 +5.5→+3.5 (멤피스쪽 자금)"
         ]
       },
       "injuries": {
@@ -6043,13 +6081,13 @@
           "away": 27.1,
           "margin_home": -0.1,
           "total": 54.1,
-          "home_win_prob": 0.4879,
+          "home_win_prob": 0.4883,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5121,
+          "pick_prob": 0.5117,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
@@ -6057,13 +6095,13 @@
           "away": 27.4,
           "margin_home": -1.4,
           "total": 53.4,
-          "home_win_prob": 0.4478,
+          "home_win_prob": 0.4476,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5522,
+          "pick_prob": 0.5524,
           "tier": "B",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 1.5
         },
         "first_half": {
@@ -6071,55 +6109,55 @@
           "away": 54.9,
           "margin_home": -2.0,
           "total": 107.8,
-          "home_win_prob": 0.4191,
+          "home_win_prob": 0.4206,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5809,
+          "pick_prob": 0.5794,
           "tier": "B",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 2.0
         },
         "q3": {
-          "home": 26.9,
+          "home": 27.0,
           "away": 26.8,
-          "margin_home": 0.1,
-          "total": 53.7,
-          "home_win_prob": 0.5309,
+          "margin_home": 0.2,
+          "total": 53.8,
+          "home_win_prob": 0.5316,
           "pick_team": "MEM",
           "pick_ko": "멤피스",
-          "pick_prob": 0.5309,
+          "pick_prob": 0.5316,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
           "home": 25.6,
-          "away": 26.0,
-          "margin_home": -0.4,
-          "total": 51.6,
-          "home_win_prob": 0.4933,
+          "away": 25.9,
+          "margin_home": -0.3,
+          "total": 51.5,
+          "home_win_prob": 0.4945,
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5067,
+          "pick_prob": 0.5055,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
         "second_half": {
           "home": 52.7,
-          "away": 52.9,
+          "away": 52.8,
           "margin_home": -0.2,
           "total": 105.5,
-          "home_win_prob": 0.5213,
+          "home_win_prob": 0.5223,
           "pick_team": "MEM",
           "pick_ko": "멤피스",
-          "pick_prob": 0.5213,
+          "pick_prob": 0.5223,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": 0.0
         },
         "best_quarter_pick": {
@@ -6127,7 +6165,7 @@
           "label": "전반(1H)",
           "pick_team": "SAS",
           "pick_ko": "샌안토니오",
-          "pick_prob": 0.5809,
+          "pick_prob": 0.5794,
           "tier": "B",
           "margin_home": -2.0,
           "total": 107.8
@@ -6334,7 +6372,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 샌안토니오이(가) 3.0점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 샌안토니오이(가) +121 우위",
-          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(218.0) 대비 언더 5.2점 엣지"
+          "예상 페이스 98.9 기준 모델 총점(212.8)이 기준선(219.5) 대비 언더 6.7점 엣지"
         ]
       }
     },
@@ -6352,55 +6390,55 @@
       "away_record": "5-28",
       "elo_home": 1606.2,
       "elo_away": 1299.6,
-      "pred_home_score": 115.9,
-      "pred_away_score": 105.8,
-      "pred_margin_home": 10.1,
-      "pred_total": 221.6,
+      "pred_home_score": 116.1,
+      "pred_away_score": 105.2,
+      "pred_margin_home": 10.9,
+      "pred_total": 221.4,
       "moneyline": {
-        "home_win_prob": 0.7786,
-        "away_win_prob": 0.2214,
+        "home_win_prob": 0.7953,
+        "away_win_prob": 0.2047,
         "pick_team": "OKC",
         "pick_ko": "오클라호마시티",
-        "pick_prob": 0.7786,
+        "pick_prob": 0.7953,
         "tier": "A",
-        "home_ml_decimal": 1.16,
-        "away_ml_decimal": 5.76,
-        "market_home_prob": 0.8324,
-        "edge_pct": -5.4
+        "home_ml_decimal": 1.18,
+        "away_ml_decimal": 5.48,
+        "market_home_prob": 0.8228,
+        "edge_pct": -2.7
       },
       "spread": {
-        "market_home_spread": -13.0,
-        "pred_home_margin": 10.1,
+        "market_home_spread": -12.0,
+        "pred_home_margin": 10.9,
         "pick_team": "MIL",
         "pick_ko": "밀워키",
-        "pick_line": 13.0,
-        "edge_pts": 2.9,
-        "cover_prob": 0.5775,
-        "tier": "B"
+        "pick_line": 12.0,
+        "edge_pts": 1.1,
+        "cover_prob": 0.5297,
+        "tier": "C"
       },
       "total": {
-        "market_total_line": 224.5,
-        "pred_total": 221.6,
+        "market_total_line": 226.5,
+        "pred_total": 221.4,
         "pick": "UNDER",
-        "edge_pts": 2.9,
-        "hit_prob": 0.5605,
-        "tier": "B"
+        "edge_pts": 5.1,
+        "hit_prob": 0.6076,
+        "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -12.5,
         "close_spread_home": -12.5,
         "spread_move": 0.0,
         "open_total": 224.5,
-        "close_total": 224.5,
-        "total_move": 0.0,
+        "close_total": 226.5,
+        "total_move": 2.0,
         "open_home_prob": 0.8253,
-        "soft_home_prob": 0.8259,
-        "pinnacle_home_prob": 0.8324,
+        "soft_home_prob": 0.8267,
+        "pinnacle_home_prob": 0.8228,
         "ml_prob_move_pp": 0.1,
-        "sharp_prob_diff_pp": 0.7,
-        "sharp_spread_diff": -0.5,
+        "sharp_prob_diff_pp": -0.4,
+        "sharp_spread_diff": 0.5,
         "sharp_total_diff": 0.0,
         "ats_home": null,
         "ats_away": null,
@@ -6415,11 +6453,13 @@
         "a_margin_std": 8.1,
         "h_streak": 3,
         "a_streak": -5,
-        "tags": []
+        "tags": [
+          "총점무빙 224.5→226.5 (오버 유입)"
+        ]
       },
       "injuries": {
         "home_penalty_pts": 2.21,
-        "away_penalty_pts": 2.0,
+        "away_penalty_pts": 3.22,
         "home_key_out": [
           {
             "name": "Ajay Mitchell",
@@ -6464,6 +6504,14 @@
         ],
         "away_key_out": [
           {
+            "name": "Ryan Rollins",
+            "status": "Out",
+            "base_impact": 1.22,
+            "freshness": 1.0,
+            "weighted_impact": 1.22,
+            "note": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder."
+          },
+          {
             "name": "Kyle Kuzma",
             "status": "Out",
             "base_impact": 1.22,
@@ -6499,104 +6547,104 @@
         "exp_pace": 98.7,
         "notes": [
           "오클라호마시티 부상변수(Ajay Mitchell, Jalen Williams)",
-          "밀워키 부상변수(Kyle Kuzma, Jaime Jaquez Jr.)"
+          "밀워키 부상변수(Ryan Rollins, Kyle Kuzma)"
         ]
       },
       "result": null,
       "quarters": {
         "q1": {
           "home": 28.8,
-          "away": 24.9,
-          "margin_home": 3.9,
-          "total": 53.7,
-          "home_win_prob": 0.7044,
+          "away": 24.8,
+          "margin_home": 4.0,
+          "total": 53.6,
+          "home_win_prob": 0.7121,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7044,
+          "pick_prob": 0.7121,
           "tier": "A",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -4.0
         },
         "q2": {
-          "home": 28.4,
-          "away": 25.8,
-          "margin_home": 2.6,
+          "home": 28.5,
+          "away": 25.7,
+          "margin_home": 2.8,
           "total": 54.2,
-          "home_win_prob": 0.6514,
+          "home_win_prob": 0.6609,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.6514,
+          "pick_prob": 0.6609,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
-          "fair_home_spread": -2.5
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
+          "fair_home_spread": -3.0
         },
         "first_half": {
-          "home": 58.2,
-          "away": 50.5,
-          "margin_home": 7.6,
-          "total": 108.7,
-          "home_win_prob": 0.7559,
+          "home": 58.3,
+          "away": 50.2,
+          "margin_home": 8.1,
+          "total": 108.6,
+          "home_win_prob": 0.7687,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7559,
+          "pick_prob": 0.7687,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
-          "fair_home_spread": -7.5
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
+          "fair_home_spread": -8.0
         },
         "q3": {
           "home": 31.2,
-          "away": 27.3,
-          "margin_home": 3.9,
-          "total": 58.5,
-          "home_win_prob": 0.704,
+          "away": 27.1,
+          "margin_home": 4.1,
+          "total": 58.3,
+          "home_win_prob": 0.7124,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.704,
+          "pick_prob": 0.7124,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -4.0
         },
         "q4": {
           "home": 29.0,
-          "away": 27.3,
-          "margin_home": 1.7,
-          "total": 56.3,
-          "home_win_prob": 0.6171,
+          "away": 27.1,
+          "margin_home": 1.9,
+          "total": 56.1,
+          "home_win_prob": 0.624,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.6171,
+          "pick_prob": 0.624,
           "tier": "A",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
-          "fair_home_spread": -1.5
+          "fair_home_spread": -2.0
         },
         "second_half": {
-          "home": 60.4,
-          "away": 53.9,
-          "margin_home": 6.5,
-          "total": 114.2,
-          "home_win_prob": 0.7308,
+          "home": 60.5,
+          "away": 53.6,
+          "margin_home": 6.9,
+          "total": 114.1,
+          "home_win_prob": 0.742,
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7308,
+          "pick_prob": 0.742,
           "tier": "A",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": -6.5
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": -7.0
         },
         "best_quarter_pick": {
           "period": "first_half",
           "label": "전반(1H)",
           "pick_team": "OKC",
           "pick_ko": "오클라호마시티",
-          "pick_prob": 0.7559,
+          "pick_prob": 0.7687,
           "tier": "A",
-          "margin_home": 7.6,
-          "total": 108.7
+          "margin_home": 8.1,
+          "total": 108.6
         },
         "home_profile": {
           "games": 30,
@@ -6800,7 +6848,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 오클라호마시티이(가) 21.5점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 오클라호마시티이(가) +377 우위",
-          "예상 페이스 98.7 기준 모델 총점(221.6)이 기준선(224.5) 대비 언더 2.9점 엣지"
+          "예상 페이스 98.7 기준 모델 총점(221.4)이 기준선(226.5) 대비 언더 5.1점 엣지"
         ]
       }
     },
@@ -6823,16 +6871,16 @@
       "pred_margin_home": 1.9,
       "pred_total": 226.5,
       "moneyline": {
-        "home_win_prob": 0.5521,
-        "away_win_prob": 0.4479,
+        "home_win_prob": 0.5534,
+        "away_win_prob": 0.4466,
         "pick_team": "ATL",
         "pick_ko": "애틀랜타",
-        "pick_prob": 0.5521,
+        "pick_prob": 0.5534,
         "tier": "C",
-        "home_ml_decimal": 1.48,
-        "away_ml_decimal": 2.81,
-        "market_home_prob": 0.655,
-        "edge_pct": -10.3
+        "home_ml_decimal": 1.5,
+        "away_ml_decimal": 2.82,
+        "market_home_prob": 0.6528,
+        "edge_pct": -9.9
       },
       "spread": {
         "market_home_spread": -5.5,
@@ -6841,31 +6889,31 @@
         "pick_ko": "시카고",
         "pick_line": 5.5,
         "edge_pts": 3.6,
-        "cover_prob": 0.5963,
+        "cover_prob": 0.595,
         "tier": "A"
       },
       "total": {
-        "market_total_line": 233.0,
+        "market_total_line": 234.0,
         "pred_total": 226.5,
         "pick": "UNDER",
-        "edge_pts": 6.5,
-        "hit_prob": 0.6363,
+        "edge_pts": 7.5,
+        "hit_prob": 0.6563,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -4.5,
         "close_spread_home": -5.5,
         "spread_move": -1.0,
         "open_total": 231.5,
-        "close_total": 232.5,
-        "total_move": 1.0,
+        "close_total": 233.5,
+        "total_move": 2.0,
         "open_home_prob": 0.6293,
-        "soft_home_prob": 0.6444,
-        "pinnacle_home_prob": 0.655,
-        "ml_prob_move_pp": 1.5,
-        "sharp_prob_diff_pp": 1.1,
+        "soft_home_prob": 0.6568,
+        "pinnacle_home_prob": 0.6528,
+        "ml_prob_move_pp": 2.8,
+        "sharp_prob_diff_pp": -0.4,
         "sharp_spread_diff": 0.0,
         "sharp_total_diff": 0.5,
         "ats_home": null,
@@ -6882,12 +6930,13 @@
         "h_streak": -2,
         "a_streak": -1,
         "tags": [
-          "핸디무빙 -4.5→-5.5 (애틀랜타쪽 자금)"
+          "핸디무빙 -4.5→-5.5 (애틀랜타쪽 자금)",
+          "총점무빙 231.5→233.5 (오버 유입)"
         ]
       },
       "injuries": {
         "home_penalty_pts": 3.11,
-        "away_penalty_pts": 1.04,
+        "away_penalty_pts": 1.11,
         "home_key_out": [
           {
             "name": "Jalen Johnson",
@@ -6911,7 +6960,7 @@
             "base_impact": 1.9,
             "freshness": 0.15,
             "weighted_impact": 0.28,
-            "note": "McCollum (calf) is listed as questionable for Tuesday's game against the Bulls."
+            "note": "McCollum (calf) has been upgraded to probable for Tuesday's game against the Bulls, Kevin Chouinard of the Hawks' offici"
           },
           {
             "name": "Corey Kispert",
@@ -6945,7 +6994,15 @@
             "base_impact": 1.15,
             "freshness": 1.0,
             "weighted_impact": 0.34,
-            "note": "Claxton (left midfoot sprain) is questionable for Tuesday's game against the Hawks."
+            "note": "Claxton (foot) has been upgraded to probable for Tuesday's game at Atlanta."
+          },
+          {
+            "name": "Zach Collins",
+            "status": "Day-To-Day",
+            "base_impact": 0.24,
+            "freshness": 1.0,
+            "weighted_impact": 0.07,
+            "note": "Collins (illness) has been downgraded to questionable for Tuesday's game at Atlanta."
           }
         ]
       },
@@ -6968,41 +7025,41 @@
           "away": 27.9,
           "margin_home": 1.0,
           "total": 56.8,
-          "home_win_prob": 0.5729,
+          "home_win_prob": 0.5735,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5729,
+          "pick_prob": 0.5735,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -1.0
         },
         "q2": {
           "home": 28.5,
-          "away": 28.6,
-          "margin_home": -0.1,
-          "total": 57.1,
-          "home_win_prob": 0.4915,
+          "away": 28.5,
+          "margin_home": 0.0,
+          "total": 57.0,
+          "home_win_prob": 0.495,
           "pick_team": "CHI",
           "pick_ko": "시카고",
-          "pick_prob": 0.5085,
+          "pick_prob": 0.505,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 0.0
         },
         "first_half": {
-          "home": 57.1,
+          "home": 57.2,
           "away": 56.0,
-          "margin_home": 1.1,
+          "margin_home": 1.2,
           "total": 113.2,
-          "home_win_prob": 0.5572,
+          "home_win_prob": 0.5589,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5572,
+          "pick_prob": 0.5589,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -1.0
         },
         "q3": {
@@ -7010,13 +7067,13 @@
           "away": 28.1,
           "margin_home": 0.7,
           "total": 56.9,
-          "home_win_prob": 0.5145,
+          "home_win_prob": 0.5146,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5145,
+          "pick_prob": 0.5146,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -0.5
         },
         "q4": {
@@ -7024,12 +7081,12 @@
           "away": 27.5,
           "margin_home": -0.4,
           "total": 54.6,
-          "home_win_prob": 0.46,
+          "home_win_prob": 0.4592,
           "pick_team": "CHI",
           "pick_ko": "시카고",
-          "pick_prob": 0.54,
+          "pick_prob": 0.5408,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.5
         },
@@ -7037,25 +7094,25 @@
           "home": 56.0,
           "away": 55.5,
           "margin_home": 0.5,
-          "total": 111.5,
-          "home_win_prob": 0.5068,
+          "total": 111.4,
+          "home_win_prob": 0.5066,
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5068,
+          "pick_prob": 0.5066,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -0.5
         },
         "best_quarter_pick": {
-          "period": "q1",
-          "label": "1Q",
+          "period": "first_half",
+          "label": "전반(1H)",
           "pick_team": "ATL",
           "pick_ko": "애틀랜타",
-          "pick_prob": 0.5729,
-          "tier": "B",
-          "margin_home": 1.0,
-          "total": 56.8
+          "pick_prob": 0.5589,
+          "tier": "C",
+          "margin_home": 1.2,
+          "total": 113.2
         },
         "home_profile": {
           "games": 30,
@@ -7259,7 +7316,7 @@
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 시카고이(가) 3.8점 우세",
           "홈 어드밴티지 반영 전력 레이팅(Elo)에서 애틀랜타이(가) +165 우위",
-          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(233.0) 대비 언더 6.5점 엣지"
+          "예상 페이스 100.4 기준 모델 총점(226.5)이 기준선(234.0) 대비 언더 7.5점 엣지"
         ]
       }
     },
@@ -7277,56 +7334,56 @@
       "away_record": "17-14",
       "elo_home": 1513.6,
       "elo_away": 1524.8,
-      "pred_home_score": 105.0,
-      "pred_away_score": 106.6,
-      "pred_margin_home": -1.6,
+      "pred_home_score": 104.9,
+      "pred_away_score": 106.7,
+      "pred_margin_home": -1.8,
       "pred_total": 211.6,
       "moneyline": {
-        "home_win_prob": 0.4879,
-        "away_win_prob": 0.5121,
+        "home_win_prob": 0.4826,
+        "away_win_prob": 0.5174,
         "pick_team": "ORL",
         "pick_ko": "올랜도",
-        "pick_prob": 0.5121,
+        "pick_prob": 0.5174,
         "tier": "C",
-        "home_ml_decimal": 1.9,
-        "away_ml_decimal": 1.98,
-        "market_home_prob": 0.5103,
-        "edge_pct": 2.2
+        "home_ml_decimal": 1.92,
+        "away_ml_decimal": 2.01,
+        "market_home_prob": 0.5115,
+        "edge_pct": 2.9
       },
       "spread": {
         "market_home_spread": -1.0,
-        "pred_home_margin": -1.6,
+        "pred_home_margin": -1.8,
         "pick_team": "ORL",
         "pick_ko": "올랜도",
         "pick_line": 1.0,
-        "edge_pts": 2.6,
-        "cover_prob": 0.5686,
+        "edge_pts": 2.8,
+        "cover_prob": 0.5738,
         "tier": "B"
       },
       "total": {
-        "market_total_line": 205.0,
+        "market_total_line": 203.0,
         "pred_total": 211.6,
         "pick": "OVER",
-        "edge_pts": 6.6,
-        "hit_prob": 0.6366,
+        "edge_pts": 8.6,
+        "hit_prob": 0.6772,
         "tier": "A"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": 1.5,
         "close_spread_home": -1.5,
         "spread_move": -3.0,
         "open_total": 205.5,
-        "close_total": 204.5,
-        "total_move": -1.0,
+        "close_total": 203.5,
+        "total_move": -2.0,
         "open_home_prob": 0.4966,
-        "soft_home_prob": 0.5131,
-        "pinnacle_home_prob": 0.5103,
-        "ml_prob_move_pp": 1.7,
-        "sharp_prob_diff_pp": -0.3,
+        "soft_home_prob": 0.5176,
+        "pinnacle_home_prob": 0.5115,
+        "ml_prob_move_pp": 2.1,
+        "sharp_prob_diff_pp": -0.6,
         "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.5,
+        "sharp_total_diff": -0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "CHA leads series 1-0",
@@ -7341,12 +7398,13 @@
         "h_streak": 4,
         "a_streak": 2,
         "tags": [
-          "핸디무빙 +1.5→-1.5 (샬럿쪽 자금)"
+          "핸디무빙 +1.5→-1.5 (샬럿쪽 자금)",
+          "총점무빙 205.5→203.5 (언더 유입)"
         ]
       },
       "injuries": {
         "home_penalty_pts": 3.94,
-        "away_penalty_pts": 3.89,
+        "away_penalty_pts": 3.59,
         "home_key_out": [
           {
             "name": "Coby White",
@@ -7354,7 +7412,7 @@
             "base_impact": 1.82,
             "freshness": 1.0,
             "weighted_impact": 1.82,
-            "note": "White (groin) won't play Tuesday against the Magic."
+            "note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte."
           },
           {
             "name": "Moussa Diabate",
@@ -7378,7 +7436,7 @@
             "base_impact": 0.0,
             "freshness": 0.15,
             "weighted_impact": 0.0,
-            "note": "Knueppel (hamstring) is listed as out for Monday's game against the 76ers."
+            "note": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni o"
           }
         ],
         "away_key_out": [
@@ -7407,20 +7465,20 @@
             "note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
           },
           {
-            "name": "Jase Richardson",
-            "status": "Out",
-            "base_impact": 0.3,
-            "freshness": 1.0,
-            "weighted_impact": 0.3,
-            "note": "Richardson (concussion) is questionable for Tuesday's game against the Hornets."
-          },
-          {
             "name": "Jonathan Isaac",
             "status": "Out",
             "base_impact": 0.6,
             "freshness": 0.15,
             "weighted_impact": 0.09,
             "note": "Isaac (knee) is out for Tuesday's game against Charlotte."
+          },
+          {
+            "name": "Noah Penda",
+            "status": "Out",
+            "base_impact": 0.6,
+            "freshness": 0.15,
+            "weighted_impact": 0.09,
+            "note": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland."
           }
         ]
       },
@@ -7440,59 +7498,59 @@
       "result": null,
       "quarters": {
         "q1": {
-          "home": 27.1,
+          "home": 27.0,
           "away": 27.0,
-          "margin_home": 0.1,
-          "total": 54.1,
-          "home_win_prob": 0.5124,
+          "margin_home": 0.0,
+          "total": 54.0,
+          "home_win_prob": 0.5078,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5124,
+          "pick_prob": 0.5078,
           "tier": "C",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": 0.0
         },
         "q2": {
-          "home": 26.6,
-          "away": 27.1,
-          "margin_home": -0.5,
+          "home": 26.5,
+          "away": 27.2,
+          "margin_home": -0.7,
           "total": 53.7,
-          "home_win_prob": 0.4826,
+          "home_win_prob": 0.4797,
           "pick_team": "ORL",
           "pick_ko": "올랜도",
-          "pick_prob": 0.5174,
+          "pick_prob": 0.5203,
           "tier": "C",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": 0.5
         },
         "first_half": {
           "home": 53.2,
-          "away": 53.7,
-          "margin_home": -0.5,
+          "away": 53.8,
+          "margin_home": -0.6,
           "total": 106.9,
-          "home_win_prob": 0.5133,
+          "home_win_prob": 0.5093,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5133,
+          "pick_prob": 0.5093,
           "tier": "C",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": 0.5
         },
         "q3": {
-          "home": 26.9,
-          "away": 26.9,
-          "margin_home": 0.0,
+          "home": 26.8,
+          "away": 27.0,
+          "margin_home": -0.2,
           "total": 53.8,
-          "home_win_prob": 0.478,
+          "home_win_prob": 0.4738,
           "pick_team": "ORL",
           "pick_ko": "올랜도",
-          "pick_prob": 0.522,
+          "pick_prob": 0.5262,
           "tier": "C",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": 0.0
         },
         "q4": {
@@ -7500,38 +7558,38 @@
           "away": 25.0,
           "margin_home": -0.1,
           "total": 49.9,
-          "home_win_prob": 0.5115,
+          "home_win_prob": 0.5086,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5115,
+          "pick_prob": 0.5086,
           "tier": "C",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": 0.0
         },
         "second_half": {
           "home": 52.0,
-          "away": 51.7,
-          "margin_home": 0.3,
-          "total": 103.6,
-          "home_win_prob": 0.5161,
+          "away": 51.8,
+          "margin_home": 0.2,
+          "total": 103.7,
+          "home_win_prob": 0.5107,
           "pick_team": "CHA",
           "pick_ko": "샬럿",
-          "pick_prob": 0.5161,
+          "pick_prob": 0.5107,
           "tier": "C",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
-          "fair_home_spread": -0.5
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
+          "fair_home_spread": 0.0
         },
         "best_quarter_pick": {
-          "period": "second_half",
-          "label": "후반(2H)",
-          "pick_team": "CHA",
-          "pick_ko": "샬럿",
-          "pick_prob": 0.5161,
+          "period": "q3",
+          "label": "3Q",
+          "pick_team": "ORL",
+          "pick_ko": "올랜도",
+          "pick_prob": 0.5262,
           "tier": "C",
-          "margin_home": 0.3,
-          "total": 103.6
+          "margin_home": -0.2,
+          "total": 53.8
         },
         "home_profile": {
           "games": 30,
@@ -7733,7 +7791,7 @@
           }
         },
         "reasons": [
-          "예상 페이스 96.3 기준 모델 총점(211.6)이 기준선(205.0) 대비 오버 6.6점 엣지"
+          "예상 페이스 96.3 기준 모델 총점(211.6)이 기준선(203.0) 대비 오버 8.6점 엣지"
         ]
       }
     },
@@ -7762,45 +7820,45 @@
         "pick_ko": "인디애나",
         "pick_prob": 0.7541,
         "tier": "A",
-        "home_ml_decimal": 1.39,
-        "away_ml_decimal": 3.19,
-        "market_home_prob": 0.6965,
-        "edge_pct": 5.8
+        "home_ml_decimal": 1.27,
+        "away_ml_decimal": 3.98,
+        "market_home_prob": 0.7581,
+        "edge_pct": -0.4
       },
       "spread": {
-        "market_home_spread": -7.0,
+        "market_home_spread": -9.5,
         "pred_home_margin": 9.5,
-        "pick_team": "IND",
-        "pick_ko": "인디애나",
-        "pick_line": -7.0,
-        "edge_pts": 2.5,
-        "cover_prob": 0.5665,
-        "tier": "B"
+        "pick_team": "LAC",
+        "pick_ko": "LA 클리퍼스",
+        "pick_line": 9.5,
+        "edge_pts": 0.0,
+        "cover_prob": 0.5002,
+        "tier": "C"
       },
       "total": {
-        "market_total_line": 224.5,
+        "market_total_line": 222.0,
         "pred_total": 224.2,
-        "pick": "UNDER",
-        "edge_pts": 0.3,
-        "hit_prob": 0.5069,
-        "tier": "C"
+        "pick": "OVER",
+        "edge_pts": 2.2,
+        "hit_prob": 0.5461,
+        "tier": "B"
       },
       "odds_source": "Pinnacle (Sharp)",
       "market_signals": {
-        "soft_book": "Draft Kings",
+        "soft_book": "DraftKings",
         "open_spread_home": -6.5,
-        "close_spread_home": -7.5,
-        "spread_move": -1.0,
+        "close_spread_home": -9.5,
+        "spread_move": -3.0,
         "open_total": 224.5,
-        "close_total": 224.5,
-        "total_move": 0.0,
+        "close_total": 221.5,
+        "total_move": -3.0,
         "open_home_prob": 0.6969,
-        "soft_home_prob": 0.7055,
-        "pinnacle_home_prob": 0.6965,
-        "ml_prob_move_pp": 0.9,
-        "sharp_prob_diff_pp": -0.9,
-        "sharp_spread_diff": 0.5,
-        "sharp_total_diff": 0.0,
+        "soft_home_prob": 0.7497,
+        "pinnacle_home_prob": 0.7581,
+        "ml_prob_move_pp": 5.3,
+        "sharp_prob_diff_pp": 0.8,
+        "sharp_spread_diff": 0.0,
+        "sharp_total_diff": 0.5,
         "ats_home": null,
         "ats_away": null,
         "season_series": "IND leads series 1-0",
@@ -7815,7 +7873,8 @@
         "h_streak": -1,
         "a_streak": -2,
         "tags": [
-          "핸디무빙 -6.5→-7.5 (인디애나쪽 자금)",
+          "핸디무빙 -6.5→-9.5 (인디애나쪽 자금)",
+          "총점무빙 224.5→221.5 (언더 유입)",
           "LA 클리퍼스 서→동 시차피로(+3h)"
         ]
       },
@@ -7871,7 +7930,7 @@
             "base_impact": 1.92,
             "freshness": 1.0,
             "weighted_impact": 0.58,
-            "note": "Garland (ankle) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
+            "note": "Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury re"
           },
           {
             "name": "Isaiah Jackson",
@@ -7879,7 +7938,7 @@
             "base_impact": 0.54,
             "freshness": 1.0,
             "weighted_impact": 0.54,
-            "note": "Jackson (illness) is listed as questionable for Tuesday's game against the Pacers, per Tomer Azarly of ClutchPoints.com."
+            "note": "Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury re"
           },
           {
             "name": "Bradley Beal",
@@ -7903,7 +7962,7 @@
             "base_impact": 0.24,
             "freshness": 1.0,
             "weighted_impact": 0.07,
-            "note": "Miller (foot) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
+            "note": "Miller (foot) has been upgraded to probable for Tuesday's game at Indiana."
           }
         ]
       },
@@ -7932,7 +7991,7 @@
           "pick_prob": 0.594,
           "tier": "B",
           "margin_sigma": 8.57,
-          "total_sigma": 8.24,
+          "total_sigma": 8.23,
           "fair_home_spread": -2.0
         },
         "q2": {
@@ -7940,13 +7999,13 @@
           "away": 26.4,
           "margin_home": 2.3,
           "total": 55.1,
-          "home_win_prob": 0.6323,
+          "home_win_prob": 0.6339,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6323,
+          "pick_prob": 0.6339,
           "tier": "A",
-          "margin_sigma": 8.34,
-          "total_sigma": 8.39,
+          "margin_sigma": 8.33,
+          "total_sigma": 8.38,
           "fair_home_spread": -2.5
         },
         "first_half": {
@@ -7954,13 +8013,13 @@
           "away": 53.0,
           "margin_home": 4.4,
           "total": 110.5,
-          "home_win_prob": 0.6771,
+          "home_win_prob": 0.6784,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6771,
+          "pick_prob": 0.6784,
           "tier": "A",
-          "margin_sigma": 11.43,
-          "total_sigma": 12.17,
+          "margin_sigma": 11.44,
+          "total_sigma": 12.14,
           "fair_home_spread": -4.5
         },
         "q3": {
@@ -7968,13 +8027,13 @@
           "away": 27.4,
           "margin_home": 2.2,
           "total": 57.0,
-          "home_win_prob": 0.6019,
+          "home_win_prob": 0.6023,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6019,
+          "pick_prob": 0.6023,
           "tier": "A",
-          "margin_sigma": 8.51,
-          "total_sigma": 8.67,
+          "margin_sigma": 8.5,
+          "total_sigma": 8.68,
           "fair_home_spread": -2.0
         },
         "q4": {
@@ -7982,12 +8041,12 @@
           "away": 26.1,
           "margin_home": 2.0,
           "total": 54.2,
-          "home_win_prob": 0.6146,
+          "home_win_prob": 0.6136,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6146,
+          "pick_prob": 0.6136,
           "tier": "A",
-          "margin_sigma": 8.08,
+          "margin_sigma": 8.07,
           "total_sigma": 8.66,
           "fair_home_spread": -2.0
         },
@@ -7995,14 +8054,14 @@
           "home": 57.3,
           "away": 53.6,
           "margin_home": 3.7,
-          "total": 110.8,
-          "home_win_prob": 0.6359,
+          "total": 110.9,
+          "home_win_prob": 0.6374,
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6359,
+          "pick_prob": 0.6374,
           "tier": "A",
-          "margin_sigma": 11.04,
-          "total_sigma": 12.91,
+          "margin_sigma": 11.03,
+          "total_sigma": 12.94,
           "fair_home_spread": -3.5
         },
         "best_quarter_pick": {
@@ -8010,7 +8069,7 @@
           "label": "전반(1H)",
           "pick_team": "IND",
           "pick_ko": "인디애나",
-          "pick_prob": 0.6771,
+          "pick_prob": 0.6784,
           "tier": "A",
           "margin_home": 4.4,
           "total": 110.5
@@ -8216,7 +8275,8 @@
         },
         "reasons": [
           "최근 10경기 순효율(NetRtg)에서 인디애나이(가) 18.9점 우세",
-          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 인디애나이(가) +198 우위"
+          "홈 어드밴티지 반영 전력 레이팅(Elo)에서 인디애나이(가) +198 우위",
+          "예상 페이스 101.1 기준 모델 총점(224.2)이 기준선(222.0) 대비 오버 2.2점 엣지"
         ]
       }
     },
@@ -28104,7 +28164,7 @@
     }
   },
   "backtest_metrics": {
-    "trained_at_utc": "2026-12-29T06:34:55.287507+00:00",
+    "trained_at_utc": "2026-12-29T20:33:16.856325+00:00",
     "total_games": 6937,
     "train_games": 5549,
     "val_games": 1388,
@@ -28134,73 +28194,73 @@
     }
   },
   "quarter_backtest_metrics": {
-    "trained_at_utc": "2026-12-29T06:34:57.808938+00:00",
-    "total_games": 6933,
-    "val_games": 1387,
+    "trained_at_utc": "2026-12-29T20:33:23.132595+00:00",
+    "total_games": 6937,
+    "val_games": 1388,
     "val_period": {
       "start": "2025-12-20",
-      "end": "2026-12-27"
+      "end": "2026-12-28"
     },
     "periods": {
       "q1": {
         "label": "1Q",
-        "win_accuracy": 0.5826,
-        "high_conf_accuracy": 0.6345,
-        "high_conf_coverage": 0.5098,
+        "win_accuracy": 0.5821,
+        "high_conf_accuracy": 0.6337,
+        "high_conf_coverage": 0.5125,
         "margin_mae": 6.82,
         "margin_sigma": 8.57,
-        "total_mae": 6.56,
-        "total_sigma": 8.24
+        "total_mae": 6.55,
+        "total_sigma": 8.23
       },
       "q2": {
         "label": "2Q",
-        "win_accuracy": 0.5785,
-        "high_conf_accuracy": 0.6304,
-        "high_conf_coverage": 0.4207,
+        "win_accuracy": 0.5788,
+        "high_conf_accuracy": 0.6341,
+        "high_conf_coverage": 0.4227,
         "margin_mae": 6.68,
-        "margin_sigma": 8.34,
-        "total_mae": 6.7,
-        "total_sigma": 8.39
+        "margin_sigma": 8.33,
+        "total_mae": 6.68,
+        "total_sigma": 8.38
       },
       "first_half": {
         "label": "1H",
-        "win_accuracy": 0.6309,
-        "high_conf_accuracy": 0.6937,
-        "high_conf_coverage": 0.4966,
+        "win_accuracy": 0.6304,
+        "high_conf_accuracy": 0.6935,
+        "high_conf_coverage": 0.5007,
         "margin_mae": 9.15,
-        "margin_sigma": 11.43,
-        "total_mae": 9.67,
-        "total_sigma": 12.17
+        "margin_sigma": 11.44,
+        "total_mae": 9.64,
+        "total_sigma": 12.14
       },
       "q3": {
         "label": "3Q",
-        "win_accuracy": 0.5727,
-        "high_conf_accuracy": 0.6074,
-        "high_conf_coverage": 0.4525,
+        "win_accuracy": 0.5761,
+        "high_conf_accuracy": 0.6081,
+        "high_conf_coverage": 0.4529,
         "margin_mae": 6.9,
-        "margin_sigma": 8.51,
-        "total_mae": 6.91,
-        "total_sigma": 8.67
+        "margin_sigma": 8.5,
+        "total_mae": 6.93,
+        "total_sigma": 8.68
       },
       "q4": {
         "label": "4Q",
-        "win_accuracy": 0.5296,
-        "high_conf_accuracy": 0.5789,
-        "high_conf_coverage": 0.231,
+        "win_accuracy": 0.5285,
+        "high_conf_accuracy": 0.5844,
+        "high_conf_coverage": 0.2339,
         "margin_mae": 6.38,
-        "margin_sigma": 8.08,
+        "margin_sigma": 8.07,
         "total_mae": 6.89,
         "total_sigma": 8.66
       },
       "second_half": {
         "label": "2H",
-        "win_accuracy": 0.5838,
-        "high_conf_accuracy": 0.6285,
-        "high_conf_coverage": 0.4013,
-        "margin_mae": 8.8,
-        "margin_sigma": 11.04,
-        "total_mae": 10.26,
-        "total_sigma": 12.91
+        "win_accuracy": 0.5856,
+        "high_conf_accuracy": 0.6273,
+        "high_conf_coverage": 0.4018,
+        "margin_mae": 8.79,
+        "margin_sigma": 11.03,
+        "total_mae": 10.29,
+        "total_sigma": 12.94
       }
     }
   }
