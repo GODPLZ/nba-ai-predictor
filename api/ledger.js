@@ -5,6 +5,7 @@
  */
 
 const LEDGER_FILENAME = "bet_ledger.json";
+const DEFAULT_SEED_KRW = 600000;
 const ESPN_SB_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
 const NAVER_URL = "https://api-gw.sports.naver.com/schedule/games";
 const NAVER_HDR = { "User-Agent": "Mozilla/5.0" };
@@ -37,26 +38,85 @@ async function tgJson(token, method, payload) {
   return r.json();
 }
 
+function getCurrentBankroll(ledger) {
+  const initialSeed = Number(ledger?.seed || DEFAULT_SEED_KRW);
+  const settled = (ledger?.bets || []).filter((b) => b.status !== "PENDING");
+  const net = settled.reduce((a, b) => a + Number(b.profit || 0), 0);
+  return {
+    initial_seed: initialSeed,
+    net_profit: net,
+    current_bankroll: Math.max(50000, initialSeed + net),
+  };
+}
+
+function calcRecommendedStake(evPct, pWin, odds, bankroll = DEFAULT_SEED_KRW, isParlay = false) {
+  const br = Math.max(50000, Number(bankroll || DEFAULT_SEED_KRW));
+  // Hard cap: 5% max per single bet, 2% max for multi-leg parlays
+  const maxPct = isParlay ? 0.02 : 0.05;
+  let pct = 0;
+  let tierLabel = "패스 (0%)";
+
+  if (evPct !== null && evPct !== undefined) {
+    if (evPct < 3.0) {
+      pct = 0;
+      tierLabel = "패스 (EV 부족)";
+    } else if (evPct < 7.0) {
+      pct = isParlay ? 0.01 : 0.02;
+      tierLabel = isParlay ? "다폴 소액 1%" : "기본 1유닛 (2%)";
+    } else if (evPct < 12.0) {
+      pct = isParlay ? 0.015 : 0.035;
+      tierLabel = isParlay ? "다폴 1.5%" : "강한 밸류 (3.5%)";
+    } else {
+      pct = maxPct;
+      tierLabel = isParlay ? "다폴 상한 (2%)" : "최상급 상한 (5%)";
+    }
+  } else {
+    // No odds provided -> conservative probability-based guide
+    if (pWin >= 0.65) {
+      pct = isParlay ? 0.015 : 0.03;
+      tierLabel = "모델 고신뢰 (3%)";
+    } else if (pWin >= 0.57) {
+      pct = isParlay ? 0.01 : 0.02;
+      tierLabel = "기본 1유닛 (2%)";
+    } else {
+      pct = 0;
+      tierLabel = "관망/패스 (배당 확인 필요)";
+    }
+  }
+
+  // Round cleanly to nearest 1,000 KRW
+  const amount = pct > 0 ? Math.max(1000, Math.round((br * pct) / 1000) * 1000) : 0;
+  return {
+    bankroll: br,
+    pct: Number((pct * 100).toFixed(1)),
+    amount,
+    tier_label: tierLabel,
+    unit_2pct: Math.round((br * 0.02) / 1000) * 1000,
+    max_5pct: Math.round((br * 0.05) / 1000) * 1000,
+  };
+}
+
 async function loadLedger(token, chatId) {
   try {
     const chatRes = await tgJson(token, "getChat", { chat_id: chatId });
     const pin = chatRes?.result?.pinned_message;
     const doc = pin?.document;
     if (!doc || doc.file_name !== LEDGER_FILENAME) {
-      return { ledger: { version: 1, next_id: 1, bets: [] }, pinMsgId: null };
+      return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: null };
     }
     const fileRes = await tgJson(token, "getFile", { file_id: doc.file_id });
     const fpath = fileRes?.result?.file_path;
-    if (!fpath) return { ledger: { version: 1, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
+    if (!fpath) return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
     const dl = await fetch(`https://api.telegram.org/file/bot${token}/${fpath}`, { cache: "no-store" });
-    if (!dl.ok) return { ledger: { version: 1, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
+    if (!dl.ok) return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
     const parsed = await dl.json();
     if (!Array.isArray(parsed.bets)) parsed.bets = [];
+    if (!parsed.seed) parsed.seed = DEFAULT_SEED_KRW;
     if (!parsed.next_id) parsed.next_id = (parsed.bets.reduce((m, b) => Math.max(m, Number(b.id || 0)), 0) || 0) + 1;
     return { ledger: parsed, pinMsgId: pin.message_id };
   } catch (e) {
     console.error("loadLedger error:", e);
-    return { ledger: { version: 1, next_id: 1, bets: [] }, pinMsgId: null };
+    return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: null };
   }
 }
 
@@ -490,15 +550,20 @@ async function autoSettleLedger(ledger, nbaData, krAll) {
 
 function formatLedgerDashboard(ledger, newlySettled = []) {
   const bets = ledger.bets || [];
+  const brInfo = getCurrentBankroll(ledger);
+  const unit2 = Math.round((brInfo.current_bankroll * 0.02) / 1000) * 1000;
+  const max5 = Math.round((brInfo.current_bankroll * 0.05) / 1000) * 1000;
   if (!bets.length) {
     return {
       text:
-        "📒 <b>내 비공개 배팅 가계부</b> (100% 본인 텔레그램 전용)\n\n" +
+        `📒 <b>내 비공개 배팅 가계부</b> (100% 본인 텔레그램 전용)\n` +
+        `🏦 현재 시드: <b>${fmtStake(brInfo.current_bankroll)}</b> (기본 2% <b>${fmtStake(unit2)}</b> · 최대 5% <b>${fmtStake(max5)}</b>)\n\n` +
         "아직 기록된 배팅이 없습니다.\n" +
         "아래처럼 한 줄만 보내면 <b>자동 기록 + 경기 종료 후 자동 정산</b>됩니다!\n\n" +
-        "• <code>기록 대한항공 -1.5 1.75 5만</code> (단폴)\n" +
-        "• <code>기록 대한항공 -1.5 / 흥국생명 180.5언더 3.24 5만</code> (다폴·합산배당)\n" +
-        "• <code>기록 애틀 -5.5 1.85 / 보스턴 승 1.60 3만</code> (다폴·배당 자동곱셈)",
+        "• <code>기록 대한항공 -1.5 1.75 2만</code> (단폴)\n" +
+        "• <code>기록 대한항공 -1.5 / 흥국생명 180.5언더 3.24 1만</code> (다폴·합산배당)\n" +
+        "• <code>기록 애틀 -5.5 1.85 / 보스턴 승 1.60 1만</code> (다폴·배당 자동곱셈)\n" +
+        "• <code>시드 100만</code> → 기준 시드 언제든 변경 가능",
       markup: {
         inline_keyboard: [[{ text: "🏀 NBA 오늘 경기", callback_data: "menu:today" }, { text: "🇰🇷 국내 4종목", callback_data: "kr:hub" }]],
       },
@@ -527,7 +592,8 @@ function formatLedgerDashboard(ledger, newlySettled = []) {
   }
 
   lines.push(
-    `💰 <b>누적 성적</b>: <b>${wins}승 ${losses}패</b>${pushes ? ` ${pushes}적특` : ""} (승률 <b>${wr}%</b>)\n` +
+    `🏦 <b>현재 시드</b>: <b>${fmtStake(brInfo.current_bankroll)}</b> (기본 2% ${fmtStake(unit2)} · 최대 5% ${fmtStake(max5)})\n` +
+      `💰 <b>누적 성적</b>: <b>${wins}승 ${losses}패</b>${pushes ? ` ${pushes}적특` : ""} (승률 <b>${wr}%</b>)\n` +
       `• 총 배팅금: ${fmtStake(totalStaked)} | 순손익: <b>${fmtWon(netProfit)}</b>\n` +
       `• 누적 수익률(ROI): <b>${roi === "-" ? "-" : `${Number(roi) > 0 ? "+" : ""}${roi}%`}</b>`
   );
@@ -626,6 +692,10 @@ function formatLedgerItemActions(bet) {
 }
 
 module.exports = {
+  DEFAULT_SEED_KRW,
+  getCurrentBankroll,
+  calcRecommendedStake,
+  parseStakeAmount,
   loadLedger,
   saveLedger,
   parseBetRecordInput,

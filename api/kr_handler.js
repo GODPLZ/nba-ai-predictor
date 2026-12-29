@@ -546,7 +546,7 @@ function detectKrIntent(text) {
   return null;
 }
 
-function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null) {
+function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null, bankroll = 600000) {
   // Quick quantitative EV evaluation for KR Basketball OR Volleyball bets!
   const cleaned = text.replace(/[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h/gi, " ");
   let market = null, dir = null, line = null, odds = null, span = "";
@@ -631,12 +631,26 @@ function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null) {
 
   const fairOdds = (1.0 / Math.max(pWin, 0.05)).toFixed(2);
   let evTxt = "", verdict = pWin >= 0.57 ? "✅ 모델 우세" : pWin >= 0.50 ? "⚠️ 근소 우세" : "❌ 비추천";
+  let evVal = null;
   if (odds) {
     const be = (100.0 / odds).toFixed(1);
-    const ev = (pWin * odds - 1.0) * 100.0;
-    verdict = ev >= 4.0 ? "✅ 진입 추천 (밸류)" : ev >= -1.5 ? "⚠️ 보합 (신중)" : "❌ 패스 (배당 부족)";
-    evTxt = `\n• 배당 ${odds} 손익분기 ${be}% → <b>EV ${ev > 0 ? "+" : ""}${ev.toFixed(1)}%</b>`;
+    evVal = (pWin * odds - 1.0) * 100.0;
+    verdict = evVal >= 4.0 ? "✅ 진입 추천 (밸류)" : evVal >= -1.5 ? "⚠️ 보합 (신중)" : "❌ 패스 (배당 부족)";
+    evTxt = `\n• 배당 ${odds} 손익분기 ${be}% → <b>EV ${evVal > 0 ? "+" : ""}${evVal.toFixed(1)}%</b>`;
   }
+  // Bankroll-aware recommended stake (default 600,000 KRW, 2% base ~ 5% hard cap)
+  const br = Math.max(50000, Number(bankroll || 600000));
+  let recPct = 0, recLbl = "패스 (0%)";
+  if (evVal !== null) {
+    if (evVal >= 12.0) { recPct = 0.05; recLbl = "최상급 상한 5%"; }
+    else if (evVal >= 7.0) { recPct = 0.035; recLbl = "강한 밸류 3.5%"; }
+    else if (evVal >= 3.0) { recPct = 0.02; recLbl = "기본 1유닛 2%"; }
+    else { recPct = 0; recLbl = "패스 (EV 부족)"; }
+  } else if (pWin >= 0.65) { recPct = 0.03; recLbl = "고신뢰 3%"; }
+  else if (pWin >= 0.57) { recPct = 0.02; recLbl = "기본 2%"; }
+  const recAmt = recPct > 0 ? Math.max(1000, Math.round((br * recPct) / 1000) * 1000) : 0;
+  const stakeTxt = `\n• 💰 권장 금액(시드 ${Math.round(br).toLocaleString("en-US")}원): <b>${recAmt > 0 ? `${recAmt.toLocaleString("en-US")}원` : "0원 (패스)"}</b> (${recLbl})`;
+
   let extra = "";
   if (odds && oddsBuckets && market === "MONEYLINE") {
     const bk = lookupOddsBucket(oddsBuckets, lk, pickHome, odds, true);
@@ -651,7 +665,7 @@ function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null) {
   if (preLive?.home_starters?.length || preLive?.away_starters?.length) {
     extra += `\n• 📋 선발확정: ${g.away_ko}(${esc((preLive.away_starters || []).slice(0, 4).join(","))}) vs ${g.home_ko}(${esc((preLive.home_starters || []).slice(0, 4).join(","))})`;
   }
-  return `🧮 <b>[${KR_LEAGUE_META[lk].label}] ${esc(title)}${odds ? ` @ ${odds}` : ""}</b>\n🎯 <b>${verdict}</b>\n• 모델 확률 <b>${(pWin * 100).toFixed(1)}%</b> (적정 ${fairOdds})${evTxt}\n• ${esc(detail)}${extra}`;
+  return `🧮 <b>[${KR_LEAGUE_META[lk].label}] ${esc(title)}${odds ? ` @ ${odds}` : ""}</b>\n🎯 <b>${verdict}</b>\n• 모델 확률 <b>${(pWin * 100).toFixed(1)}%</b> (적정 ${fairOdds})${evTxt}${stakeTxt}\n• ${esc(detail)}${extra}`;
 }
 
 module.exports = {

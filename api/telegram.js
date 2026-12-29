@@ -813,11 +813,13 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
   };
 }
 
-function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = null, preLive = null) {
+function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = null, preLive = null, bankroll = 600000) {
+  const stake = ledgerMod.calcRecommendedStake(ev.ev_pct, ev.model_prob / 100.0, ev.odds, bankroll, false);
   const lines = [
     `🧮 <b>${escHtml(ev.bet_title)}${ev.odds ? ` @ ${ev.odds}` : ""}</b>`,
     `🎯 <b>${ev.verdict}</b>` + (ev.ev_pct !== null ? ` (<b>EV ${ev.ev_pct > 0 ? "+" : ""}${ev.ev_pct}%</b>)` : ""),
     `• 모델 확률 <b>${ev.model_prob}%</b> (적정 ${ev.fair_odds})` + (ev.odds ? ` vs 손익분기 ${ev.break_even_prob}%` : ""),
+    `• 💰 권장 금액(시드 ${ledgerMod.fmtStake(stake.bankroll)}): <b>${stake.amount > 0 ? ledgerMod.fmtStake(stake.amount) : "0원 (패스)"}</b> (${stake.tier_label})`,
     `• ${escHtml(ev.model_line_text)}`,
   ];
   if (ev.odds && oddsBuckets && ev.market === "MONEYLINE" && ev.period === "FULL") {
@@ -2111,6 +2113,30 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (/^(?:\/?seed|시드|자본금|뱅크롤)\s+\d/i.test(text)) {
+      const newSeed = ledgerMod.parseStakeAmount(text);
+      if (!newSeed || newSeed < 10000) {
+        await sendMsg(token, chatId, "⚠️ 시드 금액을 다시 입력해 주세요. 예: <code>시드 60만</code> 또는 <code>시드 100만</code>");
+        return res.status(200).json({ ok: true });
+      }
+      const { ledger, pinMsgId } = await ledgerMod.loadLedger(token, chatId);
+      ledger.seed = newSeed;
+      await ledgerMod.saveLedger(token, chatId, ledger, pinMsgId);
+      const brInfo = ledgerMod.getCurrentBankroll(ledger);
+      const u2 = Math.round((brInfo.current_bankroll * 0.02) / 1000) * 1000;
+      const u5 = Math.round((brInfo.current_bankroll * 0.05) / 1000) * 1000;
+      await sendMsg(
+        token,
+        chatId,
+        `🏦 <b>기준 시드 설정 완료!</b>\n` +
+          `• 초기 시드: <b>${ledgerMod.fmtStake(newSeed)}</b> (손익 반영 현재 시드: <b>${ledgerMod.fmtStake(brInfo.current_bankroll)}</b>)\n` +
+          `• 기본 1유닛(2%): <b>${ledgerMod.fmtStake(u2)}</b> | 1경기 최대(5%): <b>${ledgerMod.fmtStake(u5)}</b>\n` +
+          `• 이제 모든 배팅 질문에 자동으로 권장 금액을 계산해 드립니다!`,
+        { inline_keyboard: [[{ text: "📒 내 가계부 보기", callback_data: "ledger:view" }]] }
+      );
+      return res.status(200).json({ ok: true });
+    }
+
     if (/^\/?(?:ledger|가계부|수익률|배팅내역|정산)$|가계부\s*보/i.test(text)) {
       await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
       const [{ ledger, pinMsgId }, nbaData, krAll] = await Promise.all([
@@ -2215,11 +2241,13 @@ module.exports = async function handler(req, res) {
         const idx = games.findIndex((g) => g.home_team === krIntent.code || g.away_team === krIntent.code);
         if (idx >= 0) {
           const g = games[idx];
-          const [oddsBuckets, preLive] = await Promise.all([
+          const [oddsBuckets, preLive, ldWrap] = await Promise.all([
             kr.loadOddsBuckets(),
             kr.fetchKrPreTipoffLiveReport(krIntent.league, g),
+            ledgerMod.loadLedger(token, chatId),
           ]);
-          const evCard = kr.evaluateKrBet(text, krIntent.league, g, oddsBuckets, preLive);
+          const curBr = ledgerMod.getCurrentBankroll(ldWrap.ledger).current_bankroll;
+          const evCard = kr.evaluateKrBet(text, krIntent.league, g, oddsBuckets, preLive, curBr);
           if (evCard) {
             await sendMsg(token, chatId, evCard, {
               inline_keyboard: [[{ text: "📊 경기 상세", callback_data: `kr:game:${krIntent.league}:${idx}` }, { text: "🔴 라이브 체크", callback_data: `kr:livegame:${krIntent.league}:${g.naver_id}` }]],
@@ -2287,11 +2315,13 @@ module.exports = async function handler(req, res) {
         const liveBox = liveBoxes[0];
         const ev = evaluateBetEV(bet, preGame, liveGame, liveBox, patterns);
         if (ev) {
-          const [oddsBuckets, preLive] = await Promise.all([
+          const [oddsBuckets, preLive, ldWrap] = await Promise.all([
             ev.odds ? kr.loadOddsBuckets() : Promise.resolve(null),
             (!liveGame || liveGame.state === "pre") ? fetchPreTipoffLiveReport(preGame, liveGame) : Promise.resolve(null),
+            ledgerMod.loadLedger(token, chatId),
           ]);
-          const card = formatBetEvCard(ev, liveGame, liveBox, preGame, oddsBuckets, preLive);
+          const curBr = ledgerMod.getCurrentBankroll(ldWrap.ledger).current_bankroll;
+          const card = formatBetEvCard(ev, liveGame, liveBox, preGame, oddsBuckets, preLive, curBr);
           const aiComment = await askGeminiAnalyst(text, data, preGame, liveGame ? [liveGame] : [], patterns, liveBox, ev, null, preLive);
           const fullText = aiComment ? `${card}\n\n🤖 <b>AI 핵심 의견</b>\n${escHtml(aiComment)}` : card;
           const pair = `${preGame.away_team}@${preGame.home_team}`;
@@ -2318,9 +2348,14 @@ module.exports = async function handler(req, res) {
         if (evResults.length >= 2) {
           const combProb = evResults.reduce((acc, x) => acc * (x.ev.model_prob / 100.0), 1.0);
           const combFairOdds = (1.0 / Math.max(combProb, 0.02)).toFixed(2);
+          const ldWrap = await ledgerMod.loadLedger(token, chatId);
+          const curBr = ledgerMod.getCurrentBankroll(ldWrap.ledger).current_bankroll;
+          const parlayMax = Math.round((curBr * 0.02) / 1000) * 1000;
+          const parlayBase = Math.round((curBr * 0.01) / 1000) * 1000;
           const lines = [
             `🧮 <b>[${evResults.length}폴 조합 정량 분석]</b>`,
-            `📊 <b>합산 추정 적중 확률: ${(combProb * 100).toFixed(1)}%</b> (적정 합산 배당 <b>${combFairOdds}</b>)\n`,
+            `📊 <b>합산 추정 적중 확률: ${(combProb * 100).toFixed(1)}%</b> (적정 합산 배당 <b>${combFairOdds}</b>)`,
+            `💰 다폴 권장 금액(시드 ${ledgerMod.fmtStake(curBr)}): <b>${ledgerMod.fmtStake(parlayBase)} ~ 최대 ${ledgerMod.fmtStake(parlayMax)}</b> (1~2%)\n`,
           ];
           evResults.forEach((r, idx) => {
             const { ev, liveGame, liveBox } = r;
