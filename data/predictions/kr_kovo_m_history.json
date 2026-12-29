@@ -47,6 +47,21 @@
       "pred_total": 47.0,
       "tier": "A"
     },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 1,
+      "h2h_avg_total": 188.5,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": 1,
+      "a_streak": 5,
+      "clash_srv_rcv_diff": -0.14,
+      "clash_blk_atk_diff": -0.12,
+      "tags": [
+        "최근 맞대결 KB손해보험 1승5패 (평균 188.5점)",
+        "대한항공 5연승"
+      ]
+    },
     "team_stats": {
       "home": {
         "atk": 49.9,

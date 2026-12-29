@@ -14,6 +14,7 @@ from scipy.stats import norm
 from sklearn.metrics import accuracy_score, mean_absolute_error
 
 from config.settings import DOCS_DIR, MODELS_DIR, PREDICTIONS_DIR, RAW_DIR
+from src.features.advanced import compute_league_odds_buckets, save_odds_buckets_entry
 from src.kr.teams import (
     KR_LEAGUES,
     NAVER_HEADERS,
@@ -170,12 +171,17 @@ def fetch_kr_volleyball_history(league_key: str, seasons_back: int = 3) -> pd.Da
 @dataclass
 class VballTeamState:
     games: deque[dict[str, float]] = field(default_factory=lambda: deque(maxlen=25))
+    home_games: deque[dict[str, float]] = field(default_factory=lambda: deque(maxlen=12))
+    away_games: deque[dict[str, float]] = field(default_factory=lambda: deque(maxlen=12))
     dates: deque[pd.Timestamp] = field(default_factory=lambda: deque(maxlen=10))
+    h2h_vs: dict[str, deque[dict[str, float]]] = field(default_factory=dict)
+    streak: int = 0
 
-    def _mean(self, key: str, prior: float, w: int) -> float:
-        if not self.games:
+    def _mean(self, key: str, prior: float, w: int, src: deque[dict[str, float]] | None = None) -> float:
+        q = src if src is not None else self.games
+        if not q:
             return prior
-        rec = list(self.games)[-w:]
+        rec = list(q)[-w:]
         n = len(rec)
         pw = max(0.0, min(3.0, (w - n) * 0.4))
         return float((sum(r[key] for r in rec) + pw * prior) / (n + pw))
@@ -185,11 +191,35 @@ class VballTeamState:
             return 4.0
         return float(min(7, max(0, int((dt - self.dates[-1]).days))))
 
-    def snap(self, dt: pd.Timestamp, is_women: bool) -> dict[str, float]:
+    def games_in_7d(self, dt: pd.Timestamp) -> float:
+        return float(sum(1 for d in self.dates if 0 < (dt - d).days <= 7))
+
+    def h2h_snap(self, opp: str) -> dict[str, float]:
+        dq = self.h2h_vs.get(opp)
+        if not dq:
+            return {"h2h_n": 0.0, "h2h_win_rate": 0.5, "h2h_set_mgn": 0.0, "h2h_pts_delta": 0.0}
+        n = len(dq)
+        pw = 3.0
+        return {
+            "h2h_n": float(n),
+            "h2h_win_rate": float((sum(g["win"] for g in dq) + pw * 0.5) / (n + pw)),
+            "h2h_set_mgn": float(sum(g["set_mgn"] for g in dq) / (n + pw)),
+            "h2h_pts_delta": float(sum(g["pts_delta"] for g in dq) / (n + pw)),
+        }
+
+    def snap(self, dt: pd.Timestamp, is_women: bool, is_home: bool = True) -> dict[str, float]:
         atk_p = 38.5 if is_women else 50.5
         blk_p = 2.2 if is_women else 2.5
         srv_p = 1.1 if is_women else 1.5
         err_p = 4.8 if is_women else 6.8
+        vsrc = self.home_games if is_home else self.away_games
+        prev_5set = 1.0 if (self.games and self.games[-1]["tot_sets"] >= 5.0) else 0.0
+        recent3 = list(self.games)[-3:]
+        five_set_l3 = float(sum(1 for g in recent3 if g["tot_sets"] >= 5.0))
+        rest_d = self.rest(dt)
+        five_set_fatigue = prev_5set * (1.5 if rest_d <= 3.0 else (0.7 if rest_d <= 4.0 else 0.2))
+        rec10 = list(self.games)[-10:]
+        pt_std = float(np.std([g["pt_mgn_set"] * g["tot_sets"] for g in rec10])) if len(rec10) >= 4 else 11.0
         return {
             "atk_5": self._mean("atk", atk_p, 5), "atk_12": self._mean("atk", atk_p, 12),
             "opp_atk_12": self._mean("opp_atk", atk_p, 12),
@@ -198,17 +228,47 @@ class VballTeamState:
             "err_12": self._mean("err", err_p, 12),
             "pt_mgn_set_5": self._mean("pt_mgn_set", 0.0, 5), "pt_mgn_set_12": self._mean("pt_mgn_set", 0.0, 12),
             "set_win_12": self._mean("set_win", 0.5, 12), "win_12": self._mean("win", 0.5, 12),
+            "venue_win_10": self._mean("win", 0.5, 10, src=vsrc),
+            "venue_set_win_10": self._mean("set_win", 0.5, 10, src=vsrc),
             "tot_pts_12": self._mean("tot_pts", 178.0, 12), "tot_sets_12": self._mean("tot_sets", 3.85, 12),
             "s1_win_12": self._mean("s1_win", 0.5, 12), "s1_tot_12": self._mean("s1_tot", 45.5, 12),
-            "rest_days": self.rest(dt),
+            "rest_days": rest_d,
+            "games_last_7d": self.games_in_7d(dt),
+            "prev_was_5set": prev_5set,
+            "five_set_l3": five_set_l3,
+            "five_set_fatigue": five_set_fatigue,
+            "streak_signed": float(max(-5, min(5, self.streak))),
+            "pt_mgn_std": pt_std,
         }
 
-    def record(self, dt: pd.Timestamp, rec: dict[str, float]) -> None:
+    def record(self, dt: pd.Timestamp, rec: dict[str, float], is_home: bool = True, opp: str = "") -> None:
         self.games.append(rec)
+        if is_home:
+            self.home_games.append(rec)
+        else:
+            self.away_games.append(rec)
         self.dates.append(dt)
+        w = rec.get("win", 0.5)
+        if w >= 0.5:
+            self.streak = self.streak + 1 if self.streak > 0 else 1
+        else:
+            self.streak = self.streak - 1 if self.streak < 0 else -1
+        if opp:
+            dq = self.h2h_vs.setdefault(opp, deque(maxlen=8))
+            dq.append({
+                "win": float(w),
+                "set_mgn": float(rec.get("set_mgn", 0.0)),
+                "pts_delta": float(rec["tot_pts"] - 178.0),
+            })
 
 
-def _vball_matchup_row(hs: dict[str, float], as_: dict[str, float], h_elo: float, a_elo: float) -> dict[str, float]:
+def _vball_matchup_row(
+    hs: dict[str, float],
+    as_: dict[str, float],
+    h_elo: float,
+    a_elo: float,
+    h2h: dict[str, float] | None = None,
+) -> dict[str, float]:
     elo_diff = (h_elo + 35.0) - a_elo
     elo_prob = 1.0 / (1.0 + 10.0 ** (-elo_diff / 400.0))
     row: dict[str, float] = {"elo_home": h_elo, "elo_away": a_elo, "elo_diff": elo_diff, "elo_win_prob": elo_prob}
@@ -223,7 +283,26 @@ def _vball_matchup_row(hs: dict[str, float], as_: dict[str, float], h_elo: float
     row["diff_err_12"] = hs["err_12"] - as_["err_12"]
     row["diff_pt_mgn_12"] = hs["pt_mgn_set_12"] - as_["pt_mgn_set_12"]
     row["diff_set_win_12"] = hs["set_win_12"] - as_["set_win_12"]
+    row["diff_venue_win_10"] = hs["venue_win_10"] - as_["venue_win_10"]
     row["diff_rest"] = hs["rest_days"] - as_["rest_days"]
+    row["diff_five_set_fatigue"] = hs["five_set_fatigue"] - as_["five_set_fatigue"]
+    row["diff_streak"] = hs["streak_signed"] - as_["streak_signed"]
+
+    # Volleyball Style-Clash Interactions (Serve vs Opp Receive weakness, Block vs Opp Attack)
+    row["clash_srv_rcv_diff"] = (
+        hs["srv_12"] * (100.0 - as_["rcv_12"]) / 100.0
+        - as_["srv_12"] * (100.0 - hs["rcv_12"]) / 100.0
+    )
+    row["clash_blk_atk_diff"] = (
+        hs["blk_12"] * (100.0 - as_["atk_12"]) / 100.0
+        - as_["blk_12"] * (100.0 - hs["atk_12"]) / 100.0
+    )
+
+    h2 = h2h or {"h2h_win_rate": 0.5, "h2h_set_mgn": 0.0, "h2h_pts_delta": 0.0}
+    row["h2h_home_win_rate"] = h2["h2h_win_rate"]
+    row["h2h_set_mgn"] = h2["h2h_set_mgn"]
+    row["h2h_pts_delta"] = h2["h2h_pts_delta"]
+
     row["abs_elo_diff"] = abs(elo_diff)  # Closer Elo -> more 4~5 sets -> higher total points!
     row["avg_tot_pts_12"] = 0.5 * (hs["tot_pts_12"] + as_["tot_pts_12"])
     row["avg_tot_sets_12"] = 0.5 * (hs["tot_sets_12"] + as_["tot_sets_12"])
@@ -255,7 +334,11 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
         as_ = states.setdefault(a, VballTeamState())
         h_elo, a_elo = ratings.get(h, 1500.0), ratings.get(a, 1500.0)
 
-        rows.append(_vball_matchup_row(hs.snap(dt, is_women), as_.snap(dt, is_women), h_elo, a_elo))
+        rows.append(_vball_matchup_row(
+            hs.snap(dt, is_women, is_home=True),
+            as_.snap(dt, is_women, is_home=False),
+            h_elo, a_elo, h2h=hs.h2h_snap(a),
+        ))
 
         # Update Elo (3-0 sweep gets higher weight than 3-2)
         h_win = 1.0 if r.HOME_SETS > r.AWAY_SETS else 0.0
@@ -269,27 +352,38 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
         ts = float(r.TOTAL_SETS)
         pt_mgn_s = (float(r.HOME_PTS) - float(r.AWAY_PTS)) / ts
         s1_h, s1_a = float(r.H_S1), float(r.A_S1)
+        set_mgn_h = float(r.HOME_SETS) - float(r.AWAY_SETS)
         hs.record(dt, {
             "atk": float(r.H_ATK_RATE), "opp_atk": float(r.A_ATK_RATE),
             "blk": float(r.H_BLK_SET), "srv": float(r.H_SRV_SET),
             "rcv": float(r.H_RCV_RATE), "dig": float(r.H_DIG_RATE), "err": float(r.H_ERR_SET),
             "pt_mgn_set": pt_mgn_s, "set_win": float(r.HOME_SETS) / ts, "win": h_win,
-            "tot_pts": float(r.TOTAL_PTS), "tot_sets": ts,
+            "set_mgn": set_mgn_h, "tot_pts": float(r.TOTAL_PTS), "tot_sets": ts,
             "s1_win": 1.0 if s1_h > s1_a else 0.0, "s1_tot": s1_h + s1_a,
-        })
+        }, is_home=True, opp=a)
         as_.record(dt, {
             "atk": float(r.A_ATK_RATE), "opp_atk": float(r.H_ATK_RATE),
             "blk": float(r.A_BLK_SET), "srv": float(r.A_SRV_SET),
             "rcv": float(r.A_RCV_RATE), "dig": float(r.A_DIG_RATE), "err": float(r.A_ERR_SET),
             "pt_mgn_set": -pt_mgn_s, "set_win": float(r.AWAY_SETS) / ts, "win": 1.0 - h_win,
-            "tot_pts": float(r.TOTAL_PTS), "tot_sets": ts,
+            "set_mgn": -set_mgn_h, "tot_pts": float(r.TOTAL_PTS), "tot_sets": ts,
             "s1_win": 1.0 if s1_a > s1_h else 0.0, "s1_tot": s1_h + s1_a,
-        })
+        }, is_home=False, opp=h)
 
     X_df = pd.DataFrame(rows)
-    fcols = list(X_df.columns)
+    # Keep ML input lean (prevent overfitting on ~300G V-League) while keeping all rich signals for display
+    drop_noisy = {
+        "h_venue_win_10", "a_venue_win_10", "h_venue_set_win_10", "a_venue_set_win_10",
+        "diff_venue_win_10", "h_games_last_7d", "a_games_last_7d",
+        "h_prev_was_5set", "a_prev_was_5set", "h_five_set_l3", "a_five_set_l3",
+        "h_five_set_fatigue", "a_five_set_fatigue", "diff_five_set_fatigue",
+        "h_streak_signed", "a_streak_signed", "diff_streak", "h_pt_mgn_std", "a_pt_mgn_std",
+        "clash_srv_rcv_diff", "clash_blk_atk_diff",
+        "h2h_home_win_rate", "h2h_set_mgn", "h2h_pts_delta",
+    }
+    fcols = [c for c in X_df.columns if c not in drop_noisy]
     skip = 25 if len(df_raw) > 100 else 0
-    X_all = X_df.iloc[skip:].reset_index(drop=True)
+    X_all = X_df[fcols].iloc[skip:].reset_index(drop=True)
     sub = df_raw.iloc[skip:].reset_index(drop=True)
 
     y_win = (sub["HOME_SETS"] > sub["AWAY_SETS"]).to_numpy(int)
@@ -356,6 +450,19 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
     s1w_p = BlendClassifier(w_linear=0.95, w_tree=0.05).fit(X_all, y_s1_win, sample_weight=w_all)
     s1t_p = BlendRegressor(alpha=1200.0, w_linear=0.95, w_tree=0.05).fit(X_all, y_s1_tot, sample_weight=w_all)
 
+    # Save strictly out-of-sample empirical odds-bucket calibration for V-League M/W
+    try:
+        vb_bk = compute_league_odds_buckets(
+            probs_home=X_all["elo_win_prob"].to_numpy(dtype=float),
+            home_wins=y_win,
+            margins_home=y_pt_mgn,
+            totals=y_tot_pts,
+            league_label=KR_LEAGUES[league_key]["label"],
+        )
+        save_odds_buckets_entry(league_key, vb_bk)
+    except Exception as exc:
+        print(f"[WARN] Could not save {league_key} odds buckets: {exc}")
+
     # Conditional set empirical stats (1st set winner -> match win % & 2nd set bounceback %)
     s1_h_won = df_raw["H_S1"] > df_raw["A_S1"]
     s1_winner_match_pct = round(float(np.mean((s1_h_won & (df_raw["HOME_SETS"] > df_raw["AWAY_SETS"])) | (~s1_h_won & (df_raw["AWAY_SETS"] > df_raw["HOME_SETS"])))) * 100.0, 1)
@@ -396,9 +503,12 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
     for g in upcoming:
         h, a = g["home_team"], g["away_team"]
         dt = pd.Timestamp(slate_date)
-        hs = states.get(h, VballTeamState()).snap(dt, is_women)
-        as_ = states.get(a, VballTeamState()).snap(dt, is_women)
-        row = _vball_matchup_row(hs, as_, ratings.get(h, 1500.0), ratings.get(a, 1500.0))
+        h_st_obj = states.get(h, VballTeamState())
+        a_st_obj = states.get(a, VballTeamState())
+        hs = h_st_obj.snap(dt, is_women, is_home=True)
+        as_ = a_st_obj.snap(dt, is_women, is_home=False)
+        h2h_inf = h_st_obj.h2h_snap(a)
+        row = _vball_matchup_row(hs, as_, ratings.get(h, 1500.0), ratings.get(a, 1500.0), h2h=h2h_inf)
         X = pd.DataFrame([[row[c] for c in fcols]], columns=fcols)
 
         p_home = float(np.clip(0.55 * float(win_p.predict_proba(X)[0, 1]) + 0.45 * row["elo_win_prob"], 0.08, 0.92))
@@ -421,6 +531,36 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
 
         s1_pick = h if p_s1_h >= 0.5 else a
         s1_prob = p_s1_h if p_s1_h >= 0.5 else 1.0 - p_s1_h
+
+        # Empirical H2H & Volleyball Pro Signal Tags (5-set fatigue, Serve-Receive clash, Streaks)
+        h2h_sub = df_raw[
+            ((df_raw["HOME_TEAM"] == h) & (df_raw["AWAY_TEAM"] == a))
+            | ((df_raw["HOME_TEAM"] == a) & (df_raw["AWAY_TEAM"] == h))
+        ].tail(6)
+        h2h_hw = sum(
+            1 for r in h2h_sub.itertuples(index=False)
+            if (str(r.HOME_TEAM) == h and r.HOME_SETS > r.AWAY_SETS)
+            or (str(r.AWAY_TEAM) == h and r.AWAY_SETS > r.HOME_SETS)
+        )
+        h2h_n = int(len(h2h_sub))
+        h2h_avg_tot = round(float(h2h_sub["TOTAL_PTS"].mean()), 1) if h2h_n else None
+
+        vb_tags: list[str] = []
+        if hs["prev_was_5set"] >= 1.0 and hs["rest_days"] <= 4.0:
+            vb_tags.append(f"{g['home_ko']} 직전 5세트 혈투 피로(휴식 {int(hs['rest_days'])}일)")
+        if as_["prev_was_5set"] >= 1.0 and as_["rest_days"] <= 4.0:
+            vb_tags.append(f"{g['away_ko']} 직전 5세트 혈투 피로(휴식 {int(as_['rest_days'])}일)")
+        if h2h_n >= 3:
+            vb_tags.append(f"최근 맞대결 {g['home_ko']} {h2h_hw}승{h2h_n - h2h_hw}패 (평균 {h2h_avg_tot}점)")
+        if abs(row["clash_srv_rcv_diff"]) >= 0.25:
+            tm_sr = g["home_ko"] if row["clash_srv_rcv_diff"] > 0 else g["away_ko"]
+            vb_tags.append(f"서브-리시브 상성 {tm_sr} 우세")
+        h_str = int(hs["streak_signed"])
+        a_str = int(as_["streak_signed"])
+        if abs(h_str) >= 3:
+            vb_tags.append(f"{g['home_ko']} {abs(h_str)}{'연승' if h_str > 0 else '연패'}")
+        if abs(a_str) >= 3:
+            vb_tags.append(f"{g['away_ko']} {abs(a_str)}{'연승' if a_str > 0 else '연패'}")
 
         preds.append({
             "league": league_key.upper(),
@@ -452,6 +592,18 @@ def run_kr_volleyball_league(league_key: str) -> dict[str, Any]:
                 "pick_team": s1_pick, "pick_ko": kr_team_ko(league_key, s1_pick),
                 "pick_prob": round(s1_prob, 4), "pred_total": round(pred_s1_t, 1),
                 "tier": "A" if s1_prob >= 0.64 else ("B" if s1_prob >= 0.57 else "C"),
+            },
+            "signals": {
+                "h2h_n": h2h_n,
+                "h2h_home_wins": h2h_hw,
+                "h2h_avg_total": h2h_avg_tot,
+                "h_prev_5set": bool(hs["prev_was_5set"] >= 1.0),
+                "a_prev_5set": bool(as_["prev_was_5set"] >= 1.0),
+                "h_streak": h_str,
+                "a_streak": a_str,
+                "clash_srv_rcv_diff": round(row["clash_srv_rcv_diff"], 2),
+                "clash_blk_atk_diff": round(row["clash_blk_atk_diff"], 2),
+                "tags": vb_tags,
             },
             "team_stats": {
                 "home": {"atk": round(hs["atk_12"], 1), "blk": round(hs["blk_12"], 2), "srv": round(hs["srv_12"], 2), "rcv": round(hs["rcv_12"], 1), "err": round(hs["err_12"], 1), "rest": int(hs["rest_days"])},

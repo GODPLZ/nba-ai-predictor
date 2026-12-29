@@ -47,6 +47,20 @@
       "pred_total": 45.7,
       "tier": "A"
     },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 6,
+      "h2h_avg_total": 172.3,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": 1,
+      "a_streak": 1,
+      "clash_srv_rcv_diff": 0.23,
+      "clash_blk_atk_diff": 0.57,
+      "tags": [
+        "최근 맞대결 GS칼텍스 6승0패 (평균 172.3점)"
+      ]
+    },
     "team_stats": {
       "home": {
         "atk": 43.8,

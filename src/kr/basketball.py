@@ -12,6 +12,7 @@ from scipy.stats import norm
 from sklearn.metrics import accuracy_score, mean_absolute_error
 
 from config.settings import DOCS_DIR, MODELS_DIR, PREDICTIONS_DIR, RAW_DIR
+from src.features.advanced import compute_league_odds_buckets, save_odds_buckets_entry
 from src.features.engineer import build_feature_dataset, build_live_feature_row
 from src.kr.teams import (
     KR_LEAGUES,
@@ -276,7 +277,7 @@ def run_kr_basketball_league(league_key: str) -> dict[str, Any]:
     if len(df) > 100:
         df = df.iloc[30:].reset_index(drop=True)
 
-    # Compact high-signal feature set to avoid small-sample overfitting (WKBL has ~250-350g, KBL ~700g)
+    # Compact high-signal feature set to avoid small-sample overfitting (WKBL has ~120g, KBL ~670g)
     core_cols = [
         c for c in feat_cols
         if any(k in c for k in (
@@ -330,6 +331,19 @@ def run_kr_basketball_league(league_key: str) -> dict[str, Any]:
     win_prod = BlendClassifier(w_linear=0.95, w_tree=0.05).fit(X_all, y_win, sample_weight=w_all)
     mgn_prod = BlendRegressor(alpha=1200.0, w_linear=0.95, w_tree=0.05).fit(X_all, y_mgn, sample_weight=w_all)
     tot_prod = BlendRegressor(alpha=1600.0, w_linear=0.95, w_tree=0.05).fit(X_all, y_tot, sample_weight=w_all)
+
+    # Save strictly out-of-sample empirical odds-bucket calibration for KBL/WKBL
+    try:
+        bk = compute_league_odds_buckets(
+            probs_home=df["elo_win_prob"].to_numpy(dtype=float),
+            home_wins=y_win,
+            margins_home=y_mgn,
+            totals=y_tot,
+            league_label=KR_LEAGUES[league_key]["label"],
+        )
+        save_odds_buckets_entry(league_key, bk)
+    except Exception as exc:
+        print(f"[WARN] Could not save {league_key} odds buckets: {exc}")
 
     # Quarter patterns & team profiles
     _build_quarter_patterns(league_key, df_raw)
@@ -434,6 +448,52 @@ def run_kr_basketball_league(league_key: str) -> dict[str, Any]:
                 out.append({"date": str(r.GAME_DATE)[:10], "opp": kr_team_ko(league_key, opp), "wl": "W" if pf > pa else "L", "score": f"{pf}-{pa}"})
             return list(reversed(out))
 
+        # Empirical H2H & Naver Preview (teamVsTeam + top player) + Pro Signal Tags
+        h2h_sub = df_raw[
+            ((df_raw["TEAM_ABBREVIATION_HOME"] == h) & (df_raw["TEAM_ABBREVIATION_AWAY"] == a))
+            | ((df_raw["TEAM_ABBREVIATION_HOME"] == a) & (df_raw["TEAM_ABBREVIATION_AWAY"] == h))
+        ].tail(6)
+        h2h_hw = sum(
+            1 for r in h2h_sub.itertuples(index=False)
+            if (str(r.TEAM_ABBREVIATION_HOME) == h and r.PTS_HOME > r.PTS_AWAY)
+            or (str(r.TEAM_ABBREVIATION_AWAY) == h and r.PTS_AWAY > r.PTS_HOME)
+        )
+        h2h_n = int(len(h2h_sub))
+        h2h_avg_tot = round(float((h2h_sub["PTS_HOME"] + h2h_sub["PTS_AWAY"]).mean()), 1) if h2h_n else None
+
+        naver_h2h: dict[str, Any] = {}
+        try:
+            rp = requests.get(f"{NAVER_SCHED_URL}/{g['naver_id']}/preview", headers=NAVER_HEADERS, timeout=8)
+            if rp.status_code == 200:
+                pv = rp.json().get("result", {}).get("previewData") or {}
+                tvt = pv.get("teamVsTeam") or {}
+                if tvt.get("home") and tvt.get("away"):
+                    naver_h2h = {
+                        "home_avg": tvt["home"].get("vsScoreAvg"),
+                        "away_avg": tvt["away"].get("vsScoreAvg"),
+                        "home_fg_pct": tvt["home"].get("vsFieldGoalsPct"),
+                        "away_fg_pct": tvt["away"].get("vsFieldGoalsPct"),
+                    }
+        except Exception:
+            pass
+
+        sig_tags: list[str] = []
+        if feat["h_is_b2b"] >= 1.0:
+            sig_tags.append(f"{g['home_ko']} 백투백 피로")
+        if feat["a_is_b2b"] >= 1.0:
+            sig_tags.append(f"{g['away_ko']} 백투백 피로")
+        if h2h_n >= 3:
+            sig_tags.append(f"최근 맞대결 {g['home_ko']} {h2h_hw}승{h2h_n - h2h_hw}패 (평균 {h2h_avg_tot}점)")
+        h_str = int(feat.get("h_streak_signed", 0))
+        a_str = int(feat.get("a_streak_signed", 0))
+        if abs(h_str) >= 3:
+            sig_tags.append(f"{g['home_ko']} {abs(h_str)}{'연승' if h_str > 0 else '연패'}")
+        if abs(a_str) >= 3:
+            sig_tags.append(f"{g['away_ko']} {abs(a_str)}{'연승' if a_str > 0 else '연패'}")
+        if abs(feat.get("clash_orb_diff", 0.0)) >= 0.06:
+            tm_orb = g["home_ko"] if feat["clash_orb_diff"] > 0 else g["away_ko"]
+            sig_tags.append(f"공격리바운드 상성 {tm_orb} 우세")
+
         preds.append({
             "league": league_key.upper(),
             "sport": "basketball",
@@ -451,6 +511,17 @@ def run_kr_basketball_league(league_key: str) -> dict[str, Any]:
             },
             "spread": {"fair_home_spread": round(-pred_mgn * 2) / 2, "pred_home_margin": round(pred_mgn, 1), "sigma": round(m_sigma, 2)},
             "total": {"pred_total": round(pred_tot, 1), "sigma": round(t_sigma, 2)},
+            "signals": {
+                "h2h_n": h2h_n,
+                "h2h_home_wins": h2h_hw,
+                "h2h_avg_total": h2h_avg_tot,
+                "h_streak": h_str,
+                "a_streak": a_str,
+                "h_margin_std": round(feat.get("h_margin_std_10", 10.0), 1),
+                "a_margin_std": round(feat.get("a_margin_std_10", 10.0), 1),
+                "naver_h2h": naver_h2h,
+                "tags": sig_tags,
+            },
             "context": {
                 "home_rest_days": int(feat["h_rest_days"]), "away_rest_days": int(feat["a_rest_days"]),
                 "home_b2b": bool(feat["h_is_b2b"] >= 1.0), "away_b2b": bool(feat["a_is_b2b"] >= 1.0),

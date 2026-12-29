@@ -705,6 +705,8 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
     bet_title: betTitle,
     pick_ko: pickKo,
     opp_ko: oppKo,
+    is_home_pick: isHomePick,
+    market: bet.market,
     period: bet.period,
     period_label: bet.period_label,
     odds: bet.odds,
@@ -719,13 +721,23 @@ function evaluateBetEV(bet, preGame, liveGame, liveBox, patterns) {
   };
 }
 
-function formatBetEvCard(ev, liveGame, liveBox) {
+function formatBetEvCard(ev, liveGame, liveBox, preGame = null, oddsBuckets = null) {
   const lines = [
     `🧮 <b>${escHtml(ev.bet_title)}${ev.odds ? ` @ ${ev.odds}` : ""}</b>`,
     `🎯 <b>${ev.verdict}</b>` + (ev.ev_pct !== null ? ` (<b>EV ${ev.ev_pct > 0 ? "+" : ""}${ev.ev_pct}%</b>)` : ""),
     `• 모델 확률 <b>${ev.model_prob}%</b> (적정 ${ev.fair_odds})` + (ev.odds ? ` vs 손익분기 ${ev.break_even_prob}%` : ""),
     `• ${escHtml(ev.model_line_text)}`,
   ];
+  if (ev.odds && oddsBuckets && ev.market === "MONEYLINE" && ev.period === "FULL") {
+    const bk = kr.lookupOddsBucket(oddsBuckets, "nba", !!ev.is_home_pick, ev.odds, false);
+    if (bk) {
+      const bSign = bk.bias_pp > 0 ? `+${bk.bias_pp}` : `${bk.bias_pp}`;
+      lines.push(`• 📊 NBA 배당구간(${bk.side_ko} ${bk.bucket}, ${bk.n}G): 실측 <b>${(bk.actual_win_rate * 100).toFixed(1)}%</b> (기대대비 ${bSign}%p · ${bk.tag})`);
+    }
+  }
+  if (preGame?.market_signals?.tags?.length) {
+    lines.push(`• ⚡ 시장/프로 시그널: ${escHtml(preGame.market_signals.tags.slice(0, 2).join(" | "))}`);
+  }
   if (liveGame && liveGame.state === "in") {
     const boxLine = liveBox
       ? ` | 페이스 ${liveBox.live_pace}, eFG ${liveBox.away.efg_pct}%/${liveBox.home.efg_pct}%`
@@ -749,9 +761,12 @@ function buildMainMenuKeyboard() {
       ],
       [
         { text: "🏀 NBA 오늘 경기", callback_data: "menu:today" },
-        { text: "📊 NBA 누적 적중률", callback_data: "menu:stats" },
+        { text: "📊 배당구간 실측", callback_data: "odds:nba" },
       ],
-      [{ text: "📱 모바일 웹 대시보드 (NBA·국내)", url: dashUrl }],
+      [
+        { text: "📈 NBA 누적 적중률", callback_data: "menu:stats" },
+        { text: "📱 웹 대시보드", url: dashUrl },
+      ],
     ],
   };
 }
@@ -1416,6 +1431,28 @@ function formatGameDetail(g, idx) {
       : `• 언오버: 예상 총점 ${tot.pred_total}`,
   ];
   if (q) lines.push(`\n⏱️ <b>쿼터 요약</b>: 1Q <b>${q.q1.pick_ko}</b> (${q.q1.away}-${q.q1.home}) | 전반(1H) <b>${q.first_half.pick_ko}</b> (${q.first_half.away}-${q.first_half.home}, 총 ${q.first_half.total})`);
+  const ms = g.market_signals;
+  if (ms) {
+    const msLines = [];
+    if (ms.open_spread_home != null && ms.close_spread_home != null) {
+      const sm = ms.spread_move ? ` (${fmtSign(ms.spread_move)})` : "";
+      const tm = (ms.open_total != null && ms.close_total != null)
+        ? ` | 총점 ${ms.open_total}→${ms.close_total}${ms.total_move ? `(${fmtSign(ms.total_move)})` : ""}`
+        : "";
+      msLines.push(`• 배당무빙: 핸디 ${fmtSign(ms.open_spread_home)}→${fmtSign(ms.close_spread_home)}${sm}${tm}`);
+    }
+    if (ms.pinnacle_home_prob != null && ms.soft_home_prob != null) {
+      const shDiff = ms.sharp_prob_diff_pp != null ? ` (차이 ${fmtSign(ms.sharp_prob_diff_pp)}%p)` : "";
+      msLines.push(`• 피나클 샤프 vs 소프트: 홈 ${(ms.pinnacle_home_prob * 100).toFixed(1)}% vs ${(ms.soft_home_prob * 100).toFixed(1)}%${shDiff}`);
+    }
+    const metaParts = [];
+    if (ms.ats_away || ms.ats_home) metaParts.push(`ATS ${g.away_ko} ${ms.ats_away || "-"} · ${g.home_ko} ${ms.ats_home || "-"}`);
+    if (ms.referees?.length) metaParts.push(`심판 ${ms.referees.slice(0, 2).join("·")}${ms.ref_ou_lean && ms.ref_ou_lean !== "NEUTRAL" ? `(${ms.ref_ou_lean})` : ""}`);
+    if (ms.a_eastbound_jetlag >= 2) metaParts.push(`${g.away_ko} 서→동 시차+${ms.a_eastbound_jetlag}h`);
+    if (metaParts.length) msLines.push(`• ${metaParts.join(" | ")}`);
+    if (ms.tags?.length) msLines.push(`• 🔥 <b>${escHtml(ms.tags.slice(0, 2).join(" · "))}</b>`);
+    if (msLines.length) lines.push(`\n⚡ <b>시장·프로 시그널</b>\n` + msLines.join("\n"));
+  }
   if (ds?.reasons?.length) lines.push(`\n💡 <b>핵심 근거</b>\n` + ds.reasons.map((r) => `• ${escHtml(r)}`).join("\n"));
   if (ds?.team_compare) {
     const a = ds.team_compare.away, h = ds.team_compare.home;
@@ -1611,6 +1648,15 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
         moneyline: { pick: g.moneyline?.pick_ko, prob: `${((g.moneyline?.pick_prob || 0.5) * 100).toFixed(1)}%`, tier: g.moneyline?.tier },
         spread: g.spread,
         total: g.total,
+        market_signals: g.market_signals ? {
+          spread_move: g.market_signals.spread_move,
+          total_move: g.market_signals.total_move,
+          sharp_prob_diff_pp: g.market_signals.sharp_prob_diff_pp,
+          ats_home: g.market_signals.ats_home,
+          ats_away: g.market_signals.ats_away,
+          ref_ou_lean: g.market_signals.ref_ou_lean,
+          tags: g.market_signals.tags,
+        } : null,
         quarters: g.quarters ? { q1: g.quarters.q1, q2: g.quarters.q2, first_half: g.quarters.first_half } : null,
       });
     }
@@ -1761,6 +1807,14 @@ module.exports = async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
+      if (cbData.startsWith("odds:")) {
+        const lk = cbData.split(":")[1] || "nba";
+        const buckets = await kr.loadOddsBuckets();
+        const out = kr.formatOddsBucketTable(buckets, lk);
+        await sendMsg(token, chatId, out.text, out.markup);
+        return res.status(200).json({ ok: true });
+      }
+
       if (cbData.startsWith("live:") || cbData.startsWith("liveai:") || cbData.startsWith("livedetail:")) {
         const isAi = cbData.startsWith("liveai:");
         const isDetail = cbData.startsWith("livedetail:");
@@ -1881,6 +1935,14 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (/^\/?odds$|배당\s*통계|배당\s*구간|배당\s*승률|배당별|거품\s*구간/i.test(text)) {
+      const buckets = await kr.loadOddsBuckets();
+      const targetLk = /여배|wkovo/.test(low) ? "kovo_w" : /남배|배구|kovo/.test(low) ? "kovo_m" : /wkbl|여농/.test(low) ? "wkbl" : /kbl|남농|국내/.test(low) ? "kbl" : "nba";
+      const out = kr.formatOddsBucketTable(buckets, targetLk);
+      await sendMsg(token, chatId, out.text, out.markup);
+      return res.status(200).json({ ok: true });
+    }
+
     // 1.5) Korean 4-League Text Intent Router (KBL, WKBL, V-League Men/Women — isolated from NBA!)
     const krIntent = kr.detectKrIntent(text);
     if (krIntent) {
@@ -1927,7 +1989,8 @@ module.exports = async function handler(req, res) {
         const idx = games.findIndex((g) => g.home_team === krIntent.code || g.away_team === krIntent.code);
         if (idx >= 0) {
           const g = games[idx];
-          const evCard = kr.evaluateKrBet(text, krIntent.league, g);
+          const oddsBuckets = await kr.loadOddsBuckets();
+          const evCard = kr.evaluateKrBet(text, krIntent.league, g, oddsBuckets);
           if (evCard) {
             await sendMsg(token, chatId, evCard, {
               inline_keyboard: [[{ text: "📊 경기 상세", callback_data: `kr:game:${krIntent.league}:${idx}` }, { text: "🔴 라이브 체크", callback_data: `kr:livegame:${krIntent.league}:${g.naver_id}` }]],
@@ -1995,7 +2058,8 @@ module.exports = async function handler(req, res) {
         const liveBox = liveBoxes[0];
         const ev = evaluateBetEV(bet, preGame, liveGame, liveBox, patterns);
         if (ev) {
-          const card = formatBetEvCard(ev, liveGame, liveBox);
+          const oddsBuckets = ev.odds ? await kr.loadOddsBuckets() : null;
+          const card = formatBetEvCard(ev, liveGame, liveBox, preGame, oddsBuckets);
           const aiComment = await askGeminiAnalyst(text, data, preGame, liveGame ? [liveGame] : [], patterns, liveBox, ev);
           const fullText = aiComment ? `${card}\n\n🤖 <b>AI 핵심 의견</b>\n${escHtml(aiComment)}` : card;
           const pair = `${preGame.away_team}@${preGame.home_team}`;

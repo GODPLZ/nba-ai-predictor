@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from config.settings import ROLLING_WINDOWS
+from src.features.advanced import arena_travel_features
 from src.features.elo import compute_elo_history, elo_snapshot_features
 
 # League baseline priors for early-season / cold-start smoothing
@@ -42,6 +43,9 @@ class TeamHistoryState:
     home_games: deque[dict[str, Any]] = field(default_factory=lambda: deque(maxlen=15))
     away_games: deque[dict[str, Any]] = field(default_factory=lambda: deque(maxlen=15))
     dates: deque[pd.Timestamp] = field(default_factory=lambda: deque(maxlen=15))
+    h2h_vs: dict[str, deque[dict[str, float]]] = field(default_factory=dict)
+    last_city: str | None = None
+    streak: int = 0
     season_games: int = 0
     current_season: str = ""
 
@@ -117,9 +121,43 @@ class TeamHistoryState:
         # Rest & schedule density
         feats.update(self.rest_features(game_date))
         feats["season_games"] = float(self.season_games)
+
+        # Volatility (consistency vs boom-or-bust) & Momentum / Streak
+        recent10 = list(self.games)[-10:]
+        if len(recent10) >= 4:
+            feats["margin_std_10"] = float(np.std([g["margin"] for g in recent10]))
+            feats["total_std_10"] = float(np.std([g["pts_for"] + g["pts_against"] for g in recent10]))
+        else:
+            feats["margin_std_10"] = 11.5
+            feats["total_std_10"] = 16.0
+        feats["momentum_netrtg"] = feats["netrtg_5"] - feats["netrtg_20"]
+        feats["streak_signed"] = float(max(-5, min(5, self.streak)))
         return feats
 
-    def record_game(self, game_date: pd.Timestamp, is_home: bool, stats: dict[str, float]) -> None:
+    def h2h_snapshot(self, opp_team: str) -> dict[str, float]:
+        dq = self.h2h_vs.get(opp_team)
+        if not dq:
+            return {"h2h_n": 0.0, "h2h_win_rate": 0.5, "h2h_margin": 0.0, "h2h_total_delta": 0.0}
+        n = len(dq)
+        pw = 3.0  # Bayesian shrinkage prior weight
+        wr = (sum(g["win"] for g in dq) + pw * 0.5) / (n + pw)
+        mg = sum(g["margin"] for g in dq) / (n + pw)
+        td = sum(g["total_delta"] for g in dq) / (n + pw)
+        return {
+            "h2h_n": float(n),
+            "h2h_win_rate": float(wr),
+            "h2h_margin": float(mg),
+            "h2h_total_delta": float(td),
+        }
+
+    def record_game(
+        self,
+        game_date: pd.Timestamp,
+        is_home: bool,
+        stats: dict[str, float],
+        opp_team: str = "",
+        venue_city_team: str = "",
+    ) -> None:
         self.games.append(stats)
         if is_home:
             self.home_games.append(stats)
@@ -127,6 +165,23 @@ class TeamHistoryState:
             self.away_games.append(stats)
         self.dates.append(game_date)
         self.season_games += 1
+        if venue_city_team:
+            self.last_city = venue_city_team
+        w = stats.get("win", 0.5)
+        if w >= 0.5:
+            self.streak = self.streak + 1 if self.streak > 0 else 1
+        else:
+            self.streak = self.streak - 1 if self.streak < 0 else -1
+        if opp_team:
+            if opp_team not in self.h2h_vs:
+                self.h2h_vs[opp_team] = deque(maxlen=8)
+            avg_prior_tot = 2.0 * PRIOR_STATS["pts_for"]
+            tot_val = stats["pts_for"] + stats["pts_against"]
+            self.h2h_vs[opp_team].append({
+                "win": float(w),
+                "margin": float(stats["margin"]),
+                "total_delta": float(tot_val - avg_prior_tot),
+            })
 
 
 def _combine_matchup_features(
@@ -134,6 +189,9 @@ def _combine_matchup_features(
     away_snap: dict[str, float],
     elo_snap: dict[str, float],
     is_playoffs: int,
+    h2h_snap: dict[str, float] | None = None,
+    h_travel: dict[str, float] | None = None,
+    a_travel: dict[str, float] | None = None,
 ) -> dict[str, float]:
     row: dict[str, float] = {}
     row.update(elo_snap)
@@ -200,6 +258,50 @@ def _combine_matchup_features(
     row["sum_fg3_rate_10"] = home_snap["fg3_rate_10"] + away_snap["fg3_rate_10"]
     row["sum_ftr_10"] = home_snap["ftr_10"] + away_snap["ftr_10"]
 
+    # Style-clash matchup interactions (3P vs opp defense, ORB clash, TOV pressure, FT whistle)
+    row["clash_3p_diff"] = (
+        home_snap["fg3_rate_10"] * away_snap["opp_efg_10"]
+        - away_snap["fg3_rate_10"] * home_snap["opp_efg_10"]
+    )
+    row["clash_orb_diff"] = (
+        (home_snap["orb_10"] + away_snap["opp_orb_10"])
+        - (away_snap["orb_10"] + home_snap["opp_orb_10"])
+    )
+    row["clash_tov_diff"] = (
+        (away_snap["tov_10"] + home_snap["opp_tov_10"])
+        - (home_snap["tov_10"] + away_snap["opp_tov_10"])
+    )
+    row["clash_ftr_sum"] = (
+        home_snap["ftr_10"] + away_snap["opp_ftr_10"]
+        + away_snap["ftr_10"] + home_snap["opp_ftr_10"]
+    )
+
+    # Volatility & momentum differentials
+    row["diff_momentum_netrtg"] = home_snap["momentum_netrtg"] - away_snap["momentum_netrtg"]
+    row["diff_streak"] = home_snap["streak_signed"] - away_snap["streak_signed"]
+    row["sum_margin_std_10"] = home_snap["margin_std_10"] + away_snap["margin_std_10"]
+    row["sum_total_std_10"] = home_snap["total_std_10"] + away_snap["total_std_10"]
+
+    # H2H matchup memory (Bayesian shrunk)
+    h2h = h2h_snap or {"h2h_n": 0.0, "h2h_win_rate": 0.5, "h2h_margin": 0.0, "h2h_total_delta": 0.0}
+    row["h2h_home_win_rate"] = h2h["h2h_win_rate"]
+    row["h2h_home_margin"] = h2h["h2h_margin"]
+    row["h2h_total_delta"] = h2h["h2h_total_delta"]
+
+    # Travel, West->East jet-lag, and Altitude fatigue (NBA arena physics; 0.0 for KR)
+    ht = h_travel or {"travel_miles": 0.0, "eastbound_jetlag": 0.0, "altitude_kft": 0.0}
+    at = a_travel or {"travel_miles": 0.0, "eastbound_jetlag": 0.0, "altitude_kft": 0.0}
+    row["h_travel_kmiles"] = ht["travel_miles"] / 1000.0
+    row["a_travel_kmiles"] = at["travel_miles"] / 1000.0
+    row["diff_travel_kmiles"] = row["h_travel_kmiles"] - row["a_travel_kmiles"]
+    row["a_eastbound_jetlag"] = at["eastbound_jetlag"]
+    row["h_eastbound_jetlag"] = ht["eastbound_jetlag"]
+    row["altitude_fatigue_away"] = (
+        at["altitude_kft"] * (1.5 if away_snap["rest_days"] <= 1.0 else (1.0 if away_snap["rest_days"] <= 2.0 else 0.4))
+        if at["altitude_kft"] >= 3.5
+        else 0.0
+    )
+
     row["is_playoffs"] = float(is_playoffs)
     return row
 
@@ -240,13 +342,19 @@ def build_feature_dataset(
         # 1) Capture PRE-GAME features
         h_snap = h_state.snapshot(g_date, is_home=True)
         a_snap = a_state.snapshot(g_date, is_home=False)
+        h2h_snap = h_state.h2h_snapshot(a_tm)
+        h_trv = arena_travel_features(h_state.last_city, h_tm)
+        a_trv = arena_travel_features(a_state.last_city, h_tm)
         elo_snap = {
             "elo_home": float(elo_df.at[idx, "elo_home"]),
             "elo_away": float(elo_df.at[idx, "elo_away"]),
             "elo_diff": float(elo_df.at[idx, "elo_diff"]),
             "elo_win_prob": float(elo_df.at[idx, "elo_win_prob"]),
         }
-        feat_row = _combine_matchup_features(h_snap, a_snap, elo_snap, int(row.IS_PLAYOFFS))
+        feat_row = _combine_matchup_features(
+            h_snap, a_snap, elo_snap, int(row.IS_PLAYOFFS),
+            h2h_snap=h2h_snap, h_travel=h_trv, a_travel=a_trv,
+        )
         feature_rows.append(feat_row)
 
         # 2) Update POST-GAME states
@@ -292,8 +400,8 @@ def build_feature_dataset(
             "opp_orb": float(row.ORB_PCT_HOME),
             "opp_ftr": float(row.FTR_HOME),
         }
-        h_state.record_game(g_date, is_home=True, stats=h_stats)
-        a_state.record_game(g_date, is_home=False, stats=a_stats)
+        h_state.record_game(g_date, is_home=True, stats=h_stats, opp_team=a_tm, venue_city_team=h_tm)
+        a_state.record_game(g_date, is_home=False, stats=a_stats, opp_team=h_tm, venue_city_team=h_tm)
 
     X_df = pd.DataFrame(feature_rows, index=df.index)
     feature_cols = list(X_df.columns)
@@ -325,5 +433,11 @@ def build_live_feature_row(
     a_state = team_states.get(away_team, TeamHistoryState())
     h_snap = h_state.snapshot(g_date, is_home=True)
     a_snap = a_state.snapshot(g_date, is_home=False)
+    h2h_snap = h_state.h2h_snapshot(away_team)
+    h_trv = arena_travel_features(h_state.last_city, home_team)
+    a_trv = arena_travel_features(a_state.last_city, home_team)
     elo_snap = elo_snapshot_features(elo_ratings, home_team, away_team)
-    return _combine_matchup_features(h_snap, a_snap, elo_snap, is_playoffs=is_playoffs)
+    return _combine_matchup_features(
+        h_snap, a_snap, elo_snap, is_playoffs=is_playoffs,
+        h2h_snap=h2h_snap, h_travel=h_trv, a_travel=a_trv,
+    )

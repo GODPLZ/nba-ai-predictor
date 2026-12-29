@@ -17,6 +17,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from config.settings import MODELS_DIR, PROCESSED_DIR
+from src.features.advanced import compute_league_odds_buckets, save_odds_buckets_entry
 
 
 def _make_logistic(c_val: float = 0.02) -> LogisticRegression:
@@ -206,6 +207,19 @@ def train_and_evaluate(feature_df: pd.DataFrame, feature_cols: list[str]) -> dic
 
     metrics_path = MODELS_DIR / "metrics.json"
     metrics_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Build & save strictly out-of-sample NBA empirical odds-bucket calibration (6,900+ games)
+    try:
+        nba_buckets = compute_league_odds_buckets(
+            probs_home=df["elo_win_prob"].to_numpy(dtype=float),
+            home_wins=y_win,
+            margins_home=y_margin,
+            totals=y_total,
+            league_label="NBA 미국프로농구",
+        )
+        save_odds_buckets_entry("nba", nba_buckets)
+    except Exception as exc:
+        print(f"[WARN] Could not save NBA odds buckets: {exc}")
 
     # Save processed feature table summary
     df.tail(500).to_csv(PROCESSED_DIR / "recent_features.csv", index=False)

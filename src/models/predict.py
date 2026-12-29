@@ -39,6 +39,7 @@ def predict_slate(
     quarter_profiles: dict[str, dict[str, Any]] | None = None,
     q_bundle: dict[str, Any] | None = None,
     q_states: dict[str, TeamQuarterState] | None = None,
+    espn_signals: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Generate Win (Moneyline), Point Spread (핸디캡), and Over/Under (오버언더) predictions
@@ -97,18 +98,90 @@ def predict_slate(
         pred_home_score = round((adj_total + adj_margin) / 2.0, 1)
         pred_away_score = round((adj_total - adj_margin) / 2.0, 1)
 
-        # Market odds lookup (The Odds API -> ESPN fallback)
+        # Market odds lookup (Pinnacle Sharp -> ESPN Pickcenter/Scoreboard fallback)
         odds = odds_map.get((a, h), {})
+        esig = (espn_signals or {}).get(g["game_key"], {})
         spread_home = odds.get("spread_home")
         total_line = odds.get("total_line")
         odds_source = odds.get("source")
 
-        if spread_home is None and g.get("espn_spread_home") is not None:
-            spread_home = g["espn_spread_home"]
-            odds_source = odds_source or g.get("espn_odds_source", "ESPN")
-        if total_line is None and g.get("espn_total_line") is not None:
-            total_line = g["espn_total_line"]
-            odds_source = odds_source or g.get("espn_odds_source", "ESPN")
+        if spread_home is None:
+            spread_home = esig.get("close_spread_home") if esig.get("close_spread_home") is not None else g.get("espn_spread_home")
+            if spread_home is not None:
+                odds_source = odds_source or esig.get("soft_book") or g.get("espn_odds_source", "ESPN")
+        if total_line is None:
+            total_line = esig.get("close_total") if esig.get("close_total") is not None else g.get("espn_total_line")
+            if total_line is not None:
+                odds_source = odds_source or esig.get("soft_book") or g.get("espn_odds_source", "ESPN")
+
+        # Sharp (Pinnacle) vs Soft (ESPN/DraftKings) Discrepancy + Opening->Current Line Movement
+        pin_prob = odds.get("market_home_win_prob")
+        soft_prob = esig.get("soft_home_prob")
+        sharp_prob_diff_pp = (
+            round((pin_prob - soft_prob) * 100.0, 1)
+            if (pin_prob is not None and soft_prob is not None)
+            else None
+        )
+        sharp_spread_diff = (
+            round(odds["spread_home"] - esig["close_spread_home"], 1)
+            if (odds.get("spread_home") is not None and esig.get("close_spread_home") is not None)
+            else None
+        )
+        sharp_total_diff = (
+            round(odds["total_line"] - esig["close_total"], 1)
+            if (odds.get("total_line") is not None and esig.get("close_total") is not None)
+            else None
+        )
+
+        pro_tags: list[str] = []
+        sp_move = esig.get("spread_move")
+        tot_move = esig.get("total_move")
+        if sp_move is not None and abs(sp_move) >= 1.0:
+            side_txt = f"{team_ko(h)}쪽 자금" if sp_move < 0 else f"{team_ko(a)}쪽 자금"
+            pro_tags.append(f"핸디무빙 {esig.get('open_spread_home'):+.1f}→{esig.get('close_spread_home'):+.1f} ({side_txt})")
+        if tot_move is not None and abs(tot_move) >= 1.5:
+            ou_txt = "오버 유입" if tot_move > 0 else "언더 유입"
+            pro_tags.append(f"총점무빙 {esig.get('open_total'):.1f}→{esig.get('close_total'):.1f} ({ou_txt})")
+        if sharp_prob_diff_pp is not None and abs(sharp_prob_diff_pp) >= 1.5:
+            sh_tm = team_ko(h) if sharp_prob_diff_pp > 0 else team_ko(a)
+            pro_tags.append(f"피나클 샤프 {sh_tm} 선호 ({sharp_prob_diff_pp:+.1f}%p)")
+        if esig.get("ref_notes"):
+            pro_tags.append(f"심판 {'·'.join(esig['ref_notes'][:2])}")
+        if feat_dict.get("a_eastbound_jetlag", 0.0) >= 2.0:
+            pro_tags.append(f"{team_ko(a)} 서→동 시차피로(+{int(feat_dict['a_eastbound_jetlag'])}h)")
+        if feat_dict.get("altitude_fatigue_away", 0.0) >= 4.0:
+            pro_tags.append(f"{team_ko(a)} 고지대 원정 피로")
+
+        market_signals_obj: dict[str, Any] = {
+            "soft_book": esig.get("soft_book"),
+            "open_spread_home": esig.get("open_spread_home"),
+            "close_spread_home": esig.get("close_spread_home"),
+            "spread_move": sp_move,
+            "open_total": esig.get("open_total"),
+            "close_total": esig.get("close_total"),
+            "total_move": tot_move,
+            "open_home_prob": esig.get("open_home_prob"),
+            "soft_home_prob": soft_prob,
+            "pinnacle_home_prob": pin_prob,
+            "ml_prob_move_pp": esig.get("ml_prob_move_pp"),
+            "sharp_prob_diff_pp": sharp_prob_diff_pp,
+            "sharp_spread_diff": sharp_spread_diff,
+            "sharp_total_diff": sharp_total_diff,
+            "ats_home": (esig.get("ats_records") or {}).get(h),
+            "ats_away": (esig.get("ats_records") or {}).get(a),
+            "season_series": esig.get("season_series"),
+            "referees": esig.get("referees", []),
+            "ref_ou_lean": esig.get("ref_ou_lean"),
+            "ref_notes": esig.get("ref_notes", []),
+            "h_travel_miles": round(feat_dict.get("h_travel_kmiles", 0.0) * 1000.0),
+            "a_travel_miles": round(feat_dict.get("a_travel_kmiles", 0.0) * 1000.0),
+            "a_eastbound_jetlag": int(feat_dict.get("a_eastbound_jetlag", 0.0)),
+            "h_margin_std": round(feat_dict.get("h_margin_std_10", 11.5), 1),
+            "a_margin_std": round(feat_dict.get("a_margin_std_10", 11.5), 1),
+            "h_streak": int(feat_dict.get("h_streak_signed", 0.0)),
+            "a_streak": int(feat_dict.get("a_streak_signed", 0.0)),
+            "tags": pro_tags,
+        }
 
         # 1) Moneyline (승패)
         if adj_home_win_prob >= 0.5:
@@ -120,7 +193,9 @@ def predict_slate(
             ml_pick_side = "AWAY"
             ml_pick_prob = 1.0 - adj_home_win_prob
 
-        market_home_prob = odds.get("market_home_win_prob")
+        market_home_prob = odds.get("market_home_win_prob") or esig.get("soft_home_prob")
+        home_ml_dec = odds.get("home_ml_decimal") or esig.get("soft_home_ml")
+        away_ml_dec = odds.get("away_ml_decimal") or esig.get("soft_away_ml")
         ml_edge_pct: float | None = None
         if market_home_prob is not None:
             if ml_pick_side == "HOME":
@@ -208,8 +283,8 @@ def predict_slate(
                 "pick_ko": team_ko(ml_pick_team),
                 "pick_prob": round(ml_pick_prob, 4),
                 "tier": _confidence_tier(ml_pick_prob),
-                "home_ml_decimal": odds.get("home_ml_decimal"),
-                "away_ml_decimal": odds.get("away_ml_decimal"),
+                "home_ml_decimal": home_ml_dec,
+                "away_ml_decimal": away_ml_dec,
                 "market_home_prob": market_home_prob,
                 "edge_pct": ml_edge_pct,
             },
@@ -232,6 +307,7 @@ def predict_slate(
                 "tier": total_tier,
             },
             "odds_source": odds_source or "No Line",
+            "market_signals": market_signals_obj,
             "injuries": {
                 "home_penalty_pts": h_pen,
                 "away_penalty_pts": a_pen,

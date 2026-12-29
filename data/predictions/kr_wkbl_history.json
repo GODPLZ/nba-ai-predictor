@@ -33,6 +33,21 @@
       "pred_total": 134.1,
       "sigma": 11.74
     },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 2,
+      "h2h_avg_total": 134.7,
+      "h_streak": -3,
+      "a_streak": -2,
+      "h_margin_std": 12.2,
+      "a_margin_std": 14.7,
+      "naver_h2h": {},
+      "tags": [
+        "최근 맞대결 BNK 썸 2승4패 (평균 134.7점)",
+        "BNK 썸 3연패",
+        "공격리바운드 상성 신한은행 우세"
+      ]
+    },
     "context": {
       "home_rest_days": 4,
       "away_rest_days": 3,

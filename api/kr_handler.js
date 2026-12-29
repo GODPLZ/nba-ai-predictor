@@ -95,6 +95,75 @@ async function loadKrAllData() {
   return { kbl, wkbl, kovo_m, kovo_w };
 }
 
+async function loadOddsBuckets() {
+  const bust = Math.floor(Date.now() / 300000);
+  try {
+    const r = await fetch(`${BASE_DOCS}/odds_buckets.json?t=${bust}`, { cache: "no-store" });
+    if (!r.ok) return null;
+    return r.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+function lookupOddsBucket(bucketsData, leagueKey, isHome, decimalOdds, isProto = false) {
+  const lg = bucketsData?.[leagueKey];
+  if (!lg || !decimalOdds || decimalOdds <= 1.01) return null;
+  const payout = isProto ? 0.87 : 0.96;
+  const impliedFair = Math.max(0.05, Math.min(0.95, payout / decimalOdds));
+  const list = isHome ? lg.home_buckets : lg.away_buckets;
+  if (!Array.isArray(list)) return null;
+  const hit = list.find((b) => impliedFair >= b.prob_lo && impliedFair < b.prob_hi) || list[0];
+  if (!hit) return null;
+  return {
+    ...hit,
+    league_label: lg.label,
+    side_ko: isHome ? "홈" : "원정",
+    implied_fair_pct: Number((impliedFair * 100).toFixed(1)),
+  };
+}
+
+function formatOddsBucketTable(bucketsData, leagueKey = "nba") {
+  const lg = bucketsData?.[leagueKey];
+  if (!lg) {
+    return { text: "배당 구간 실측 데이터가 아직 없습니다.", markup: buildKrHubMenu().markup };
+  }
+  const fmtRows = (arr) =>
+    (arr || [])
+      .filter((b) => b.n >= 5)
+      .map((b) => {
+        const icon = b.tag.includes("꿀") ? "🔥" : b.tag.includes("거품") ? "⚠️" : "•";
+        const bias = b.bias_pp > 0 ? `+${b.bias_pp}` : `${b.bias_pp}`;
+        return `${icon} <b>${b.bucket}</b> (${b.n}G): 실측 <b>${(b.actual_win_rate * 100).toFixed(1)}%</b> (기대대비 ${bias}%p · ${b.tag})`;
+      })
+      .join("\n");
+
+  const lines = [
+    `📊 <b>[${lg.label}] 배당 구간별 실측 승률</b> (${lg.total_games}경기)`,
+    `<i>홈 전체 승률 ${(lg.home_win_rate_overall * 100).toFixed(1)}% · 기준 총점 중앙값 ${lg.median_total}점</i>`,
+    `\n🏠 <b>홈팀 배당 구간 (공정배당 기준)</b>\n${fmtRows(lg.home_buckets)}`,
+    `\n✈️ <b>원정팀 배당 구간 (공정배당 기준)</b>\n${fmtRows(lg.away_buckets)}`,
+    `\n<i>💡 프로토(환급 ~87%) 배당은 공정배당 × 0.87 수준(예: 프로토 1.50 ≈ 공정 1.72)으로 매칭하세요.</i>`,
+  ];
+  return {
+    text: lines.join("\n"),
+    markup: {
+      inline_keyboard: [
+        [
+          { text: "🇺🇸 NBA", callback_data: "odds:nba" },
+          { text: "🏀 KBL", callback_data: "odds:kbl" },
+          { text: "🏀 WKBL", callback_data: "odds:wkbl" },
+        ],
+        [
+          { text: "🏐 남배", callback_data: "odds:kovo_m" },
+          { text: "🏐 여배", callback_data: "odds:kovo_w" },
+          { text: "🇰🇷 국내허브", callback_data: "kr:hub" },
+        ],
+      ],
+    },
+  };
+}
+
 async function fetchKrLiveGames(onlyLeague = null) {
   const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
   const todayStr = nowKst.toISOString().slice(0, 10);
@@ -161,8 +230,9 @@ function buildKrHubMenu() {
         ],
         [
           { text: "🔴 국내 실시간 라이브", callback_data: "kr:live" },
-          { text: "🇺🇸 NBA 메뉴로", callback_data: "menu:today" },
+          { text: "📊 배당구간 실측", callback_data: "odds:kbl" },
         ],
+        [{ text: "🇺🇸 NBA 메뉴로", callback_data: "menu:today" }],
       ],
     },
   };
@@ -213,6 +283,9 @@ function formatKrGameCard(lk, g, idx) {
       `• ${g.away_ko}: ${ats.atk}% / ${ats.blk} / ${ats.srv} / ${ats.rcv}% / 범실 ${ats.err}`,
       `• ${g.home_ko}: ${hts.atk}% / ${hts.blk} / ${hts.srv} / ${hts.rcv}% / 범실 ${hts.err}`,
     ];
+    if (g.signals?.tags?.length) {
+      lines.push(`\n⚡ <b>프로 시그널 (피로·상성·상대전적)</b>\n` + g.signals.tags.slice(0, 3).map((t) => `• ${esc(t)}`).join("\n"));
+    }
     return {
       text: lines.join("\n"),
       markup: {
@@ -245,6 +318,9 @@ function formatKrGameCard(lk, g, idx) {
         `• 2Q: ${g.away_ko} ${q.q2.away}-${q.q2.home} ${g.home_ko} (합 ${q.q2.total}) | 전반 합 <b>${q.first_half.total}</b>\n` +
         `• 3Q: ${g.away_ko} ${q.q3.away}-${q.q3.home} ${g.home_ko} (합 ${q.q3.total}) | 4Q 합 ${q.q4.total}`
     );
+  }
+  if (g.signals?.tags?.length) {
+    lines.push(`\n⚡ <b>프로 시그널</b>\n` + g.signals.tags.slice(0, 3).map((t) => `• ${esc(t)}`).join("\n"));
   }
   return {
     text: lines.join("\n"),
@@ -410,7 +486,7 @@ function detectKrIntent(text) {
   return null;
 }
 
-function evaluateKrBet(text, lk, g) {
+function evaluateKrBet(text, lk, g, oddsBuckets = null) {
   // Quick quantitative EV evaluation for KR Basketball OR Volleyball bets!
   const cleaned = text.replace(/[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h/gi, " ");
   let market = null, dir = null, line = null, odds = null, span = "";
@@ -501,13 +577,27 @@ function evaluateKrBet(text, lk, g) {
     verdict = ev >= 4.0 ? "✅ 진입 추천 (밸류)" : ev >= -1.5 ? "⚠️ 보합 (신중)" : "❌ 패스 (배당 부족)";
     evTxt = `\n• 배당 ${odds} 손익분기 ${be}% → <b>EV ${ev > 0 ? "+" : ""}${ev.toFixed(1)}%</b>`;
   }
-  return `🧮 <b>[${KR_LEAGUE_META[lk].label}] ${esc(title)}${odds ? ` @ ${odds}` : ""}</b>\n🎯 <b>${verdict}</b>\n• 모델 확률 <b>${(pWin * 100).toFixed(1)}%</b> (적정 ${fairOdds})${evTxt}\n• ${esc(detail)}`;
+  let extra = "";
+  if (odds && oddsBuckets && market === "MONEYLINE") {
+    const bk = lookupOddsBucket(oddsBuckets, lk, pickHome, odds, true);
+    if (bk) {
+      const bSign = bk.bias_pp > 0 ? `+${bk.bias_pp}` : `${bk.bias_pp}`;
+      extra += `\n• 📊 배당구간 실측(${bk.side_ko} ${bk.bucket}, ${bk.n}G): <b>${(bk.actual_win_rate * 100).toFixed(1)}%</b> (기대대비 ${bSign}%p · ${bk.tag})`;
+    }
+  }
+  if (g.signals?.tags?.length) {
+    extra += `\n• ⚡ 참고: ${esc(g.signals.tags.slice(0, 2).join(" | "))}`;
+  }
+  return `🧮 <b>[${KR_LEAGUE_META[lk].label}] ${esc(title)}${odds ? ` @ ${odds}` : ""}</b>\n🎯 <b>${verdict}</b>\n• 모델 확률 <b>${(pWin * 100).toFixed(1)}%</b> (적정 ${fairOdds})${evTxt}\n• ${esc(detail)}${extra}`;
 }
 
 module.exports = {
   KR_LEAGUE_META,
   loadKrLeagueData,
   loadKrAllData,
+  loadOddsBuckets,
+  lookupOddsBucket,
+  formatOddsBucketTable,
   fetchKrLiveGames,
   buildKrHubMenu,
   buildKrLeagueList,

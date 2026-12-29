@@ -285,6 +285,7 @@
                 <div class="pick-box"><div class="pick-head"><span class="pick-type">세트 핸디캡</span><span class="tier tier-${sh.tier}">${sh.tier}등급</span></div><div class="pick-main">${sh.pick_label}</div><div class="pick-detail">확률 ${fmtPct(sh.pick_prob)}</div></div>
                 <div class="pick-box"><div class="pick-head"><span class="pick-type">1세트 · 총점</span><span class="tier tier-${s1.tier}">${s1.tier}등급</span></div><div class="pick-main">1S ${s1.pick_ko}</div><div class="pick-detail">1S ${fmtPct(s1.pick_prob)} · 총 ${g.pred_total}점</div></div>
               </div>
+              ${(g.signals && g.signals.tags && g.signals.tags.length) ? `<div class="notes">${g.signals.tags.map(t => `<span class="note-tag" style="background:rgba(56,189,248,0.14);color:#7dd3fc;">⚡ ${t}</span>`).join("")}</div>` : ""}
               <details><summary>📊 공격성공률 · 블로킹 · 서브 · 리시브 · 범실 비교 ▾</summary>
                 <table class="q-table" style="margin-top:6px;">
                   <thead><tr><th>팀</th><th>공격%</th><th>블로킹</th><th>서브</th><th>리시브%</th><th>범실</th></tr></thead>
@@ -312,8 +313,31 @@
           ? `예상 총점 ${tot.pred_total} · 확률 ${fmtPct(tot.hit_prob)} · 엣지 ${tot.edge_pts}점`
           : `기준점 미발표`;
 
-        const notesHtml = (ctx.notes || []).length
-          ? `<div class="notes">${ctx.notes.map(n => `<span class="note-tag">⚠️ ${n}</span>`).join("")}</div>` : "";
+        const proTags = (g.market_signals && g.market_signals.tags) || (g.signals && g.signals.tags) || [];
+        const notesHtml = ((ctx.notes || []).length || proTags.length)
+          ? `<div class="notes">${proTags.map(t => `<span class="note-tag" style="background:rgba(56,189,248,0.14);color:#7dd3fc;">⚡ ${t}</span>`).join("")}${(ctx.notes || []).map(n => `<span class="note-tag">⚠️ ${n}</span>`).join("")}</div>` : "";
+
+        const ms = g.market_signals;
+        let marketHtml = "";
+        if (ms && (ms.open_spread_home != null || ms.pinnacle_home_prob != null || ms.ats_home || (ms.referees && ms.referees.length))) {
+          const mRows = [];
+          if (ms.open_spread_home != null && ms.close_spread_home != null) {
+            mRows.push(`<tr><th>핸디 무빙</th><td>${fmtSign(ms.open_spread_home)} → <b>${fmtSign(ms.close_spread_home)}</b> (${fmtSign(ms.spread_move || 0)}p)</td></tr>`);
+          }
+          if (ms.open_total != null && ms.close_total != null) {
+            mRows.push(`<tr><th>총점 무빙</th><td>${ms.open_total} → <b>${ms.close_total}</b> (${fmtSign(ms.total_move || 0)}p)</td></tr>`);
+          }
+          if (ms.pinnacle_home_prob != null) {
+            mRows.push(`<tr><th>피나클 샤프 vs 소프트</th><td>피나클 홈 <b>${(ms.pinnacle_home_prob*100).toFixed(1)}%</b>${ms.soft_home_prob != null ? ` vs 소프트 ${(ms.soft_home_prob*100).toFixed(1)}% (차이 ${fmtSign(ms.sharp_prob_diff_pp || 0)}%p)` : ""}</td></tr>`);
+          }
+          if (ms.ats_away || ms.ats_home) {
+            mRows.push(`<tr><th>ATS(핸디전적)</th><td>${g.away_ko} ${ms.ats_away || "-"} · ${g.home_ko} ${ms.ats_home || "-"}</td></tr>`);
+          }
+          if (ms.referees && ms.referees.length) {
+            mRows.push(`<tr><th>배정 심판</th><td>${ms.referees.join(", ")}${ms.ref_ou_lean && ms.ref_ou_lean !== "NEUTRAL" ? ` (${ms.ref_ou_lean})` : ""}</td></tr>`);
+          }
+          marketHtml = `<div class="sub-title">⚡ 시장 무빙 · 피나클 샤프 · 심판·ATS</div><table class="q-table"><tbody>${mRows.join("")}</tbody></table>`;
+        }
 
         const hOut = (g.injuries && g.injuries.home_key_out) || [];
         const aOut = (g.injuries && g.injuries.away_key_out) || [];
@@ -426,7 +450,8 @@
 
             ${notesHtml}
             <details>
-              <summary>📊 쿼터별 예상(1Q~4Q · 전반 1H) & 상세 분석 펼치기 ▾</summary>
+              <summary>📊 쿼터별 예상(1Q~4Q · 전반 1H) · 시장무빙 · 상세 분석 ▾</summary>
+              ${marketHtml}
               ${quarterHtml}
               ${deepHtml}
               ${injItems ? `<div class="sub-title">🏥 부상 리포트</div><ul class="inj-list">${injItems}</ul>` : ""}
@@ -458,6 +483,30 @@
           }).join("")}
         </tbody>
       </table></div>`;
+    }
+
+    let ODDS_BUCKETS_CACHE = null;
+    async function renderOddsBuckets(leagueKey) {
+      const box = document.getElementById("odds-bucket-box");
+      if (!box) return;
+      try {
+        if (!ODDS_BUCKETS_CACHE) {
+          const r = await fetch(`./odds_buckets.json?t=${Date.now()}`);
+          if (r.ok) ODDS_BUCKETS_CACHE = await r.json();
+        }
+        const lg = ODDS_BUCKETS_CACHE && ODDS_BUCKETS_CACHE[leagueKey];
+        if (!lg) { box.innerHTML = ""; return; }
+        const mkRows = (arr) => (arr || []).filter(b => b.n >= 5).map(b => {
+          const cls = b.tag.includes("꿀") ? "grade-WIN" : (b.tag.includes("거품") ? "grade-LOSS" : "");
+          return `<tr><td><b>${b.bucket}</b></td><td>${b.n}G</td><td><b>${(b.actual_win_rate*100).toFixed(1)}%</b></td><td class="${cls}">${fmtSign(b.bias_pp)}%p (${b.tag})</td></tr>`;
+        }).join("");
+        box.innerHTML = `
+          <div class="card">
+            <h3 style="margin-bottom:8px;">📊 [${lg.label}] 배당 구간별 실측 승률 (${lg.total_games}G)</h3>
+            <div style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;">홈팀 공정배당 기준 실측 승률 (프로토 ≈ 공정배당 × 0.87)</div>
+            <table><thead><tr><th>공정배당 구간</th><th>표본</th><th>실측 승률</th><th>기대대비 편차</th></tr></thead><tbody>${mkRows(lg.home_buckets)}</tbody></table>
+          </div>`;
+      } catch (_) { box.innerHTML = ""; }
     }
 
     function renderModel(data) {
@@ -495,7 +544,9 @@
           </table>
         </div>
         ${qHtml}
+        <div id="odds-bucket-box"></div>
       `;
+      renderOddsBuckets(currentLeague);
     }
 
     switchLeague("nba");

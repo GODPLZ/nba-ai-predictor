@@ -3,7 +3,7 @@
   "label": "KBL 남자농구",
   "sport": "basketball",
   "slate_date": "2026-12-29",
-  "updated_kst": "2026-12-29 15:20 KST",
+  "updated_kst": "2026-12-29 15:35 KST",
   "today_predictions": [
     {
       "league": "KBL",
@@ -38,6 +38,24 @@
       "total": {
         "pred_total": 160.0,
         "sigma": 16.34
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 3,
+        "h2h_avg_total": 145.8,
+        "h_streak": 2,
+        "a_streak": -2,
+        "h_margin_std": 10.4,
+        "a_margin_std": 12.2,
+        "naver_h2h": {
+          "home_avg": "83.5",
+          "away_avg": "73.5",
+          "home_fg_pct": "43.2",
+          "away_fg_pct": "44.3"
+        },
+        "tags": [
+          "최근 맞대결 정관장 3승3패 (평균 145.8점)"
+        ]
       },
       "context": {
         "home_rest_days": 3,
@@ -312,6 +330,24 @@
       "total": {
         "pred_total": 160.0,
         "sigma": 16.34
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 3,
+        "h2h_avg_total": 145.8,
+        "h_streak": 2,
+        "a_streak": -2,
+        "h_margin_std": 10.4,
+        "a_margin_std": 12.2,
+        "naver_h2h": {
+          "home_avg": "83.5",
+          "away_avg": "73.5",
+          "home_fg_pct": "43.2",
+          "away_fg_pct": "44.3"
+        },
+        "tags": [
+          "최근 맞대결 정관장 3승3패 (평균 145.8점)"
+        ]
       },
       "context": {
         "home_rest_days": 3,

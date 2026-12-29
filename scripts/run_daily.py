@@ -17,6 +17,7 @@ from src.data.fetch_odds import fetch_nba_odds
 from src.data.fetch_quarters import fetch_quarter_linescores
 from src.data.fetch_schedule import fetch_upcoming_games
 from src.evaluate.track_results import grade_pending_predictions, upsert_predictions
+from src.features.advanced import fetch_espn_slate_signals
 from src.features.engineer import build_feature_dataset
 from src.models.predict import predict_slate
 from src.models.quarter_ml import (
@@ -71,6 +72,8 @@ def main() -> None:
     player_impacts = fetch_player_impact_table()
     injuries = fetch_injury_report(player_impacts)
     odds_map = fetch_nba_odds()
+    espn_signals = fetch_espn_slate_signals(upcoming_games)
+    print(f"[SIGNALS] ESPN open/close movement, ATS & referees fetched for {len(espn_signals)} game(s)")
 
     print("\n=== [4/6] Predicting Win / Spread / Over-Under / Dedicated ML Quarters ===")
     predictions = predict_slate(
@@ -83,6 +86,7 @@ def main() -> None:
         games_df=games_df,
         q_bundle=q_bundle,
         q_states=q_states,
+        espn_signals=espn_signals,
     )
 
     # Save daily JSON snapshot & merge into history.json
