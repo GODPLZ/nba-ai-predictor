@@ -183,7 +183,7 @@ async function fetchKrLiveGames(onlyLeague = null) {
       const m = KR_LEAGUE_META[lk];
       const url = `${NAVER_URL}?fields=basic,schedule&upperCategoryId=${m.upper}&categoryId=${m.cat}&fromDate=${todayStr}&toDate=${todayStr}&size=20`;
       try {
-        const resp = await fetchT(url, { headers: NAVER_HDR, cache: "no-store" }, 2800);
+        const resp = await fetchT(url, { headers: NAVER_HDR, cache: "no-store" }, 1800);
         if (!resp.ok) return [];
         const gs = (await resp.json())?.result?.games || [];
         return gs.map((g) => ({
@@ -215,8 +215,8 @@ async function fetchKrPreTipoffLiveReport(lk, g) {
   if (!g?.naver_id) return null;
   try {
     const [rLu, rPv] = await Promise.all([
-      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/lineup`, { headers: NAVER_HDR, cache: "no-store" }, 2500),
-      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/preview`, { headers: NAVER_HDR, cache: "no-store" }, 2500),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/lineup`, { headers: NAVER_HDR, cache: "no-store" }, 1800),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/preview`, { headers: NAVER_HDR, cache: "no-store" }, 1800),
     ]);
     const lu = rLu.ok ? (await rLu.json())?.result?.lineUpData : null;
     const pv = rPv.ok ? (await rPv.json())?.result?.previewData : null;
