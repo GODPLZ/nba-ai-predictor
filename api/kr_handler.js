@@ -5,7 +5,17 @@
 
 const BASE_DOCS = "https://godplz.github.io/nba-ai-predictor";
 const NAVER_URL = "https://api-gw.sports.naver.com/schedule/games";
-const NAVER_HDR = { "User-Agent": "Mozilla/5.0" };
+const NAVER_HDR = { "User-Agent": "Mozilla/5.0", "Referer": "https://m.sports.naver.com/" };
+
+async function fetchT(url, opts = {}, ms = 3000) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
 
 const KR_LEAGUE_META = {
   kbl: { upper: "kbasketball", cat: "kbl", label: "KBL 남자농구", icon: "🏀", sport: "basketball" },
@@ -77,7 +87,7 @@ function normalCdf(z) {
 async function loadKrLeagueData(lk) {
   const bust = Math.floor(Date.now() / 60000);
   try {
-    const r = await fetch(`${BASE_DOCS}/kr_${lk}.json?t=${bust}`, { cache: "no-store" });
+    const r = await fetchT(`${BASE_DOCS}/kr_${lk}.json?t=${bust}`, { cache: "no-store" }, 3500);
     if (!r.ok) return null;
     return r.json();
   } catch (_) {
@@ -98,7 +108,7 @@ async function loadKrAllData() {
 async function loadOddsBuckets() {
   const bust = Math.floor(Date.now() / 300000);
   try {
-    const r = await fetch(`${BASE_DOCS}/odds_buckets.json?t=${bust}`, { cache: "no-store" });
+    const r = await fetchT(`${BASE_DOCS}/odds_buckets.json?t=${bust}`, { cache: "no-store" }, 3500);
     if (!r.ok) return null;
     return r.json();
   } catch (_) {
@@ -173,7 +183,7 @@ async function fetchKrLiveGames(onlyLeague = null) {
       const m = KR_LEAGUE_META[lk];
       const url = `${NAVER_URL}?fields=basic,schedule&upperCategoryId=${m.upper}&categoryId=${m.cat}&fromDate=${todayStr}&toDate=${todayStr}&size=20`;
       try {
-        const resp = await fetch(url, { headers: NAVER_HDR, cache: "no-store" });
+        const resp = await fetchT(url, { headers: NAVER_HDR, cache: "no-store" }, 2800);
         if (!resp.ok) return [];
         const gs = (await resp.json())?.result?.games || [];
         return gs.map((g) => ({
@@ -205,8 +215,8 @@ async function fetchKrPreTipoffLiveReport(lk, g) {
   if (!g?.naver_id) return null;
   try {
     const [rLu, rPv] = await Promise.all([
-      fetch(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/lineup`, { headers: NAVER_HDR, cache: "no-store" }),
-      fetch(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/preview`, { headers: NAVER_HDR, cache: "no-store" }),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/lineup`, { headers: NAVER_HDR, cache: "no-store" }, 2500),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(g.naver_id)}/preview`, { headers: NAVER_HDR, cache: "no-store" }, 2500),
     ]);
     const lu = rLu.ok ? (await rLu.json())?.result?.lineUpData : null;
     const pv = rPv.ok ? (await rPv.json())?.result?.previewData : null;
@@ -241,8 +251,8 @@ async function fetchKrPreTipoffLiveReport(lk, g) {
 async function fetchKrLiveDetail(lg) {
   try {
     const [rDet, rRec] = await Promise.all([
-      fetch(`${NAVER_URL}/${encodeURIComponent(lg.id)}`, { headers: NAVER_HDR, cache: "no-store" }),
-      fetch(`${NAVER_URL}/${encodeURIComponent(lg.id)}/record`, { headers: NAVER_HDR, cache: "no-store" }),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(lg.id)}`, { headers: NAVER_HDR, cache: "no-store" }, 2800),
+      fetchT(`${NAVER_URL}/${encodeURIComponent(lg.id)}/record`, { headers: NAVER_HDR, cache: "no-store" }, 2800),
     ]);
     const det = rDet.ok ? (await rDet.json())?.result?.game : null;
     const rec = rRec.ok ? (await rRec.json())?.result?.recordData : null;

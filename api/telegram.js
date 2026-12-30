@@ -15,6 +15,16 @@ const DEFAULT_DASHBOARD_URL = "https://godplz.github.io/nba-ai-predictor/";
 const ESPN_LIVE_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
 const ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary";
 
+async function fetchT(url, opts = {}, ms = 4000) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
 // Extensive Korean community nicknames & abbreviations -> NBA tricode
 const TEAM_ALIASES = {
   ATL: ["atl", "hawks", "애틀랜타", "애틀", "아틀", "호크스"],
@@ -130,7 +140,7 @@ async function loadNbaData() {
   const baseUrl = (process.env.DATA_URL || DEFAULT_DATA_URL).trim();
   const sep = baseUrl.includes("?") ? "&" : "?";
   const bust = Math.floor(Date.now() / 60000);
-  const resp = await fetch(`${baseUrl}${sep}t=${bust}`, { cache: "no-store" });
+  const resp = await fetchT(`${baseUrl}${sep}t=${bust}`, { cache: "no-store" }, 4000);
   if (!resp.ok) throw new Error(`Failed loading data.json (${resp.status})`);
   return resp.json();
 }
@@ -139,7 +149,7 @@ async function loadQuarterPatterns() {
   const baseUrl = (process.env.PATTERNS_URL || DEFAULT_PATTERNS_URL).trim();
   const bust = Math.floor(Date.now() / 300000);
   try {
-    const resp = await fetch(`${baseUrl}?t=${bust}`, { cache: "no-store" });
+    const resp = await fetchT(`${baseUrl}?t=${bust}`, { cache: "no-store" }, 3500);
     if (!resp.ok) return null;
     return resp.json();
   } catch (_) {
@@ -149,7 +159,7 @@ async function loadQuarterPatterns() {
 
 async function fetchLiveScoreboard() {
   try {
-    const resp = await fetch(ESPN_LIVE_URL, { cache: "no-store" });
+    const resp = await fetchT(ESPN_LIVE_URL, { cache: "no-store" }, 3500);
     if (!resp.ok) return [];
     const data = await resp.json();
     const out = [];
@@ -222,7 +232,7 @@ async function fetchPreTipoffLiveReport(preGame, liveGame = null) {
   const espnId = preGame?.espn_id || liveGame?.id;
   if (!espnId) return null;
   try {
-    const resp = await fetch(`${ESPN_SUMMARY_URL}?event=${encodeURIComponent(espnId)}`, { cache: "no-store" });
+    const resp = await fetchT(`${ESPN_SUMMARY_URL}?event=${encodeURIComponent(espnId)}`, { cache: "no-store" }, 3200);
     if (!resp.ok) return null;
     const sm = await resp.json();
 
@@ -312,7 +322,7 @@ async function fetchPreTipoffLiveReport(preGame, liveGame = null) {
 async function fetchLiveBoxscore(lg, preGame = null) {
   if (!lg || !lg.id || lg.state === "pre") return null;
   try {
-    const resp = await fetch(`${ESPN_SUMMARY_URL}?event=${encodeURIComponent(lg.id)}`, { cache: "no-store" });
+    const resp = await fetchT(`${ESPN_SUMMARY_URL}?event=${encodeURIComponent(lg.id)}`, { cache: "no-store" }, 3200);
     if (!resp.ok) return null;
     const sm = await resp.json();
     const teams = sm?.boxscore?.teams || [];
@@ -1798,9 +1808,7 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
     currently_live_games: liveGamesContext,
     upcoming_not_started_games: upcomingGamesContext,
     already_finished_games_do_not_pick: finishedGamesContext,
-    historical_quarter_patterns_7013g: patterns
-      ? { baselines: patterns.baselines, q1_to_q2: patterns.q1_to_q2, h1_to_q3: patterns.h1_to_q3, q3_to_q4: patterns.q3_to_q4 }
-      : null,
+    historical_quarter_baselines: patterns?.baselines || null,
   };
 
   const systemPrompt = betEv
@@ -1811,19 +1819,19 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
       "3) 크게 지고 있는 팀의 풀게임 승리를 절대 추천하지 마세요.\n" +
       "4) 군더더기 없이 '추천 픽 + 진입 기준선 + 핵심 근거(페이스/슈팅과열/실증)'만 4~5줄(350자 이내)로 딱 깔끔하게 답하세요.";
 
-  const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
+  const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
   for (const model of models) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetch(url, {
+      const resp = await fetchT(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: `[실시간+통계 데이터]\n${JSON.stringify(compactContext)}\n\n[질문]\n${userQuestion}` }] }],
-          generationConfig: { temperature: 0.35, maxOutputTokens: betEv ? 450 : 900 },
+          generationConfig: { temperature: 0.35, maxOutputTokens: betEv ? 400 : 750 },
         }),
-      });
+      }, 8500);
       if (!resp.ok) continue;
       const json = await resp.json();
       const answer = json?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -1837,6 +1845,23 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
 
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
+    if (req.query?.diag === "1") {
+      const probe = async (name, fn) => {
+        const t0 = Date.now();
+        try {
+          const out = await fn();
+          return { name, ok: true, ms: Date.now() - t0, info: out };
+        } catch (e) {
+          return { name, ok: false, ms: Date.now() - t0, err: String(e?.name || e) };
+        }
+      };
+      const checks = await Promise.all([
+        probe("data_json", async () => (await loadNbaData()).slate_date),
+        probe("espn_sb", async () => (await fetchLiveScoreboard()).length),
+        probe("naver_kr", async () => (await kr.fetchKrLiveGames("kbl")).length),
+      ]);
+      return res.status(200).json({ ok: true, service: "NBA + KR 4-League (KBL/WKBL/V-League) AI Bot", checks });
+    }
     return res.status(200).json({ ok: true, service: "NBA + KR 4-League (KBL/WKBL/V-League) AI Bot" });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method Not Allowed" });
@@ -1896,7 +1921,7 @@ module.exports = async function handler(req, res) {
             let ans = "⚠️ GEMINI_API_KEY가 설정되지 않았습니다.";
             if (apiKey) {
               const prompt = `국내 ${kr.KR_LEAGUE_META[lk].label} ${g.away_ko} @ ${g.home_ko} 경기 핵심 승패/핸디/언오버 전략을 아래 데이터만 근거로 딱 3~4줄로 요약해줘.\n${JSON.stringify(g)}`;
-              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              const r = await fetchT(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.35, maxOutputTokens: 450 } }),
               });
@@ -2209,7 +2234,7 @@ module.exports = async function handler(req, res) {
               kbl: allKr.kbl?.today_predictions, wkbl: allKr.wkbl?.today_predictions,
               kovo_m: allKr.kovo_m?.today_predictions, kovo_w: allKr.kovo_w?.today_predictions,
             };
-            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            const r = await fetchT(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
               method: "POST", headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 systemInstruction: { parts: [{ text: "당신은 한국 프로농구(KBL/WKBL) 및 프로배구(V-리그 남녀) 정량 분석가입니다. 제공된 데이터만 근거로 군더더기 없이 4~5줄(350자 이내)로 핵심 추천 픽과 근거를 한국어로 답하세요." }] },

@@ -8,7 +8,17 @@ const LEDGER_FILENAME = "bet_ledger.json";
 const DEFAULT_SEED_KRW = 600000;
 const ESPN_SB_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
 const NAVER_URL = "https://api-gw.sports.naver.com/schedule/games";
-const NAVER_HDR = { "User-Agent": "Mozilla/5.0" };
+const NAVER_HDR = { "User-Agent": "Mozilla/5.0", "Referer": "https://m.sports.naver.com/" };
+
+async function fetchT(url, opts = {}, ms = 3500) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: ctrl.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
 
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -30,11 +40,11 @@ function fmtSign(v) {
 }
 
 async function tgJson(token, method, payload) {
-  const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+  const r = await fetchT(`https://api.telegram.org/bot${token}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
-  });
+  }, 4000);
   return r.json();
 }
 
@@ -107,7 +117,7 @@ async function loadLedger(token, chatId) {
     const fileRes = await tgJson(token, "getFile", { file_id: doc.file_id });
     const fpath = fileRes?.result?.file_path;
     if (!fpath) return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
-    const dl = await fetch(`https://api.telegram.org/file/bot${token}/${fpath}`, { cache: "no-store" });
+    const dl = await fetchT(`https://api.telegram.org/file/bot${token}/${fpath}`, { cache: "no-store" }, 3500);
     if (!dl.ok) return { ledger: { version: 1, seed: DEFAULT_SEED_KRW, next_id: 1, bets: [] }, pinMsgId: pin.message_id };
     const parsed = await dl.json();
     if (!Array.isArray(parsed.bets)) parsed.bets = [];
@@ -453,7 +463,7 @@ async function settleSingleUnit(unit, espnEvents, nbaData) {
   }
   if (unit.naver_id) {
     try {
-      const r = await fetch(`${NAVER_URL}/${encodeURIComponent(unit.naver_id)}`, { headers: NAVER_HDR, cache: "no-store" });
+      const r = await fetchT(`${NAVER_URL}/${encodeURIComponent(unit.naver_id)}`, { headers: NAVER_HDR, cache: "no-store" }, 2800);
       if (r.ok) {
         const g = (await r.json())?.result?.game;
         if (g && g.statusCode === "RESULT") {
@@ -493,7 +503,7 @@ async function autoSettleLedger(ledger, nbaData, krAll) {
   await Promise.all(
     [...dateSet].slice(0, 4).map(async (d) => {
       try {
-        const r = await fetch(`${ESPN_SB_URL}?dates=${d}`, { cache: "no-store" });
+        const r = await fetchT(`${ESPN_SB_URL}?dates=${d}`, { cache: "no-store" }, 3500);
         if (r.ok) {
           const j = await r.json();
           for (const ev of j.events || []) espnEvents.push(ev);
