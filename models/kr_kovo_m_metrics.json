@@ -1,19 +1,19 @@
 {
   "league": "KOVO_M",
-  "total_games": 303,
+  "total_games": 304,
   "val_games": 61,
   "val_period": {
     "start": "2026-10-19",
-    "end": "2026-12-27"
+    "end": "2026-12-29"
   },
   "win_model": {
-    "accuracy": 0.6557,
-    "elo_baseline_accuracy": 0.6393,
-    "high_conf_accuracy": 0.5517,
-    "high_conf_coverage": 0.4754
+    "accuracy": 0.623,
+    "elo_baseline_accuracy": 0.623,
+    "high_conf_accuracy": 0.5333,
+    "high_conf_coverage": 0.4918
   },
-  "set1_win_accuracy": 0.5246,
-  "point_margin_mae": 9.16,
-  "total_points_mae": 24.17,
+  "set1_win_accuracy": 0.5082,
+  "point_margin_mae": 9.22,
+  "total_points_mae": 24.13,
   "total_points_sigma": 27.64
 }

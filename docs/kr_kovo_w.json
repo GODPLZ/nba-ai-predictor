@@ -2,86 +2,86 @@
   "league": "KOVO_W",
   "label": "V-리그 여자배구",
   "sport": "volleyball",
-  "slate_date": "2026-12-29",
-  "updated_kst": "2026-12-29 15:35 KST",
+  "slate_date": "2026-12-30",
+  "updated_kst": "2026-12-30 16:51 KST",
   "today_predictions": [
     {
       "league": "KOVO_W",
       "sport": "volleyball",
-      "game_key": "KOVO_W_20261229_VW_HEUNG@VW_GS",
-      "naver_id": "20261229023F102",
-      "us_date": "2026-12-29",
-      "tipoff_kst": "12/29 19:00 KST",
-      "home_team": "VW_GS",
-      "away_team": "VW_HEUNG",
-      "home_ko": "GS칼텍스",
-      "away_ko": "흥국생명",
-      "elo_home": 1610.4,
-      "elo_away": 1487.7,
-      "pred_sets": 3.83,
-      "pred_set_margin_home": 0.9,
-      "pred_point_margin_home": 5.7,
-      "pred_total": 169.3,
+      "game_key": "KOVO_W_20261230_VW_KGC@VW_IBK",
+      "naver_id": "20261230023F104",
+      "us_date": "2026-12-30",
+      "tipoff_kst": "12/30 19:00 KST",
+      "home_team": "VW_IBK",
+      "away_team": "VW_KGC",
+      "home_ko": "IBK기업은행",
+      "away_ko": "정관장(여배)",
+      "elo_home": 1537.7,
+      "elo_away": 1402.1,
+      "pred_sets": 3.75,
+      "pred_set_margin_home": 0.77,
+      "pred_point_margin_home": 4.2,
+      "pred_total": 166.5,
       "moneyline": {
-        "home_win_prob": 0.7188,
-        "away_win_prob": 0.2812,
-        "pick_team": "VW_GS",
-        "pick_ko": "GS칼텍스",
-        "pick_prob": 0.7188,
+        "home_win_prob": 0.7083,
+        "away_win_prob": 0.2917,
+        "pick_team": "VW_IBK",
+        "pick_ko": "IBK기업은행",
+        "pick_prob": 0.7083,
         "tier": "A"
       },
       "set_handicap": {
-        "home_minus_1_5_prob": 0.394,
-        "away_minus_1_5_prob": 0.1433,
-        "pick_label": "흥국생명 +1.5",
-        "pick_prob": 0.606,
+        "home_minus_1_5_prob": 0.3738,
+        "away_minus_1_5_prob": 0.1566,
+        "pick_label": "정관장(여배) +1.5",
+        "pick_prob": 0.6262,
         "tier": "B"
       },
       "spread": {
-        "fair_home_point_spread": -5.5,
-        "pred_home_margin": 5.7,
-        "sigma": 13.91
+        "fair_home_point_spread": -4.0,
+        "pred_home_margin": 4.2,
+        "sigma": 13.9
       },
       "total": {
-        "pred_total": 169.3,
-        "sigma": 28.42
+        "pred_total": 166.5,
+        "sigma": 28.6
       },
       "set1": {
-        "pick_team": "VW_GS",
-        "pick_ko": "GS칼텍스",
-        "pick_prob": 0.6623,
+        "pick_team": "VW_IBK",
+        "pick_ko": "IBK기업은행",
+        "pick_prob": 0.6565,
         "pred_total": 45.7,
         "tier": "A"
       },
       "signals": {
         "h2h_n": 6,
-        "h2h_home_wins": 6,
-        "h2h_avg_total": 172.3,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 167.3,
         "h_prev_5set": false,
         "a_prev_5set": false,
-        "h_streak": 1,
-        "a_streak": 1,
-        "clash_srv_rcv_diff": 0.23,
-        "clash_blk_atk_diff": 0.57,
+        "h_streak": -2,
+        "a_streak": -1,
+        "clash_srv_rcv_diff": -0.14,
+        "clash_blk_atk_diff": 0.32,
         "tags": [
-          "최근 맞대결 GS칼텍스 6승0패 (평균 172.3점)"
+          "최근 맞대결 IBK기업은행 5승1패 (평균 167.3점)"
         ]
       },
       "team_stats": {
         "home": {
-          "atk": 43.8,
-          "blk": 2.84,
-          "srv": 1.24,
-          "rcv": 30.5,
-          "err": 4.5,
+          "atk": 36.8,
+          "blk": 2.27,
+          "srv": 1.01,
+          "rcv": 31.8,
+          "err": 5.5,
           "rest": 4
         },
         "away": {
-          "atk": 36.3,
-          "blk": 2.22,
-          "srv": 0.87,
-          "rcv": 32.9,
-          "err": 4.9,
+          "atk": 35.6,
+          "blk": 1.81,
+          "srv": 1.27,
+          "rcv": 28.2,
+          "err": 6.1,
           "rest": 5
         }
       },
@@ -92,6 +92,88 @@
     {
       "league": "KOVO_W",
       "sport": "volleyball",
+      "game_key": "KOVO_W_20261230_VW_KGC@VW_IBK",
+      "naver_id": "20261230023F104",
+      "us_date": "2026-12-30",
+      "tipoff_kst": "12/30 19:00 KST",
+      "home_team": "VW_IBK",
+      "away_team": "VW_KGC",
+      "home_ko": "IBK기업은행",
+      "away_ko": "정관장(여배)",
+      "elo_home": 1537.7,
+      "elo_away": 1402.1,
+      "pred_sets": 3.75,
+      "pred_set_margin_home": 0.77,
+      "pred_point_margin_home": 4.2,
+      "pred_total": 166.5,
+      "moneyline": {
+        "home_win_prob": 0.7083,
+        "away_win_prob": 0.2917,
+        "pick_team": "VW_IBK",
+        "pick_ko": "IBK기업은행",
+        "pick_prob": 0.7083,
+        "tier": "A"
+      },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.3738,
+        "away_minus_1_5_prob": 0.1566,
+        "pick_label": "정관장(여배) +1.5",
+        "pick_prob": 0.6262,
+        "tier": "B"
+      },
+      "spread": {
+        "fair_home_point_spread": -4.0,
+        "pred_home_margin": 4.2,
+        "sigma": 13.9
+      },
+      "total": {
+        "pred_total": 166.5,
+        "sigma": 28.6
+      },
+      "set1": {
+        "pick_team": "VW_IBK",
+        "pick_ko": "IBK기업은행",
+        "pick_prob": 0.6565,
+        "pred_total": 45.7,
+        "tier": "A"
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 167.3,
+        "h_prev_5set": false,
+        "a_prev_5set": false,
+        "h_streak": -2,
+        "a_streak": -1,
+        "clash_srv_rcv_diff": -0.14,
+        "clash_blk_atk_diff": 0.32,
+        "tags": [
+          "최근 맞대결 IBK기업은행 5승1패 (평균 167.3점)"
+        ]
+      },
+      "team_stats": {
+        "home": {
+          "atk": 36.8,
+          "blk": 2.27,
+          "srv": 1.01,
+          "rcv": 31.8,
+          "err": 5.5,
+          "rest": 4
+        },
+        "away": {
+          "atk": 35.6,
+          "blk": 1.81,
+          "srv": 1.27,
+          "rcv": 28.2,
+          "err": 6.1,
+          "rest": 5
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "KOVO_W",
+      "sport": "volleyball",
       "game_key": "KOVO_W_20261229_VW_HEUNG@VW_GS",
       "naver_id": "20261229023F102",
       "us_date": "2026-12-29",
@@ -169,24 +251,29 @@
           "rest": 5
         }
       },
-      "result": null
+      "result": {
+        "home_sets": 3,
+        "away_sets": 0,
+        "total_pts": 135,
+        "ml_grade": "WIN"
+      }
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 0,
+    "total_graded_games": 1,
     "moneyline": {
-      "wins": 0,
+      "wins": 1,
       "losses": 0,
-      "win_rate": null
+      "win_rate": 100.0
     }
   },
   "backtest_metrics": {
     "league": "KOVO_W",
-    "total_games": 312,
+    "total_games": 313,
     "val_games": 63,
     "val_period": {
-      "start": "2026-04-05",
-      "end": "2026-12-27"
+      "start": "2026-10-11",
+      "end": "2026-12-29"
     },
     "win_model": {
       "accuracy": 0.7302,
@@ -195,15 +282,15 @@
       "high_conf_coverage": 0.5079
     },
     "set1_win_accuracy": 0.5556,
-    "point_margin_mae": 12.04,
-    "total_points_mae": 25.23,
-    "total_points_sigma": 28.42
+    "point_margin_mae": 12.02,
+    "total_points_mae": 25.75,
+    "total_points_sigma": 28.6
   },
   "set_patterns": {
-    "sample_games": 337,
-    "s1_winner_match_win_pct": 78.0,
-    "s2_trailing_bounceback_pct": 41.8,
+    "sample_games": 338,
+    "s1_winner_match_win_pct": 78.1,
+    "s2_trailing_bounceback_pct": 41.7,
     "five_set_rate_pct": 24.6,
-    "avg_total_points": 170.4
+    "avg_total_points": 170.3
   }
 }

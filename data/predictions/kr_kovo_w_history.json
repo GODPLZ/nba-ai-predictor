@@ -2,6 +2,88 @@
   {
     "league": "KOVO_W",
     "sport": "volleyball",
+    "game_key": "KOVO_W_20261230_VW_KGC@VW_IBK",
+    "naver_id": "20261230023F104",
+    "us_date": "2026-12-30",
+    "tipoff_kst": "12/30 19:00 KST",
+    "home_team": "VW_IBK",
+    "away_team": "VW_KGC",
+    "home_ko": "IBK기업은행",
+    "away_ko": "정관장(여배)",
+    "elo_home": 1537.7,
+    "elo_away": 1402.1,
+    "pred_sets": 3.75,
+    "pred_set_margin_home": 0.77,
+    "pred_point_margin_home": 4.2,
+    "pred_total": 166.5,
+    "moneyline": {
+      "home_win_prob": 0.7083,
+      "away_win_prob": 0.2917,
+      "pick_team": "VW_IBK",
+      "pick_ko": "IBK기업은행",
+      "pick_prob": 0.7083,
+      "tier": "A"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.3738,
+      "away_minus_1_5_prob": 0.1566,
+      "pick_label": "정관장(여배) +1.5",
+      "pick_prob": 0.6262,
+      "tier": "B"
+    },
+    "spread": {
+      "fair_home_point_spread": -4.0,
+      "pred_home_margin": 4.2,
+      "sigma": 13.9
+    },
+    "total": {
+      "pred_total": 166.5,
+      "sigma": 28.6
+    },
+    "set1": {
+      "pick_team": "VW_IBK",
+      "pick_ko": "IBK기업은행",
+      "pick_prob": 0.6565,
+      "pred_total": 45.7,
+      "tier": "A"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 5,
+      "h2h_avg_total": 167.3,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": -2,
+      "a_streak": -1,
+      "clash_srv_rcv_diff": -0.14,
+      "clash_blk_atk_diff": 0.32,
+      "tags": [
+        "최근 맞대결 IBK기업은행 5승1패 (평균 167.3점)"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 36.8,
+        "blk": 2.27,
+        "srv": 1.01,
+        "rcv": 31.8,
+        "err": 5.5,
+        "rest": 4
+      },
+      "away": {
+        "atk": 35.6,
+        "blk": 1.81,
+        "srv": 1.27,
+        "rcv": 28.2,
+        "err": 6.1,
+        "rest": 5
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_W",
+    "sport": "volleyball",
     "game_key": "KOVO_W_20261229_VW_HEUNG@VW_GS",
     "naver_id": "20261229023F102",
     "us_date": "2026-12-29",
@@ -79,6 +161,11 @@
         "rest": 5
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 3,
+      "away_sets": 0,
+      "total_pts": 135,
+      "ml_grade": "WIN"
+    }
   }
 ]

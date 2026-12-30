@@ -2,6 +2,89 @@
   {
     "league": "KOVO_M",
     "sport": "volleyball",
+    "game_key": "KOVO_M_20261230_VM_OK@VM_KEPCO",
+    "naver_id": "20261230023M103",
+    "us_date": "2026-12-30",
+    "tipoff_kst": "12/30 19:00 KST",
+    "home_team": "VM_KEPCO",
+    "away_team": "VM_OK",
+    "home_ko": "한국전력",
+    "away_ko": "OK저축은행",
+    "elo_home": 1582.2,
+    "elo_away": 1411.1,
+    "pred_sets": 3.91,
+    "pred_set_margin_home": 0.9,
+    "pred_point_margin_home": 5.6,
+    "pred_total": 177.0,
+    "moneyline": {
+      "home_win_prob": 0.7516,
+      "away_win_prob": 0.2484,
+      "pick_team": "VM_KEPCO",
+      "pick_ko": "한국전력",
+      "pick_prob": 0.7516,
+      "tier": "A"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.3886,
+      "away_minus_1_5_prob": 0.128,
+      "pick_label": "OK저축은행 +1.5",
+      "pick_prob": 0.6114,
+      "tier": "B"
+    },
+    "spread": {
+      "fair_home_point_spread": -5.5,
+      "pred_home_margin": 5.6,
+      "sigma": 10.57
+    },
+    "total": {
+      "pred_total": 177.0,
+      "sigma": 27.64
+    },
+    "set1": {
+      "pick_team": "VM_KEPCO",
+      "pick_ko": "한국전력",
+      "pick_prob": 0.6804,
+      "pred_total": 47.0,
+      "tier": "A"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 3,
+      "h2h_avg_total": 180.5,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": 3,
+      "a_streak": -2,
+      "clash_srv_rcv_diff": -0.25,
+      "clash_blk_atk_diff": 0.24,
+      "tags": [
+        "최근 맞대결 한국전력 3승3패 (평균 180.5점)",
+        "한국전력 3연승"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 52.9,
+        "blk": 2.71,
+        "srv": 1.14,
+        "rcv": 31.2,
+        "err": 5.5,
+        "rest": 4
+      },
+      "away": {
+        "atk": 49.1,
+        "blk": 2.43,
+        "srv": 1.51,
+        "rcv": 30.3,
+        "err": 5.8,
+        "rest": 5
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_M",
+    "sport": "volleyball",
     "game_key": "KOVO_M_20261229_VM_KAL@VM_KB",
     "naver_id": "20261229023M101",
     "us_date": "2026-12-29",
@@ -80,6 +163,11 @@
         "rest": 4
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 3,
+      "away_sets": 1,
+      "total_pts": 188,
+      "ml_grade": "LOSS"
+    }
   }
 ]
