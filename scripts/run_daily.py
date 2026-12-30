@@ -19,6 +19,7 @@ from src.data.fetch_schedule import fetch_upcoming_games
 from src.evaluate.track_results import grade_pending_predictions, upsert_predictions
 from src.features.advanced import fetch_espn_slate_signals
 from src.features.engineer import build_feature_dataset
+from src.models.player_props import build_nba_player_props
 from src.models.predict import predict_slate
 from src.models.quarter_ml import (
     build_quarter_feature_dataset,
@@ -105,6 +106,10 @@ def main() -> None:
         build_conditional_quarter_patterns(ms_q)
     except Exception as exc:
         print(f"[WARN] Could not refresh conditional quarter patterns: {exc}")
+    try:
+        build_nba_player_props(slate_date=slate_date, predictions=predictions, injuries=injuries, force_refresh=True)
+    except Exception as exc:
+        print(f"[WARN] Could not build NBA player props: {exc}")
 
     print("\n=== [6/6] Sending Telegram Notification ===")
     if not args.no_telegram:

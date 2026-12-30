@@ -9,6 +9,7 @@
 
 const kr = require("./kr_handler");
 const ledgerMod = require("./ledger");
+const propsMod = require("./props_handler");
 const DEFAULT_DATA_URL = "https://godplz.github.io/nba-ai-predictor/data.json";
 const DEFAULT_PATTERNS_URL = "https://godplz.github.io/nba-ai-predictor/quarter_patterns.json";
 const DEFAULT_DASHBOARD_URL = "https://godplz.github.io/nba-ai-predictor/";
@@ -880,17 +881,20 @@ function buildMainMenuKeyboard() {
       ],
       [
         { text: "⏱️ NBA 쿼터 스나이퍼", callback_data: "menu:qpicks" },
-        { text: "🎯 NBA 두폴 추천", callback_data: "menu:combo" },
+        { text: "⛹️ NBA 선수뱃 추천", callback_data: "prop:hub" },
       ],
       [
-        { text: "🏀 NBA 오늘 경기", callback_data: "menu:today" },
+        { text: "🎯 NBA 두폴 추천", callback_data: "menu:combo" },
         { text: "📒 내 배팅 가계부", callback_data: "ledger:view" },
       ],
       [
+        { text: "🏀 NBA 오늘 경기", callback_data: "menu:today" },
         { text: "📊 배당구간 실측", callback_data: "odds:nba" },
-        { text: "📈 NBA 누적 적중률", callback_data: "menu:stats" },
       ],
-      [{ text: "📱 모바일 웹 대시보드", url: dashUrl }],
+      [
+        { text: "📈 NBA 누적 적중률", callback_data: "menu:stats" },
+        { text: "📱 웹 대시보드", url: dashUrl },
+      ],
     ],
   };
 }
@@ -1938,12 +1942,13 @@ async function analyzeBetScreenshot(token, chatId, fileId, mimeType, captionText
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) return "⚠️ GEMINI_API_KEY가 설정되지 않아 이미지를 분석할 수 없습니다.";
 
-  // 1) Download image + load NBA/KR/Live/Bankroll in parallel!
-  const [fileRes, nbaData, liveGames, krAll, ldWrap] = await Promise.all([
+  // 1) Download image + load NBA/KR/Props/Live/Bankroll in parallel!
+  const [fileRes, nbaData, liveGames, krAll, propsData, ldWrap] = await Promise.all([
     tgCall(token, "getFile", { file_id: fileId }).catch(() => null),
     loadNbaData().catch(() => null),
     fetchLiveScoreboard().catch(() => []),
     kr.loadKrAllData().catch(() => ({})),
+    propsMod.loadPropsData().catch(() => null),
     ledgerMod.loadLedger(token, chatId).catch(() => ({ ledger: { seed: 600000, bets: [] } })),
   ]);
 
@@ -2031,12 +2036,24 @@ async function analyzeBetScreenshot(token, chatId, fileId, mimeType, captionText
   const u5 = Math.round((br * 0.05) / 1000) * 1000;
   const pMax = Math.round((br * 0.02) / 1000) * 1000;
 
+  const compactProps = (propsData?.players || []).map((p) => ({
+    name: p.name,
+    team: p.team_ko,
+    pts: [p.pts.proj, p.pts.sigma, p.pts.l10],
+    reb: [p.reb.proj, p.reb.sigma],
+    ast: [p.ast.proj, p.ast.sigma],
+    fg3m: [p.fg3m.proj, p.fg3m.sigma],
+    pra: [p.pra.proj, p.pra.sigma],
+    flags: (p.flags || []).slice(0, 2),
+  }));
+
   const quantCtx = {
     bankroll: {
       current_krw: br,
       rules: `EV +3%미만: 0원(패스) | EV +3~7%: ${u2.toLocaleString()}원(2%) | EV +7~12%: ${u35.toLocaleString()}원(3.5%) | EV +12%+: 최대 ${u5.toLocaleString()}원(5%) | 다폴: 최대 ${pMax.toLocaleString()}원(2%)`,
     },
     nba: nbaSheet,
+    nba_player_props: compactProps,
     kbl: compactKr(krAll.kbl),
     wkbl: compactKr(krAll.wkbl),
     kovo_m: compactKr(krAll.kovo_m),
@@ -2044,10 +2061,10 @@ async function analyzeBetScreenshot(token, chatId, fileId, mimeType, captionText
   };
 
   const sysPrompt =
-    "당신은 스포츠 배당판 스크린샷 분석 전문 퀀트 AI입니다.\n" +
+    "당신은 스포츠 배당판(팀 경기 + NBA 선수뱃/Player Props 포함) 스크린샷 분석 전문 퀀트 AI입니다.\n" +
     "절대 규칙:\n" +
-    "1) 이미지에 보이는 팀명·마켓(승패/핸디캡/언더오버/쿼터/세트핸디)·기준점·배당률을 정확히 읽으세요.\n" +
-    "2) 아래 제공된 우리 AI 모델 데이터(nba/kbl/wkbl/kovo_m/kovo_w)와 매칭해 각 선택지의 추정 적중확률(p)과 EV = (p × 배당 - 1) × 100% 를 계산하세요. (핸디/총점은 모델 예상값과 화면 기준점 차이를 정규분포 σ 기준 NBA 풀게임 마진14.9/총점18.8, NBA 쿼터 마진8.3/총점8.4, KBL 마진10/총점14, 배구 총점18 로 근사 계산)\n" +
+    "1) 이미지에 보이는 팀명·선수명·마켓(승패/핸디캡/언더오버/쿼터/세트핸디/선수 득점·리바·어시·3점·PRA)·기준점·배당률을 정확히 읽으세요.\n" +
+    "2) 아래 제공된 우리 AI 모델 데이터(nba/nba_player_props/kbl/wkbl/kovo_m/kovo_w)와 매칭해 각 선택지의 추정 적중확률(p)과 EV = (p × 배당 - 1) × 100% 를 계산하세요. (선수뱃은 nba_player_props의 [예상치, σ]로 정규분포 근사, 팀 경기는 NBA 풀게임 마진14.9/총점18.8, 쿼터 마진8.3/총점8.4, KBL 마진10/총점14, 배구 총점18 사용)\n" +
     "3) 화면의 선택지 중 EV +3.5% 이상인 '가장 먹을 게 있는 픽' 1~2개만 추려 추천하고, bankroll.rules 기준 권장 금액(시드 2%~최대 5%)을 함께 제시하세요.\n" +
     "4) 만약 화면에 보이는 모든 배당이 EV +3% 미만(먹을 게 없음)이거나 이미 종료된 경기면, 억지로 추천하지 말고 솔직하게 '❌ 이 화면엔 EV+ 가치 배당 없음 → 패스 추천'이라고 답하세요.\n" +
     "5) 이미 72% 이상으로 승패가 기운 저배당 일반승(1.05~1.30배)은 절대 추천 금지!\n" +
@@ -2250,6 +2267,16 @@ module.exports = async function handler(req, res) {
           const out = ledgerMod.formatLedgerDashboard(ledger, []);
           await sendMsg(token, chatId, `🗑️ #${id} 배팅 기록을 삭제했습니다.\n\n` + out.text, out.markup);
         }
+        return res.status(200).json({ ok: true });
+      }
+
+      if (cbData.startsWith("prop:")) {
+        const parts = cbData.split(":");
+        const pd = await propsMod.loadPropsData();
+        const out = parts[1] === "game"
+          ? propsMod.formatGamePropsCard(pd, parseInt(parts[2], 10))
+          : propsMod.buildPropsHub(pd);
+        await sendMsg(token, chatId, out.text, out.markup);
         return res.status(200).json({ ok: true });
       }
 
@@ -2491,6 +2518,13 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (/^\/?(?:prop|props|선수|선수뱃|선수픽|선수추천|프랍)$|선수뱃\s*추천|선수\s*추천/i.test(text)) {
+      const pd = await propsMod.loadPropsData();
+      const out = propsMod.buildPropsHub(pd);
+      await sendMsg(token, chatId, out.text, out.markup);
+      return res.status(200).json({ ok: true });
+    }
+
     if (/^\/?odds$|배당\s*통계|배당\s*구간|배당\s*승률|배당별|거품\s*구간/i.test(text)) {
       const buckets = await kr.loadOddsBuckets();
       const targetLk = /여배|wkovo/.test(low) ? "kovo_w" : /남배|배구|kovo/.test(low) ? "kovo_m" : /wkbl|여농/.test(low) ? "wkbl" : /kbl|남농|국내/.test(low) ? "kbl" : "nba";
@@ -2596,6 +2630,20 @@ module.exports = async function handler(req, res) {
     const matches = findMatchingGames(text, games);
     const liveMatches = findMatchingGames(text, liveGames);
     const hasExplicitTeams = findTeamCodes(text).size > 0;
+
+    // 1.9) Direct NBA Player Prop Query (e.g. "테이텀 26.5오버 1.85 어때?", "보스턴 테이텀 리바 7.5언더")
+    {
+      const pd = await propsMod.loadPropsData();
+      if (pd && propsMod.matchPlayerInText(text, pd)) {
+        const ldWrap = await ledgerMod.loadLedger(token, chatId).catch(() => ({ ledger: { seed: 600000, bets: [] } }));
+        const curBr = ledgerMod.getCurrentBankroll(ldWrap.ledger).current_bankroll;
+        const propOut = propsMod.evaluatePlayerPropQuery(text, pd, ledgerMod, curBr);
+        if (propOut) {
+          await sendMsg(token, chatId, propOut.text, propOut.markup);
+          return res.status(200).json({ ok: true });
+        }
+      }
+    }
 
     // 2.0) Generic Parlay / Combo recommendation ONLY when user did NOT specify their own teams!
     if (!hasExplicitTeams && /두폴|2폴|투폴|세폴|3폴|쓰리폴|조합|라이브\s*추천|실시간\s*추천/i.test(text)) {
