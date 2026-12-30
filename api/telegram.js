@@ -471,9 +471,9 @@ function parseSingleBetSegment(segText, liveGame = null) {
   else if (/4쿼|4q/i.test(segText)) { period = "Q4"; periodLabel = "4쿼터"; }
   else if (/전반|1h/i.test(segText)) { period = "1H"; periodLabel = "전반(1H)"; }
   else if (/후반|2h/i.test(segText)) { period = "2H"; periodLabel = "후반(2H)"; }
-  else if (/풀게임|풀겜|전체|최종/i.test(segText)) { period = "FULL"; periodLabel = "풀게임"; }
+  else if (/풀쿼터?|풀게임|풀겜|전체|최종/i.test(segText)) { period = "FULL"; periodLabel = "풀게임"; }
 
-  const cleaned = segText.replace(/[1-4]\s*쿼터?|[1-4]q|[12]h/gi, " ");
+  const cleaned = segText.replace(/풀쿼터?|[1-4]\s*쿼터?|[1-4]q|[12]h/gi, " ");
   let market = null;
   let totalDir = null;
   let line = null;
@@ -493,20 +493,23 @@ function parseSingleBetSegment(segText, liveGame = null) {
     totalDir = /오버|over/i.test(dirWord) ? "OVER" : "UNDER";
   }
 
-  // 2) Signed spread check ("+5.5", "-5.5핸디", "플핸 5.5", "마핸 3.5")
+  // 2) Spread check: "+5.5", "-5.5핸디", "플핸 13", "13플핸", "13.0플핸", "5.5마핸"
   if (!market) {
-    const spMatch = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:핸디|핸|점)?/);
+    const spMatch = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:플핸|마핸|프핸|핸디|핸|점)?/);
     if (spMatch) {
       market = "SPREAD";
       consumedSpan = spMatch[0];
       line = Number(spMatch[1].replace(/\s+/g, ""));
     } else {
-      const koSp = cleaned.match(/(플핸|마핸|프핸)\s*(\d{1,2}(?:\.\d)?)/);
+      const koSpBefore = cleaned.match(/(플핸|마핸|프핸)\s*(\d{1,2}(?:\.\d)?)/);
+      const koSpAfter = cleaned.match(/(\d{1,2}(?:\.\d)?)\s*(플핸|마핸|프핸)/);
+      const koSp = koSpBefore || koSpAfter;
       if (koSp) {
         market = "SPREAD";
         consumedSpan = koSp[0];
-        const val = Number(koSp[2]);
-        line = koSp[1] === "마핸" ? -val : val;
+        const word = koSpBefore ? koSp[1] : koSp[2];
+        const val = Number(koSpBefore ? koSp[2] : koSp[1]);
+        line = word === "마핸" ? -val : val;
       }
     }
   }
@@ -516,15 +519,15 @@ function parseSingleBetSegment(segText, liveGame = null) {
   //    - Prefer 2-decimal numbers like 1.64, 1.85, 2.15 OR explicit "배"/"@"
   let forOdds = consumedSpan ? cleaned.replace(consumedSpan, " ") : cleaned;
   forOdds = forOdds.replace(/[+-]\s*\d{1,2}(?:\.\d)?\s*(?:핸디|핸|점)?/g, " ");
-  const oddsCandidates = Array.from(forOdds.matchAll(/(?:^|[^\d.+-])(\d\.\d{1,2})(배)?(?=$|[^\d.])/g));
+  const oddsCandidates = Array.from(forOdds.matchAll(/(?:^|[^\d.+-])(\d{1,2}\.\d{1,2})(배)?(?=$|[^\d.])/g));
   for (const m of oddsCandidates) {
     const raw = m[1];
     const hasBae = Boolean(m[2]);
     const v = Number(raw);
     const decimals = (raw.split(".")[1] || "").length;
-    // Reject half-point lines like 5.5 / 3.5 unless explicitly suffixed with "배"
+    // Reject half-point lines like 5.5 / 13.5 unless explicitly suffixed with "배"
     if (decimals === 1 && raw.endsWith(".5") && !hasBae) continue;
-    if (v >= 1.05 && v <= 9.99) {
+    if (v >= 1.05 && v <= 50.0) {
       odds = v;
       break;
     }
@@ -2590,8 +2593,12 @@ module.exports = async function handler(req, res) {
       const out = formatStats(data); await sendMsg(token, chatId, out.text, out.markup); return res.status(200).json({ ok: true });
     }
 
-    // 2.0) Parlay / Combo recommendation ("실시간 두폴 추천", "두폴", "세폴", "라이브 추천", "조합 추천")
-    if (/두폴|2폴|투폴|세폴|3폴|쓰리폴|조합|라이브\s*추천|실시간\s*추천/i.test(text)) {
+    const matches = findMatchingGames(text, games);
+    const liveMatches = findMatchingGames(text, liveGames);
+    const hasExplicitTeams = findTeamCodes(text).size > 0;
+
+    // 2.0) Generic Parlay / Combo recommendation ONLY when user did NOT specify their own teams!
+    if (!hasExplicitTeams && /두폴|2폴|투폴|세폴|3폴|쓰리폴|조합|라이브\s*추천|실시간\s*추천/i.test(text)) {
       await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
       const isLiveCombo = /실시간|라이브|지금|현재|진행/i.test(text);
       const legCount = /세폴|3폴|쓰리폴/i.test(text) ? 3 : 2;
@@ -2599,9 +2606,6 @@ module.exports = async function handler(req, res) {
       await sendMsg(token, chatId, out.text, out.markup);
       return res.status(200).json({ ok: true });
     }
-
-    const matches = findMatchingGames(text, games);
-    const liveMatches = findMatchingGames(text, liveGames);
 
     // 2A) Structured Single OR Multi-Leg Bet Evaluation (e.g. "산왕 2쿼+5.5 1.64 어때?" OR "애틀 54.5언더 산왕-5.5핸디 묶었어")
     const parsedLegs = parseMultiBetQuery(text, games, liveGames);
@@ -2640,6 +2644,16 @@ module.exports = async function handler(req, res) {
         }
       } else {
         // Multi-leg parlay evaluation!
+        // Detect if user provided ONE combined parlay odds at the end (e.g. "시카고 13플핸 휴스턴 221오버 3.4 어때?")
+        let combinedOdds = null;
+        const legsWithOdds = parsedLegs.filter((x) => x.bet.odds !== null);
+        if (legsWithOdds.length === 1 && parsedLegs[parsedLegs.length - 1].bet.odds >= 2.1) {
+          combinedOdds = parsedLegs[parsedLegs.length - 1].bet.odds;
+          parsedLegs[parsedLegs.length - 1].bet.odds = null;
+        } else if (legsWithOdds.length === parsedLegs.length) {
+          combinedOdds = Number(parsedLegs.reduce((acc, x) => acc * x.bet.odds, 1.0).toFixed(2));
+        }
+
         const evResults = parsedLegs.map((item, i) => ({
           ...item,
           liveBox: liveBoxes[i],
@@ -2651,12 +2665,29 @@ module.exports = async function handler(req, res) {
           const combFairOdds = (1.0 / Math.max(combProb, 0.02)).toFixed(2);
           const ldWrap = await ledgerMod.loadLedger(token, chatId);
           const curBr = ledgerMod.getCurrentBankroll(ldWrap.ledger).current_bankroll;
-          const parlayMax = Math.round((curBr * 0.02) / 1000) * 1000;
-          const parlayBase = Math.round((curBr * 0.01) / 1000) * 1000;
+
+          let parlayEvLine = "";
+          let parlayVerdict = combProb >= 0.32 ? "✅ 조합 구조 양호" : "⚠️ 확률 다소 낮음";
+          let stakeLine = "";
+          if (combinedOdds) {
+            const combBe = (100.0 / combinedOdds).toFixed(1);
+            const combEv = (combProb * combinedOdds - 1.0) * 100.0;
+            parlayVerdict = combEv >= 4.0 ? "✅ 진입 추천 (다폴 밸류+)" : combEv >= -1.5 ? "⚠️ 보합 (소액 신중)" : "❌ 비추천 / 패스 (합산배당 부족)";
+            parlayEvLine = `• 합산 배당 <b>${combinedOdds}배</b> (손익분기 ${combBe}%) → <b>조합 EV ${combEv > 0 ? "+" : ""}${combEv.toFixed(1)}%</b>`;
+            const st = ledgerMod.calcRecommendedStake(combEv, combProb, combinedOdds, curBr, true);
+            stakeLine = `• 💰 다폴 권장 금액(시드 ${ledgerMod.fmtStake(curBr)}): <b>${st.amount > 0 ? ledgerMod.fmtStake(st.amount) : "0원 (패스)"}</b> (${st.tier_label})\n`;
+          } else {
+            const parlayMax = Math.round((curBr * 0.02) / 1000) * 1000;
+            const parlayBase = Math.round((curBr * 0.01) / 1000) * 1000;
+            stakeLine = `• 💰 다폴 권장 금액(시드 ${ledgerMod.fmtStake(curBr)}): <b>${ledgerMod.fmtStake(parlayBase)} ~ 최대 ${ledgerMod.fmtStake(parlayMax)}</b> (1~2%)\n`;
+          }
+
           const lines = [
-            `🧮 <b>[${evResults.length}폴 조합 정량 분석]</b>`,
-            `📊 <b>합산 추정 적중 확률: ${(combProb * 100).toFixed(1)}%</b> (적정 합산 배당 <b>${combFairOdds}</b>)`,
-            `💰 다폴 권장 금액(시드 ${ledgerMod.fmtStake(curBr)}): <b>${ledgerMod.fmtStake(parlayBase)} ~ 최대 ${ledgerMod.fmtStake(parlayMax)}</b> (1~2%)\n`,
+            `🧮 <b>[${evResults.length}폴 조합 정량 분석${combinedOdds ? ` @ ${combinedOdds}배` : ""}]</b>`,
+            `🎯 <b>${parlayVerdict}</b>`,
+            `• 합산 적중 확률: <b>${(combProb * 100).toFixed(1)}%</b> (적정 합산배당 <b>${combFairOdds}</b>)`,
+            ...(parlayEvLine ? [parlayEvLine] : []),
+            stakeLine,
           ];
           evResults.forEach((r, idx) => {
             const { ev, liveGame, liveBox } = r;

@@ -200,7 +200,7 @@ function parseSingleLeg(segText, nbaGames, krAll, krModule, nbaFindTeamCodes) {
   else if (/후반|2h/i.test(noStake)) { period = "2H"; periodLabel = "후반"; }
   else if (/1\s*세트|1s/i.test(noStake)) { period = "S1"; periodLabel = "1세트"; }
 
-  const cleaned = noStake.replace(/[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h|전반|후반/gi, " ");
+  const cleaned = noStake.replace(/풀쿼터?|[1-4]\s*쿼터?|[1-5]\s*세트|[1-4]q|[12]h|전반|후반/gi, " ");
 
   let market = "MONEYLINE", line = null, totalDir = null, odds = null, span = "";
   const ouM = cleaned.match(/(오버|언더|over|under)\s*(\d{2,3}(?:\.\d)?)/i) || cleaned.match(/(\d{2,3}(?:\.\d)?)\s*(오버|언더|over|under)/i);
@@ -211,11 +211,22 @@ function parseSingleLeg(segText, nbaGames, krAll, krModule, nbaFindTeamCodes) {
     totalDir = /오버|over/i.test(firstIsWord ? ouM[1] : ouM[2]) ? "OVER" : "UNDER";
     line = Number(firstIsWord ? ouM[2] : ouM[1]);
   } else {
-    const spM = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:핸디|세트|점)?/);
+    const spM = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:플핸|마핸|프핸|핸디|세트|점)?/);
     if (spM) {
       market = "SPREAD";
       span = spM[0];
       line = Number(spM[1].replace(/\s+/g, ""));
+    } else {
+      const k1 = cleaned.match(/(플핸|마핸|프핸)\s*(\d{1,2}(?:\.\d)?)/);
+      const k2 = cleaned.match(/(\d{1,2}(?:\.\d)?)\s*(플핸|마핸|프핸)/);
+      const k = k1 || k2;
+      if (k) {
+        market = "SPREAD";
+        span = k[0];
+        const w = k1 ? k[1] : k[2];
+        const v = Number(k1 ? k[2] : k[1]);
+        line = w === "마핸" ? -v : v;
+      }
     }
   }
 

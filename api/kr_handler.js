@@ -569,8 +569,20 @@ function evaluateKrBet(text, lk, g, oddsBuckets = null, preLive = null, bankroll
     line = Number(f ? ouM[2] : ouM[1]);
   }
   if (!market) {
-    const spM = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:핸디|세트|점)?/);
+    const spM = cleaned.match(/([+-]\s*\d{1,2}(?:\.\d)?)\s*(?:플핸|마핸|프핸|핸디|세트|점)?/);
     if (spM) { market = "SPREAD"; span = spM[0]; line = Number(spM[1].replace(/\s+/g, "")); }
+    else {
+      const k1 = cleaned.match(/(플핸|마핸|프핸)\s*(\d{1,2}(?:\.\d)?)/);
+      const k2 = cleaned.match(/(\d{1,2}(?:\.\d)?)\s*(플핸|마핸|프핸)/);
+      const k = k1 || k2;
+      if (k) {
+        market = "SPREAD";
+        span = k[0];
+        const w = k1 ? k[1] : k[2];
+        const v = Number(k1 ? k[2] : k[1]);
+        line = w === "마핸" ? -v : v;
+      }
+    }
   }
   let forOdds = span ? cleaned.replace(span, " ") : cleaned;
   forOdds = forOdds.replace(/[+-]\s*\d{1,2}(?:\.\d)?/g, " ");
