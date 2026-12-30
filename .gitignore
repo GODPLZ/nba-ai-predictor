@@ -5,7 +5,9 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
-data/raw/
+data/raw/*
+!data/raw/kr_*_gamelogs.csv
+!data/raw/kr_season_schedule.json
 data/processed/
 models/*.joblib
 *.zip

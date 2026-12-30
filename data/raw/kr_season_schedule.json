@@ -1,0 +1,2818 @@
+{
+  "kbl": [
+    {
+      "gameId": "2026123010644901125",
+      "gameDate": "2026-12-30",
+      "gameDateTime": "2026-12-30T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2026123106664901126",
+      "gameDate": "2026-12-31",
+      "gameDateTime": "2026-12-31T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2026123170354901127",
+      "gameDate": "2026-12-31",
+      "gameDateTime": "2026-12-31T21:30:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010116504901128",
+      "gameDate": "2027-01-01",
+      "gameDateTime": "2027-01-01T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010110554901129",
+      "gameDate": "2027-01-01",
+      "gameDateTime": "2027-01-01T16:30:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010264064901131",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010266604901130",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T14:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010316664901132",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010364554901133",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010310504901134",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T16:30:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010460704901135",
+      "gameDate": "2027-01-04",
+      "gameDateTime": "2027-01-04T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010566354901136",
+      "gameDate": "2027-01-05",
+      "gameDateTime": "2027-01-05T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010664554901137",
+      "gameDate": "2027-01-06",
+      "gameDateTime": "2027-01-06T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010735164901138",
+      "gameDate": "2027-01-07",
+      "gameDateTime": "2027-01-07T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010860504901139",
+      "gameDate": "2027-01-08",
+      "gameDateTime": "2027-01-08T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010906554901140",
+      "gameDate": "2027-01-09",
+      "gameDateTime": "2027-01-09T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010964664901141",
+      "gameDate": "2027-01-09",
+      "gameDateTime": "2027-01-09T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027010935104901142",
+      "gameDate": "2027-01-09",
+      "gameDateTime": "2027-01-09T16:30:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011055504901144",
+      "gameDate": "2027-01-10",
+      "gameDateTime": "2027-01-10T14:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011070164901143",
+      "gameDate": "2027-01-10",
+      "gameDateTime": "2027-01-10T14:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011060664901145",
+      "gameDate": "2027-01-10",
+      "gameDateTime": "2027-01-10T16:30:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011106644901146",
+      "gameDate": "2027-01-11",
+      "gameDateTime": "2027-01-11T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011216104901147",
+      "gameDate": "2027-01-12",
+      "gameDateTime": "2027-01-12T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011366064901148",
+      "gameDate": "2027-01-13",
+      "gameDateTime": "2027-01-13T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011470554901149",
+      "gameDate": "2027-01-14",
+      "gameDateTime": "2027-01-14T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011564604901150",
+      "gameDate": "2027-01-15",
+      "gameDateTime": "2027-01-15T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011650704901151",
+      "gameDate": "2027-01-16",
+      "gameDateTime": "2027-01-16T14:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011606104901152",
+      "gameDate": "2027-01-16",
+      "gameDateTime": "2027-01-16T16:30:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011755644901154",
+      "gameDate": "2027-01-17",
+      "gameDateTime": "2027-01-17T14:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011766164901153",
+      "gameDate": "2027-01-17",
+      "gameDateTime": "2027-01-17T14:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011760354901155",
+      "gameDate": "2027-01-17",
+      "gameDateTime": "2027-01-17T16:30:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011850064901156",
+      "gameDate": "2027-01-18",
+      "gameDateTime": "2027-01-18T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027011955164901157",
+      "gameDate": "2027-01-19",
+      "gameDateTime": "2027-01-19T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012010604901158",
+      "gameDate": "2027-01-20",
+      "gameDateTime": "2027-01-20T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012170644901159",
+      "gameDate": "2027-01-21",
+      "gameDateTime": "2027-01-21T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012255604901160",
+      "gameDate": "2027-01-22",
+      "gameDateTime": "2027-01-22T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012364104901162",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012366704901161",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T14:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012335504901163",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T16:30:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012406704901164",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012416604901165",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012435554901166",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T16:30:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012510664901168",
+      "gameDate": "2027-01-25",
+      "gameDateTime": "2027-01-25T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012550644901167",
+      "gameDate": "2027-01-25",
+      "gameDateTime": "2027-01-25T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012616064901170",
+      "gameDate": "2027-01-26",
+      "gameDateTime": "2027-01-26T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012670354901169",
+      "gameDate": "2027-01-26",
+      "gameDateTime": "2027-01-26T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012710554901172",
+      "gameDate": "2027-01-27",
+      "gameDateTime": "2027-01-27T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012750664901171",
+      "gameDate": "2027-01-27",
+      "gameDateTime": "2027-01-27T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012806354901174",
+      "gameDate": "2027-01-28",
+      "gameDateTime": "2027-01-28T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027012816644901173",
+      "gameDate": "2027-01-28",
+      "gameDateTime": "2027-01-28T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020335644901176",
+      "gameDate": "2027-02-03",
+      "gameDateTime": "2027-02-03T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020350164901175",
+      "gameDate": "2027-02-03",
+      "gameDateTime": "2027-02-03T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020410704901178",
+      "gameDate": "2027-02-04",
+      "gameDateTime": "2027-02-04T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020460064901177",
+      "gameDate": "2027-02-04",
+      "gameDateTime": "2027-02-04T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020550554901179",
+      "gameDate": "2027-02-05",
+      "gameDateTime": "2027-02-05T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020616704901181",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020664604901180",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020666064901182",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T16:30:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020710644901183",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T14:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020750604901184",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T14:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020735554901185",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T16:30:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020870664901186",
+      "gameDate": "2027-02-08",
+      "gameDateTime": "2027-02-08T14:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020806164901187",
+      "gameDate": "2027-02-08",
+      "gameDateTime": "2027-02-08T16:30:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020960104901188",
+      "gameDate": "2027-02-09",
+      "gameDateTime": "2027-02-09T14:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027020955354901189",
+      "gameDate": "2027-02-09",
+      "gameDateTime": "2027-02-09T16:30:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021064164901190",
+      "gameDate": "2027-02-10",
+      "gameDateTime": "2027-02-10T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021110664901191",
+      "gameDate": "2027-02-11",
+      "gameDateTime": "2027-02-11T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021250354901192",
+      "gameDate": "2027-02-12",
+      "gameDateTime": "2027-02-12T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021360664901193",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T14:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021370064901194",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T14:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021364554901195",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T16:30:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021406504901196",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021410164901197",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T14:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021460354901198",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T16:30:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021555704901199",
+      "gameDate": "2027-02-15",
+      "gameDateTime": "2027-02-15T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021666644901200",
+      "gameDate": "2027-02-16",
+      "gameDateTime": "2027-02-16T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021706604901202",
+      "gameDate": "2027-02-17",
+      "gameDateTime": "2027-02-17T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021770104901201",
+      "gameDate": "2027-02-17",
+      "gameDateTime": "2027-02-17T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021816504901204",
+      "gameDate": "2027-02-18",
+      "gameDateTime": "2027-02-18T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027021866354901203",
+      "gameDate": "2027-02-18",
+      "gameDateTime": "2027-02-18T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030416664901206",
+      "gameDate": "2027-03-04",
+      "gameDateTime": "2027-03-04T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030460554901205",
+      "gameDate": "2027-03-04",
+      "gameDateTime": "2027-03-04T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030506354901207",
+      "gameDate": "2027-03-05",
+      "gameDateTime": "2027-03-05T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030564704901208",
+      "gameDate": "2027-03-05",
+      "gameDateTime": "2027-03-05T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030616604901210",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030666504901209",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T14:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030655104901211",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T16:30:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030764064901212",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030770504901213",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T14:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030735104901214",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T16:30:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030816554901215",
+      "gameDate": "2027-03-08",
+      "gameDateTime": "2027-03-08T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030935704901216",
+      "gameDate": "2027-03-09",
+      "gameDateTime": "2027-03-09T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031064504901217",
+      "gameDate": "2027-03-10",
+      "gameDateTime": "2027-03-10T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031106554901218",
+      "gameDate": "2027-03-11",
+      "gameDateTime": "2027-03-11T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031250104901219",
+      "gameDate": "2027-03-12",
+      "gameDateTime": "2027-03-12T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031316354901221",
+      "gameDate": "2027-03-13",
+      "gameDateTime": "2027-03-13T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031370604901220",
+      "gameDate": "2027-03-13",
+      "gameDateTime": "2027-03-13T14:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031355664901222",
+      "gameDate": "2027-03-13",
+      "gameDateTime": "2027-03-13T16:30:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031410064901223",
+      "gameDate": "2027-03-14",
+      "gameDateTime": "2027-03-14T14:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031435644901224",
+      "gameDate": "2027-03-14",
+      "gameDateTime": "2027-03-14T14:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031466504901225",
+      "gameDate": "2027-03-14",
+      "gameDateTime": "2027-03-14T16:30:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031516604901226",
+      "gameDate": "2027-03-15",
+      "gameDateTime": "2027-03-15T19:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031610704901227",
+      "gameDate": "2027-03-16",
+      "gameDateTime": "2027-03-16T19:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031764664901228",
+      "gameDate": "2027-03-17",
+      "gameDateTime": "2027-03-17T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031850604901229",
+      "gameDate": "2027-03-18",
+      "gameDateTime": "2027-03-18T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027031935064901230",
+      "gameDate": "2027-03-19",
+      "gameDateTime": "2027-03-19T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032010554901232",
+      "gameDate": "2027-03-20",
+      "gameDateTime": "2027-03-20T14:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032060704901231",
+      "gameDate": "2027-03-20",
+      "gameDateTime": "2027-03-20T14:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032064504901233",
+      "gameDate": "2027-03-20",
+      "gameDateTime": "2027-03-20T16:30:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032106664901234",
+      "gameDate": "2027-03-21",
+      "gameDateTime": "2027-03-21T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032110504901235",
+      "gameDate": "2027-03-21",
+      "gameDateTime": "2027-03-21T16:30:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032135164901236",
+      "gameDate": "2027-03-21",
+      "gameDateTime": "2027-03-21T17:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032270554901237",
+      "gameDate": "2027-03-22",
+      "gameDateTime": "2027-03-22T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032366604901238",
+      "gameDate": "2027-03-23",
+      "gameDateTime": "2027-03-23T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032470354901239",
+      "gameDate": "2027-03-24",
+      "gameDateTime": "2027-03-24T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032555064901240",
+      "gameDate": "2027-03-25",
+      "gameDateTime": "2027-03-25T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032664104901241",
+      "gameDate": "2027-03-26",
+      "gameDateTime": "2027-03-26T19:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032706704901243",
+      "gameDate": "2027-03-27",
+      "gameDateTime": "2027-03-27T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032750354901242",
+      "gameDate": "2027-03-27",
+      "gameDateTime": "2027-03-27T14:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032716554901244",
+      "gameDate": "2027-03-27",
+      "gameDateTime": "2027-03-27T16:30:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032806644901245",
+      "gameDate": "2027-03-28",
+      "gameDateTime": "2027-03-28T14:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032810354901246",
+      "gameDate": "2027-03-28",
+      "gameDateTime": "2027-03-28T14:00:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032870164901247",
+      "gameDate": "2027-03-28",
+      "gameDateTime": "2027-03-28T16:30:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027032955504901248",
+      "gameDate": "2027-03-29",
+      "gameDateTime": "2027-03-29T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "창원 LG",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027033006164901249",
+      "gameDate": "2027-03-30",
+      "gameDateTime": "2027-03-30T19:00:00",
+      "homeTeamName": "수원 KT",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027033135664901250",
+      "gameDate": "2027-03-31",
+      "gameDateTime": "2027-03-31T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040155644901251",
+      "gameDate": "2027-04-01",
+      "gameDateTime": "2027-04-01T19:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040235604901252",
+      "gameDate": "2027-04-02",
+      "gameDateTime": "2027-04-02T19:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040316644901253",
+      "gameDate": "2027-04-03",
+      "gameDateTime": "2027-04-03T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040355664901254",
+      "gameDate": "2027-04-03",
+      "gameDateTime": "2027-04-03T14:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "고양 소노",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040310064901255",
+      "gameDate": "2027-04-03",
+      "gameDateTime": "2027-04-03T16:30:00",
+      "homeTeamName": "울산 현대모비스",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040435644901257",
+      "gameDate": "2027-04-04",
+      "gameDateTime": "2027-04-04T14:00:00",
+      "homeTeamName": "서울 삼성",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040450704901256",
+      "gameDate": "2027-04-04",
+      "gameDateTime": "2027-04-04T14:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040460104901258",
+      "gameDate": "2027-04-04",
+      "gameDateTime": "2027-04-04T16:30:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040566164901259",
+      "gameDate": "2027-04-05",
+      "gameDateTime": "2027-04-05T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040660554901260",
+      "gameDate": "2027-04-06",
+      "gameDateTime": "2027-04-06T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040766104901261",
+      "gameDate": "2027-04-07",
+      "gameDateTime": "2027-04-07T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040870644901262",
+      "gameDate": "2027-04-08",
+      "gameDateTime": "2027-04-08T19:00:00",
+      "homeTeamName": "안양 정관장",
+      "awayTeamName": "대구 한국가스공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040950164901264",
+      "gameDate": "2027-04-09",
+      "gameDateTime": "2027-04-09T19:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "원주 DB",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040960064901263",
+      "gameDate": "2027-04-09",
+      "gameDateTime": "2027-04-09T19:00:00",
+      "homeTeamName": "부산 KCC",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027040966554901265",
+      "gameDate": "2027-04-09",
+      "gameDateTime": "2027-04-09T19:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "서울 SK",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027041116104901268",
+      "gameDate": "2027-04-11",
+      "gameDateTime": "2027-04-11T14:00:00",
+      "homeTeamName": "원주 DB",
+      "awayTeamName": "울산 현대모비스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027041150064901267",
+      "gameDate": "2027-04-11",
+      "gameDateTime": "2027-04-11T14:00:00",
+      "homeTeamName": "창원 LG",
+      "awayTeamName": "수원 KT",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027041155354901269",
+      "gameDate": "2027-04-11",
+      "gameDateTime": "2027-04-11T14:00:00",
+      "homeTeamName": "서울 SK",
+      "awayTeamName": "서울 삼성",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027041164604901270",
+      "gameDate": "2027-04-11",
+      "gameDateTime": "2027-04-11T14:00:00",
+      "homeTeamName": "대구 한국가스공사",
+      "awayTeamName": "부산 KCC",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027041166704901266",
+      "gameDate": "2027-04-11",
+      "gameDateTime": "2027-04-11T14:00:00",
+      "homeTeamName": "고양 소노",
+      "awayTeamName": "안양 정관장",
+      "statusCode": "BEFORE"
+    }
+  ],
+  "wkbl": [
+    {
+      "gameId": "202612300470151",
+      "gameDate": "2026-12-30",
+      "gameDateTime": "2026-12-30T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701010470152",
+      "gameDate": "2027-01-01",
+      "gameDateTime": "2027-01-01T16:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701020470153",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T14:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701020470154",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T16:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701030470155",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T16:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701040470156",
+      "gameDate": "2027-01-04",
+      "gameDateTime": "2027-01-04T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701060470157",
+      "gameDate": "2027-01-06",
+      "gameDateTime": "2027-01-06T19:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701150470158",
+      "gameDate": "2027-01-15",
+      "gameDateTime": "2027-01-15T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701160470159",
+      "gameDate": "2027-01-16",
+      "gameDateTime": "2027-01-16T14:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701160470160",
+      "gameDate": "2027-01-16",
+      "gameDateTime": "2027-01-16T16:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701170470161",
+      "gameDate": "2027-01-17",
+      "gameDateTime": "2027-01-17T16:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701180470162",
+      "gameDate": "2027-01-18",
+      "gameDateTime": "2027-01-18T19:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701200470163",
+      "gameDate": "2027-01-20",
+      "gameDateTime": "2027-01-20T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701220470164",
+      "gameDate": "2027-01-22",
+      "gameDateTime": "2027-01-22T19:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701230470165",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T14:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701230470166",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T16:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701240470167",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T16:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701250470168",
+      "gameDate": "2027-01-25",
+      "gameDateTime": "2027-01-25T19:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701270470169",
+      "gameDate": "2027-01-27",
+      "gameDateTime": "2027-01-27T19:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701290470170",
+      "gameDate": "2027-01-29",
+      "gameDateTime": "2027-01-29T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701300470171",
+      "gameDate": "2027-01-30",
+      "gameDateTime": "2027-01-30T14:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701300470172",
+      "gameDate": "2027-01-30",
+      "gameDateTime": "2027-01-30T16:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202701310470173",
+      "gameDate": "2027-01-31",
+      "gameDateTime": "2027-01-31T16:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702010470174",
+      "gameDate": "2027-02-01",
+      "gameDateTime": "2027-02-01T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702030470175",
+      "gameDate": "2027-02-03",
+      "gameDateTime": "2027-02-03T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702050470176",
+      "gameDate": "2027-02-05",
+      "gameDateTime": "2027-02-05T19:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702060470177",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T14:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702060470178",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T16:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702070470179",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T16:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702080470180",
+      "gameDate": "2027-02-08",
+      "gameDateTime": "2027-02-08T16:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702100470181",
+      "gameDate": "2027-02-10",
+      "gameDateTime": "2027-02-10T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702120470182",
+      "gameDate": "2027-02-12",
+      "gameDateTime": "2027-02-12T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702130470183",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T14:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702130470184",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T16:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702140470185",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T16:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702150470186",
+      "gameDate": "2027-02-15",
+      "gameDateTime": "2027-02-15T19:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702170470187",
+      "gameDate": "2027-02-17",
+      "gameDateTime": "2027-02-17T19:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702190470188",
+      "gameDate": "2027-02-19",
+      "gameDateTime": "2027-02-19T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702200470189",
+      "gameDate": "2027-02-20",
+      "gameDateTime": "2027-02-20T14:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702200470190",
+      "gameDate": "2027-02-20",
+      "gameDateTime": "2027-02-20T16:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702210470191",
+      "gameDate": "2027-02-21",
+      "gameDateTime": "2027-02-21T16:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702220470192",
+      "gameDate": "2027-02-22",
+      "gameDateTime": "2027-02-22T19:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702240470193",
+      "gameDate": "2027-02-24",
+      "gameDateTime": "2027-02-24T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702260470194",
+      "gameDate": "2027-02-26",
+      "gameDateTime": "2027-02-26T19:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702270470195",
+      "gameDate": "2027-02-27",
+      "gameDateTime": "2027-02-27T14:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702270470196",
+      "gameDate": "2027-02-27",
+      "gameDateTime": "2027-02-27T16:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202702280470197",
+      "gameDate": "2027-02-28",
+      "gameDateTime": "2027-02-28T16:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202703010470198",
+      "gameDate": "2027-03-01",
+      "gameDateTime": "2027-03-01T16:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "202703030470199",
+      "gameDate": "2027-03-03",
+      "gameDateTime": "2027-03-03T19:00:00",
+      "homeTeamName": "우리은행",
+      "awayTeamName": "삼성생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030504701100",
+      "gameDate": "2027-03-05",
+      "gameDateTime": "2027-03-05T19:00:00",
+      "homeTeamName": "신한은행",
+      "awayTeamName": "BNK 썸",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030604701101",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T14:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "KB스타즈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030604701102",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T16:00:00",
+      "homeTeamName": "하나은행",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030704701103",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T16:00:00",
+      "homeTeamName": "삼성생명",
+      "awayTeamName": "신한은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030804701104",
+      "gameDate": "2027-03-08",
+      "gameDateTime": "2027-03-08T19:00:00",
+      "homeTeamName": "BNK 썸",
+      "awayTeamName": "우리은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "2027030904701105",
+      "gameDate": "2027-03-09",
+      "gameDateTime": "2027-03-09T19:00:00",
+      "homeTeamName": "KB스타즈",
+      "awayTeamName": "하나은행",
+      "statusCode": "BEFORE"
+    }
+  ],
+  "kovo_m": [
+    {
+      "gameId": "20261230023M103",
+      "gameDate": "2026-12-30",
+      "gameDateTime": "2026-12-30T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20261231023M105",
+      "gameDate": "2026-12-31",
+      "gameDateTime": "2026-12-31T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270101023M107",
+      "gameDate": "2027-01-01",
+      "gameDateTime": "2027-01-01T14:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270102023M109",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270103023M111",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T14:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270105023M113",
+      "gameDate": "2027-01-05",
+      "gameDateTime": "2027-01-05T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270106023M115",
+      "gameDate": "2027-01-06",
+      "gameDateTime": "2027-01-06T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270107023M117",
+      "gameDate": "2027-01-07",
+      "gameDateTime": "2027-01-07T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270108023M119",
+      "gameDate": "2027-01-08",
+      "gameDateTime": "2027-01-08T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270109023M121",
+      "gameDate": "2027-01-09",
+      "gameDateTime": "2027-01-09T14:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270110023M123",
+      "gameDate": "2027-01-10",
+      "gameDateTime": "2027-01-10T14:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270112023M125",
+      "gameDate": "2027-01-12",
+      "gameDateTime": "2027-01-12T19:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270120023M127",
+      "gameDate": "2027-01-20",
+      "gameDateTime": "2027-01-20T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270121023M129",
+      "gameDate": "2027-01-21",
+      "gameDateTime": "2027-01-21T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270122023M131",
+      "gameDate": "2027-01-22",
+      "gameDateTime": "2027-01-22T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270123023M133",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T14:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270124023M135",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270125023M137",
+      "gameDate": "2027-01-25",
+      "gameDateTime": "2027-01-25T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270126023M139",
+      "gameDate": "2027-01-26",
+      "gameDateTime": "2027-01-26T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270128023M141",
+      "gameDate": "2027-01-28",
+      "gameDateTime": "2027-01-28T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270129023M143",
+      "gameDate": "2027-01-29",
+      "gameDateTime": "2027-01-29T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270130023M145",
+      "gameDate": "2027-01-30",
+      "gameDateTime": "2027-01-30T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270131023M147",
+      "gameDate": "2027-01-31",
+      "gameDateTime": "2027-01-31T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270201023M149",
+      "gameDate": "2027-02-01",
+      "gameDateTime": "2027-02-01T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270202023M151",
+      "gameDate": "2027-02-02",
+      "gameDateTime": "2027-02-02T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270204023M153",
+      "gameDate": "2027-02-04",
+      "gameDateTime": "2027-02-04T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270205023M155",
+      "gameDate": "2027-02-05",
+      "gameDateTime": "2027-02-05T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270206023M157",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T14:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270207023M159",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270208023M161",
+      "gameDate": "2027-02-08",
+      "gameDateTime": "2027-02-08T14:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270209023M163",
+      "gameDate": "2027-02-09",
+      "gameDateTime": "2027-02-09T14:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270211023M165",
+      "gameDate": "2027-02-11",
+      "gameDateTime": "2027-02-11T19:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270212023M167",
+      "gameDate": "2027-02-12",
+      "gameDateTime": "2027-02-12T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270213023M169",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T14:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270214023M171",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270216023M173",
+      "gameDate": "2027-02-16",
+      "gameDateTime": "2027-02-16T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270217023M175",
+      "gameDate": "2027-02-17",
+      "gameDateTime": "2027-02-17T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270218023M177",
+      "gameDate": "2027-02-18",
+      "gameDateTime": "2027-02-18T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270219023M179",
+      "gameDate": "2027-02-19",
+      "gameDateTime": "2027-02-19T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270220023M181",
+      "gameDate": "2027-02-20",
+      "gameDateTime": "2027-02-20T14:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270221023M183",
+      "gameDate": "2027-02-21",
+      "gameDateTime": "2027-02-21T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270223023M185",
+      "gameDate": "2027-02-23",
+      "gameDateTime": "2027-02-23T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270224023M187",
+      "gameDate": "2027-02-24",
+      "gameDateTime": "2027-02-24T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270225023M189",
+      "gameDate": "2027-02-25",
+      "gameDateTime": "2027-02-25T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270226023M191",
+      "gameDate": "2027-02-26",
+      "gameDateTime": "2027-02-26T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270227023M193",
+      "gameDate": "2027-02-27",
+      "gameDateTime": "2027-02-27T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270228023M195",
+      "gameDate": "2027-02-28",
+      "gameDateTime": "2027-02-28T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270301023M197",
+      "gameDate": "2027-03-01",
+      "gameDateTime": "2027-03-01T14:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270303023M199",
+      "gameDate": "2027-03-03",
+      "gameDateTime": "2027-03-03T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270304023M201",
+      "gameDate": "2027-03-04",
+      "gameDateTime": "2027-03-04T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270305023M203",
+      "gameDate": "2027-03-05",
+      "gameDateTime": "2027-03-05T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270306023M205",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270307023M207",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T14:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270309023M209",
+      "gameDate": "2027-03-09",
+      "gameDateTime": "2027-03-09T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270310023M211",
+      "gameDate": "2027-03-10",
+      "gameDateTime": "2027-03-10T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270311023M213",
+      "gameDate": "2027-03-11",
+      "gameDateTime": "2027-03-11T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270312023M215",
+      "gameDate": "2027-03-12",
+      "gameDateTime": "2027-03-12T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270313023M217",
+      "gameDate": "2027-03-13",
+      "gameDateTime": "2027-03-13T14:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270314023M219",
+      "gameDate": "2027-03-14",
+      "gameDateTime": "2027-03-14T14:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270316023M221",
+      "gameDate": "2027-03-16",
+      "gameDateTime": "2027-03-16T19:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270317023M223",
+      "gameDate": "2027-03-17",
+      "gameDateTime": "2027-03-17T19:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270318023M225",
+      "gameDate": "2027-03-18",
+      "gameDateTime": "2027-03-18T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270319023M227",
+      "gameDate": "2027-03-19",
+      "gameDateTime": "2027-03-19T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270320023M229",
+      "gameDate": "2027-03-20",
+      "gameDateTime": "2027-03-20T14:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270321023M231",
+      "gameDate": "2027-03-21",
+      "gameDateTime": "2027-03-21T14:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270323023M233",
+      "gameDate": "2027-03-23",
+      "gameDateTime": "2027-03-23T19:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270324023M235",
+      "gameDate": "2027-03-24",
+      "gameDateTime": "2027-03-24T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270325023M237",
+      "gameDate": "2027-03-25",
+      "gameDateTime": "2027-03-25T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "대한항공",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270326023M239",
+      "gameDate": "2027-03-26",
+      "gameDateTime": "2027-03-26T19:00:00",
+      "homeTeamName": "KB손해보험",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270327023M241",
+      "gameDate": "2027-03-27",
+      "gameDateTime": "2027-03-27T14:00:00",
+      "homeTeamName": "현대캐피탈",
+      "awayTeamName": "우리카드",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270328023M243",
+      "gameDate": "2027-03-28",
+      "gameDateTime": "2027-03-28T14:00:00",
+      "homeTeamName": "OK저축은행",
+      "awayTeamName": "삼성화재",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270330023M245",
+      "gameDate": "2027-03-30",
+      "gameDateTime": "2027-03-30T19:00:00",
+      "homeTeamName": "한국전력",
+      "awayTeamName": "현대캐피탈",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270331023M247",
+      "gameDate": "2027-03-31",
+      "gameDateTime": "2027-03-31T19:00:00",
+      "homeTeamName": "대한항공",
+      "awayTeamName": "OK저축은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270401023M249",
+      "gameDate": "2027-04-01",
+      "gameDateTime": "2027-04-01T19:00:00",
+      "homeTeamName": "삼성화재",
+      "awayTeamName": "KB손해보험",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270402023M251",
+      "gameDate": "2027-04-02",
+      "gameDateTime": "2027-04-02T19:00:00",
+      "homeTeamName": "우리카드",
+      "awayTeamName": "한국전력",
+      "statusCode": "BEFORE"
+    }
+  ],
+  "kovo_w": [
+    {
+      "gameId": "20261230023F104",
+      "gameDate": "2026-12-30",
+      "gameDateTime": "2026-12-30T19:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20261231023F106",
+      "gameDate": "2026-12-31",
+      "gameDateTime": "2026-12-31T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270101023F108",
+      "gameDate": "2027-01-01",
+      "gameDateTime": "2027-01-01T16:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270102023F110",
+      "gameDate": "2027-01-02",
+      "gameDateTime": "2027-01-02T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270103023F112",
+      "gameDate": "2027-01-03",
+      "gameDateTime": "2027-01-03T16:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270105023F114",
+      "gameDate": "2027-01-05",
+      "gameDateTime": "2027-01-05T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270106023F116",
+      "gameDate": "2027-01-06",
+      "gameDateTime": "2027-01-06T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270107023F118",
+      "gameDate": "2027-01-07",
+      "gameDateTime": "2027-01-07T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270108023F120",
+      "gameDate": "2027-01-08",
+      "gameDateTime": "2027-01-08T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270109023F122",
+      "gameDate": "2027-01-09",
+      "gameDateTime": "2027-01-09T16:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270110023F124",
+      "gameDate": "2027-01-10",
+      "gameDateTime": "2027-01-10T16:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270112023F126",
+      "gameDate": "2027-01-12",
+      "gameDateTime": "2027-01-12T19:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270120023F128",
+      "gameDate": "2027-01-20",
+      "gameDateTime": "2027-01-20T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270121023F130",
+      "gameDate": "2027-01-21",
+      "gameDateTime": "2027-01-21T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270122023F132",
+      "gameDate": "2027-01-22",
+      "gameDateTime": "2027-01-22T19:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270123023F134",
+      "gameDate": "2027-01-23",
+      "gameDateTime": "2027-01-23T16:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270124023F136",
+      "gameDate": "2027-01-24",
+      "gameDateTime": "2027-01-24T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270125023F138",
+      "gameDate": "2027-01-25",
+      "gameDateTime": "2027-01-25T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270126023F140",
+      "gameDate": "2027-01-26",
+      "gameDateTime": "2027-01-26T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270128023F142",
+      "gameDate": "2027-01-28",
+      "gameDateTime": "2027-01-28T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270129023F144",
+      "gameDate": "2027-01-29",
+      "gameDateTime": "2027-01-29T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270130023F146",
+      "gameDate": "2027-01-30",
+      "gameDateTime": "2027-01-30T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270131023F148",
+      "gameDate": "2027-01-31",
+      "gameDateTime": "2027-01-31T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270201023F150",
+      "gameDate": "2027-02-01",
+      "gameDateTime": "2027-02-01T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270202023F152",
+      "gameDate": "2027-02-02",
+      "gameDateTime": "2027-02-02T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270204023F154",
+      "gameDate": "2027-02-04",
+      "gameDateTime": "2027-02-04T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270205023F156",
+      "gameDate": "2027-02-05",
+      "gameDateTime": "2027-02-05T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270206023F158",
+      "gameDate": "2027-02-06",
+      "gameDateTime": "2027-02-06T16:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270207023F160",
+      "gameDate": "2027-02-07",
+      "gameDateTime": "2027-02-07T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270208023F162",
+      "gameDate": "2027-02-08",
+      "gameDateTime": "2027-02-08T16:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270209023F164",
+      "gameDate": "2027-02-09",
+      "gameDateTime": "2027-02-09T16:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270211023F166",
+      "gameDate": "2027-02-11",
+      "gameDateTime": "2027-02-11T19:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270212023F168",
+      "gameDate": "2027-02-12",
+      "gameDateTime": "2027-02-12T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270213023F170",
+      "gameDate": "2027-02-13",
+      "gameDateTime": "2027-02-13T16:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270214023F172",
+      "gameDate": "2027-02-14",
+      "gameDateTime": "2027-02-14T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270216023F174",
+      "gameDate": "2027-02-16",
+      "gameDateTime": "2027-02-16T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270217023F176",
+      "gameDate": "2027-02-17",
+      "gameDateTime": "2027-02-17T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270218023F178",
+      "gameDate": "2027-02-18",
+      "gameDateTime": "2027-02-18T19:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270219023F180",
+      "gameDate": "2027-02-19",
+      "gameDateTime": "2027-02-19T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270220023F182",
+      "gameDate": "2027-02-20",
+      "gameDateTime": "2027-02-20T16:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270221023F184",
+      "gameDate": "2027-02-21",
+      "gameDateTime": "2027-02-21T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270223023F186",
+      "gameDate": "2027-02-23",
+      "gameDateTime": "2027-02-23T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270224023F188",
+      "gameDate": "2027-02-24",
+      "gameDateTime": "2027-02-24T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270225023F190",
+      "gameDate": "2027-02-25",
+      "gameDateTime": "2027-02-25T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270226023F192",
+      "gameDate": "2027-02-26",
+      "gameDateTime": "2027-02-26T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270227023F194",
+      "gameDate": "2027-02-27",
+      "gameDateTime": "2027-02-27T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270228023F196",
+      "gameDate": "2027-02-28",
+      "gameDateTime": "2027-02-28T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270301023F198",
+      "gameDate": "2027-03-01",
+      "gameDateTime": "2027-03-01T16:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270303023F200",
+      "gameDate": "2027-03-03",
+      "gameDateTime": "2027-03-03T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270304023F202",
+      "gameDate": "2027-03-04",
+      "gameDateTime": "2027-03-04T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270305023F204",
+      "gameDate": "2027-03-05",
+      "gameDateTime": "2027-03-05T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270306023F206",
+      "gameDate": "2027-03-06",
+      "gameDateTime": "2027-03-06T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270307023F208",
+      "gameDate": "2027-03-07",
+      "gameDateTime": "2027-03-07T16:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270309023F210",
+      "gameDate": "2027-03-09",
+      "gameDateTime": "2027-03-09T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270310023F212",
+      "gameDate": "2027-03-10",
+      "gameDateTime": "2027-03-10T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270311023F214",
+      "gameDate": "2027-03-11",
+      "gameDateTime": "2027-03-11T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270312023F216",
+      "gameDate": "2027-03-12",
+      "gameDateTime": "2027-03-12T19:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270313023F218",
+      "gameDate": "2027-03-13",
+      "gameDateTime": "2027-03-13T16:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270314023F220",
+      "gameDate": "2027-03-14",
+      "gameDateTime": "2027-03-14T16:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270316023F222",
+      "gameDate": "2027-03-16",
+      "gameDateTime": "2027-03-16T19:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270317023F224",
+      "gameDate": "2027-03-17",
+      "gameDateTime": "2027-03-17T19:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270318023F226",
+      "gameDate": "2027-03-18",
+      "gameDateTime": "2027-03-18T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270319023F228",
+      "gameDate": "2027-03-19",
+      "gameDateTime": "2027-03-19T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270320023F230",
+      "gameDate": "2027-03-20",
+      "gameDateTime": "2027-03-20T16:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270321023F232",
+      "gameDate": "2027-03-21",
+      "gameDateTime": "2027-03-21T16:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270323023F234",
+      "gameDate": "2027-03-23",
+      "gameDateTime": "2027-03-23T19:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270324023F236",
+      "gameDate": "2027-03-24",
+      "gameDateTime": "2027-03-24T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270325023F238",
+      "gameDate": "2027-03-25",
+      "gameDateTime": "2027-03-25T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "GS칼텍스",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270326023F240",
+      "gameDate": "2027-03-26",
+      "gameDateTime": "2027-03-26T19:00:00",
+      "homeTeamName": "흥국생명",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270327023F242",
+      "gameDate": "2027-03-27",
+      "gameDateTime": "2027-03-27T16:00:00",
+      "homeTeamName": "한국도로공사",
+      "awayTeamName": "현대건설",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270328023F244",
+      "gameDate": "2027-03-28",
+      "gameDateTime": "2027-03-28T16:00:00",
+      "homeTeamName": "정관장",
+      "awayTeamName": "SOOP",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270330023F246",
+      "gameDate": "2027-03-30",
+      "gameDateTime": "2027-03-30T19:00:00",
+      "homeTeamName": "IBK기업은행",
+      "awayTeamName": "한국도로공사",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270331023F248",
+      "gameDate": "2027-03-31",
+      "gameDateTime": "2027-03-31T19:00:00",
+      "homeTeamName": "GS칼텍스",
+      "awayTeamName": "정관장",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270401023F250",
+      "gameDate": "2027-04-01",
+      "gameDateTime": "2027-04-01T19:00:00",
+      "homeTeamName": "SOOP",
+      "awayTeamName": "흥국생명",
+      "statusCode": "BEFORE"
+    },
+    {
+      "gameId": "20270402023F252",
+      "gameDate": "2027-04-02",
+      "gameDateTime": "2027-04-02T19:00:00",
+      "homeTeamName": "현대건설",
+      "awayTeamName": "IBK기업은행",
+      "statusCode": "BEFORE"
+    }
+  ]
+}

@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import requests
 
+from config.settings import RAW_DIR
+
 NAVER_SCHED_URL = "https://api-gw.sports.naver.com/schedule/games"
-NAVER_HEADERS = {"User-Agent": "Mozilla/5.0"}
+NAVER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://m.sports.naver.com/",
+    "Origin": "https://m.sports.naver.com",
+}
 
 # League config: key -> (upperCategoryId, categoryId, Korean label, sport_type)
 KR_LEAGUES: dict[str, dict[str, str]] = {
@@ -78,6 +85,19 @@ def kr_team_ko(league_key: str, code: str) -> str:
     return LEAGUE_TEAMS.get(league_key, {}).get(code, (code, code, []))[0]
 
 
+def load_cached_kr_schedule(league_key: str, from_date: str, to_date: str) -> list[dict[str, Any]]:
+    """Fallback to pre-cached full 2026-27 Korean season schedule when cloud IPs are blocked by Naver."""
+    p = RAW_DIR / "kr_season_schedule.json"
+    if not p.exists():
+        return []
+    try:
+        all_sched = json.loads(p.read_text(encoding="utf-8"))
+        games = all_sched.get(league_key, []) or []
+        return [g for g in games if from_date <= str(g.get("gameDate", ""))[:10] <= to_date]
+    except Exception:
+        return []
+
+
 def fetch_naver_schedule(league_key: str, from_date: str, to_date: str) -> list[dict[str, Any]]:
     cfg = KR_LEAGUES[league_key]
     params = {
@@ -89,8 +109,11 @@ def fetch_naver_schedule(league_key: str, from_date: str, to_date: str) -> list[
         "size": 120,
     }
     try:
-        r = requests.get(NAVER_SCHED_URL, params=params, headers=NAVER_HEADERS, timeout=15)
+        r = requests.get(NAVER_SCHED_URL, params=params, headers=NAVER_HEADERS, timeout=8)
         r.raise_for_status()
-        return r.json().get("result", {}).get("games", []) or []
+        games = r.json().get("result", {}).get("games", []) or []
+        if games:
+            return games
     except Exception:
-        return []
+        pass
+    return load_cached_kr_schedule(league_key, from_date, to_date)
