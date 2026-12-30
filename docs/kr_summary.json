@@ -1,33 +1,4 @@
 {
-  "updated_kst": "2026-12-29 15:35 KST",
-  "leagues": {
-    "kbl": {
-      "label": "KBL 남자농구",
-      "sport": "basketball",
-      "slate_date": "2026-12-29",
-      "games_count": 1,
-      "backtest_win_acc": 0.5149
-    },
-    "wkbl": {
-      "label": "WKBL 여자농구",
-      "sport": "basketball",
-      "slate_date": "2026-12-30",
-      "games_count": 1,
-      "backtest_win_acc": 0.5417
-    },
-    "kovo_m": {
-      "label": "V-리그 남자배구",
-      "sport": "volleyball",
-      "slate_date": "2026-12-29",
-      "games_count": 1,
-      "backtest_win_acc": 0.6557
-    },
-    "kovo_w": {
-      "label": "V-리그 여자배구",
-      "sport": "volleyball",
-      "slate_date": "2026-12-29",
-      "games_count": 1,
-      "backtest_win_acc": 0.7302
-    }
-  }
+  "updated_kst": "2026-12-30 13:30 KST",
+  "leagues": {}
 }
