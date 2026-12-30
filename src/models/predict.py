@@ -28,6 +28,20 @@ def _confidence_tier(prob: float, edge_pts: float | None = None) -> str:
     return "C"
 
 
+def _ml_value_tier(prob: float, pick_odds: float | None) -> str:
+    """Assign Moneyline A/B/C tier strictly by VALUE (ban <1.45 low-odds trash favorites from A-tier!)."""
+    if pick_odds is not None and pick_odds > 1.0:
+        ev_pct = (prob * pick_odds - 1.0) * 100.0
+        if pick_odds < 1.45:
+            return "B" if ev_pct >= 3.0 else "C"
+        if ev_pct >= 3.5:
+            return "A"
+        if ev_pct >= 0.0:
+            return "B"
+        return "C"
+    return _confidence_tier(prob)
+
+
 def predict_slate(
     games: list[dict[str, Any]],
     bundle: dict[str, Any],
@@ -283,7 +297,7 @@ def predict_slate(
                 "pick_team": ml_pick_team,
                 "pick_ko": team_ko(ml_pick_team),
                 "pick_prob": round(ml_pick_prob, 4),
-                "tier": _confidence_tier(ml_pick_prob),
+                "tier": _ml_value_tier(ml_pick_prob, home_ml_dec if ml_pick_side == "HOME" else away_ml_dec),
                 "home_ml_decimal": home_ml_dec,
                 "away_ml_decimal": away_ml_dec,
                 "market_home_prob": market_home_prob,

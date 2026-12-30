@@ -1136,39 +1136,53 @@ async function buildComboRecommendation(mode, count, data, liveGames, patterns) 
     };
   }
 
-  // 2) PRE-GAME COMBO MODE (only upcoming/unstarted games)
+  // 2) PRE-GAME COMBO MODE (only upcoming/unstarted games — STRICT BAN on <1.45 low-odds trash favorites!)
   const upcoming = preGames.filter((g) => {
     const lg = liveByPair.get(`${g.away_team}@${g.home_team}`);
     return !lg || lg.state === "pre";
   });
   const pool = upcoming.length >= legs ? upcoming : preGames;
 
-  // Safe combo: highest calibrated Moneyline probabilities
-  const safeSorted = [...pool].sort((a, b) => (b.moneyline?.pick_prob || 0) - (a.moneyline?.pick_prob || 0)).slice(0, legs);
-  const safeProb = safeSorted.reduce((acc, g) => acc * (g.moneyline?.pick_prob || 0.5), 1.0);
-
-  // Value combo: highest Spread/Total edges (1 per game)
+  // Value combo: highest Spread / Total / playable ML (odds >= 1.45 & EV+) — 1 best pick per game!
   const valCands = [];
   for (const g of pool) {
-    if (g.spread?.pick_ko && g.spread.edge_pts != null) {
+    if (g.spread?.pick_ko && g.spread.edge_pts != null && (g.spread.cover_prob || 0) >= 0.53) {
+      const ev = ((g.spread.cover_prob * 1.90) - 1.0) * 100.0;
       valCands.push({
         key: g.game_key,
-        edge: g.spread.edge_pts,
-        prob: g.spread.cover_prob || 0.55,
-        text: `${g.away_ko}@${g.home_ko} → <b>${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)}</b> (커버 ${fmtPct(g.spread.cover_prob)}, 엣지 ${g.spread.edge_pts}점)`,
+        ev,
+        prob: g.spread.cover_prob,
+        odds: 1.90,
+        text: `${g.away_ko}@${g.home_ko} → <b>${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)}</b> (커버 ${fmtPct(g.spread.cover_prob)}, EV <b>+${ev.toFixed(1)}%</b>)`,
       });
     }
-    if (g.total?.pick && g.total.edge_pts != null) {
+    if (g.total?.pick && g.total.edge_pts != null && (g.total.hit_prob || 0) >= 0.53) {
       const dir = g.total.pick === "OVER" ? "오버" : "언더";
+      const ev = ((g.total.hit_prob * 1.90) - 1.0) * 100.0;
       valCands.push({
         key: g.game_key,
-        edge: g.total.edge_pts,
-        prob: g.total.hit_prob || 0.55,
-        text: `${g.away_ko}@${g.home_ko} → <b>${dir} ${g.total.market_total_line}</b> (예상 ${g.total.pred_total}, 확률 ${fmtPct(g.total.hit_prob)})`,
+        ev,
+        prob: g.total.hit_prob,
+        odds: 1.90,
+        text: `${g.away_ko}@${g.home_ko} → <b>${dir} ${g.total.market_total_line}</b> (예상 ${g.total.pred_total}, 확률 ${fmtPct(g.total.hit_prob)}, EV <b>+${ev.toFixed(1)}%</b>)`,
       });
+    }
+    const ml = g.moneyline || {};
+    const mlOdds = ml.pick_team === g.home_team ? ml.home_ml_decimal : ml.away_ml_decimal;
+    if (mlOdds && mlOdds >= 1.45 && ml.pick_prob) {
+      const ev = (ml.pick_prob * mlOdds - 1.0) * 100.0;
+      if (ev >= 1.5) {
+        valCands.push({
+          key: g.game_key,
+          ev,
+          prob: ml.pick_prob,
+          odds: mlOdds,
+          text: `${g.away_ko}@${g.home_ko} → <b>${ml.pick_ko} 승</b> @${mlOdds.toFixed(2)} (승률 ${fmtPct(ml.pick_prob)}, EV <b>+${ev.toFixed(1)}%</b>)`,
+        });
+      }
     }
   }
-  valCands.sort((a, b) => b.prob - a.prob || b.edge - a.edge);
+  valCands.sort((a, b) => b.ev - a.ev || b.prob - a.prob);
   const valChosen = [];
   const seen = new Set();
   for (const v of valCands) {
@@ -1178,21 +1192,40 @@ async function buildComboRecommendation(mode, count, data, liveGames, patterns) 
     if (valChosen.length >= legs) break;
   }
   const valProb = valChosen.reduce((acc, v) => acc * v.prob, 1.0);
+  const valEstOdds = valChosen.reduce((acc, v) => acc * v.odds, 1.0);
+
+  // Quarter 1H/1Q sniper combo as 2nd option (zero 1.1~1.3 low-odds trash!)
+  const qCands = [];
+  for (const g of pool) {
+    const h1 = g.quarters?.first_half;
+    if (h1 && h1.pick_prob >= 0.60) {
+      qCands.push({
+        key: g.game_key,
+        prob: h1.pick_prob,
+        text: `${g.away_ko}@${g.home_ko} → <b>전반(1H) ${h1.pick_ko}</b> (${fmtPct(h1.pick_prob)}, 예상 ${h1.away}-${h1.home})`,
+      });
+    }
+  }
+  qCands.sort((a, b) => b.prob - a.prob);
+  const qChosen = qCands.slice(0, legs);
+  const qProb = qChosen.reduce((acc, x) => acc * x.prob, 1.0);
 
   const lines = [
-    `🎯 <b>오늘의 NBA ${labelN} AI 추천 조합</b> (${upcoming.length ? `미시작 ${upcoming.length}경기 기준` : `전체 ${pool.length}경기 기준`})`,
-    `\n🛡️ <b>[안정형 ${labelN} — 승패 코어]</b>`,
+    `🎯 <b>오늘의 NBA 실전 밸류 ${labelN} 추천</b> (${upcoming.length ? `미시작 ${upcoming.length}경기` : `전체 ${pool.length}경기`} · <i>1.45↓ 똥배 제외</i>)`,
   ];
-  safeSorted.forEach((g, i) => {
-    const ml = g.moneyline;
-    lines.push(`${i + 1}폴. ${g.away_ko}@${g.home_ko} → <b>${ml.pick_ko} 승</b> (${fmtPct(ml.pick_prob)}, ${tierBadge(ml.tier)})`);
-  });
-  lines.push(`• 합산 추정 적중률: <b>${(safeProb * 100).toFixed(1)}%</b> (적정 합산배당 ${(1 / Math.max(safeProb, 0.05)).toFixed(2)}+)`);
 
   if (valChosen.length) {
-    lines.push(`\n🔥 <b>[밸류형 ${labelN} — 핸디·언오버 최고 엣지]</b>`);
+    lines.push(`\n🔥 <b>[실전 밸류 ${labelN} — 핸디·언오버·밸류승 최고 EV]</b>`);
     valChosen.forEach((v, i) => lines.push(`${i + 1}폴. ${v.text}`));
-    lines.push(`• 합산 추정 적중률: <b>${(valProb * 100).toFixed(1)}%</b> (적정 합산배당 ${(1 / Math.max(valProb, 0.05)).toFixed(2)}+)`);
+    lines.push(`• 합산 적중률 <b>${(valProb * 100).toFixed(1)}%</b> | 예상 합산배당 ~<b>${valEstOdds.toFixed(2)}배</b> (적정 ${(1 / Math.max(valProb, 0.05)).toFixed(2)}+)`);
+  } else {
+    lines.push(`\n⚠️ 오늘은 EV+ 조건을 충족하는 핸디·언오버 조합 자리가 부족합니다. 무리한 진입보다 라이브 체크 추천!`);
+  }
+
+  if (qChosen.length >= 2) {
+    lines.push(`\n⏱️ <b>[전반(1H) 스나이퍼 ${labelN}]</b>`);
+    qChosen.forEach((v, i) => lines.push(`${i + 1}폴. ${v.text}`));
+    lines.push(`• 합산 적중률 <b>${(qProb * 100).toFixed(1)}%</b> (적정 ${(1 / Math.max(qProb, 0.05)).toFixed(2)}+)`);
   }
 
   return {
@@ -1652,19 +1685,74 @@ function formatQuarterDetail(g, idx) {
 
 function formatTierA(data) {
   const games = data.today_predictions || [];
-  const mlList = [], spList = [], totList = [];
+  const spList = [], totList = [], mlList = [], qList = [];
+
   for (const g of games) {
     const m = `${g.away_ko}@${g.home_ko}`;
-    if (g.moneyline?.tier === "A") mlList.push(`• <b>${g.moneyline.pick_ko} 승</b> (${fmtPct(g.moneyline.pick_prob)}) — ${m}`);
-    if (g.spread?.tier === "A" && g.spread.pick_ko) spList.push(`• <b>${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)}</b> (커버 ${fmtPct(g.spread.cover_prob)}, 엣지 ${g.spread.edge_pts}점) — ${m}`);
-    if (g.total?.tier === "A" && g.total.pick) totList.push(`• <b>${g.total.pick === "OVER" ? "오버" : "언더"} ${g.total.market_total_line}</b> (예상 ${g.total.pred_total}, 확률 ${fmtPct(g.total.hit_prob)}) — ${m}`);
+
+    // 1) Spread: A-tier OR strong B-tier (cover >= 55% => EV +4.5%+ at 1.90!)
+    if (g.spread?.pick_ko && g.spread.market_home_spread != null) {
+      const cp = Number(g.spread.cover_prob || 0);
+      if (g.spread.tier === "A" || cp >= 0.55) {
+        const ev = (cp * 1.90 - 1.0) * 100.0;
+        const badge = g.spread.tier === "A" ? "🔥A" : "✅B+";
+        spList.push({
+          ev,
+          line: `• ${badge} <b>${g.spread.pick_ko} ${fmtSign(g.spread.pick_line)}</b> (커버 ${fmtPct(cp)} · 1.90기준 EV <b>+${ev.toFixed(1)}%</b>) — ${m}`,
+        });
+      }
+    }
+
+    // 2) Over/Under: A-tier OR strong B-tier (hit >= 55% => EV +4.5%+ at 1.90!)
+    if (g.total?.pick && g.total.market_total_line != null) {
+      const hp = Number(g.total.hit_prob || 0);
+      if (g.total.tier === "A" || hp >= 0.55) {
+        const ev = (hp * 1.90 - 1.0) * 100.0;
+        const badge = g.total.tier === "A" ? "🔥A" : "✅B+";
+        const dir = g.total.pick === "OVER" ? "오버" : "언더";
+        totList.push({
+          ev,
+          line: `• ${badge} <b>${dir} ${g.total.market_total_line}</b> (예상 ${g.total.pred_total} · 확률 ${fmtPct(hp)} · EV <b>+${ev.toFixed(1)}%</b>) — ${m}`,
+        });
+      }
+    }
+
+    // 3) Moneyline: STRICT BAN on < 1.45 low-odds trash favorites & negative-EV picks!
+    const ml = g.moneyline || {};
+    const pickOdds = ml.pick_team === g.home_team ? ml.home_ml_decimal : ml.away_ml_decimal;
+    if (pickOdds && pickOdds >= 1.45 && ml.pick_prob) {
+      const ev = (ml.pick_prob * pickOdds - 1.0) * 100.0;
+      if (ev >= 2.0) {
+        mlList.push({
+          ev,
+          line: `• 🔥 <b>${ml.pick_ko} 승</b> @<b>${pickOdds.toFixed(2)}배</b> (승률 ${fmtPct(ml.pick_prob)} · EV <b>+${ev.toFixed(1)}%</b>) — ${m}`,
+        });
+      }
+    }
+
+    // 4) High-confidence 1H Quarter pick (playable ~1.85-1.90 handicap/ML!)
+    const h1 = g.quarters?.first_half;
+    if (h1 && h1.pick_prob >= 0.64) {
+      qList.push({
+        p: h1.pick_prob,
+        line: `• ⏱️ <b>전반(1H) ${h1.pick_ko}</b> (${fmtPct(h1.pick_prob)}, 예상 ${h1.away}-${h1.home}) — ${m}`,
+      });
+    }
   }
+
+  spList.sort((a, b) => b.ev - a.ev);
+  totList.sort((a, b) => b.ev - a.ev);
+  mlList.sort((a, b) => b.ev - a.ev);
+  qList.sort((a, b) => b.p - a.p);
+
   return {
     text: [
-      `🔥 <b>오늘의 A등급 핵심 추천 픽 (${data.slate_date})</b>`,
-      "\n<b>[승패]</b>\n" + (mlList.length ? mlList.join("\n") : "• 해당 없음"),
-      "\n<b>[점수 핸디캡]</b>\n" + (spList.length ? spList.join("\n") : "• 해당 없음"),
-      "\n<b>[오버 / 언더]</b>\n" + (totList.length ? totList.join("\n") : "• 해당 없음"),
+      `🔥 <b>오늘의 NBA 실전 밸류 A등급 픽 (${data.slate_date})</b>`,
+      `<i>(1.45배 미만 똥배·마이너스 EV 일반승 자동 제외!)</i>`,
+      "\n<b>[점수 핸디캡 — 실전 메인]</b>\n" + (spList.length ? spList.map((x) => x.line).join("\n") : "• 해당 없음"),
+      "\n<b>[오버 / 언더 — 실전 메인]</b>\n" + (totList.length ? totList.map((x) => x.line).join("\n") : "• 해당 없음"),
+      "\n<b>[승패 밸류 (1.45배↑ · EV+만)]</b>\n" + (mlList.length ? mlList.map((x) => x.line).join("\n") : "• 오늘 1.45배+ 가치 승패 없음 (똥배 제외 → 위 핸디/언오버 추천)"),
+      ...(qList.length ? ["\n<b>[전반(1H) 고신뢰 스나이퍼]</b>\n" + qList.slice(0, 3).map((x) => x.line).join("\n")] : []),
     ].join("\n"),
     markup: buildMainMenuKeyboard(),
   };
