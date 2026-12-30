@@ -1843,6 +1843,164 @@ async function askGeminiAnalyst(userQuestion, data, focusGame = null, liveGames 
   return null;
 }
 
+async function analyzeBetScreenshot(token, chatId, fileId, mimeType, captionText) {
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+  if (!apiKey) return "⚠️ GEMINI_API_KEY가 설정되지 않아 이미지를 분석할 수 없습니다.";
+
+  // 1) Download image + load NBA/KR/Live/Bankroll in parallel!
+  const [fileRes, nbaData, liveGames, krAll, ldWrap] = await Promise.all([
+    tgCall(token, "getFile", { file_id: fileId }).catch(() => null),
+    loadNbaData().catch(() => null),
+    fetchLiveScoreboard().catch(() => []),
+    kr.loadKrAllData().catch(() => ({})),
+    ledgerMod.loadLedger(token, chatId).catch(() => ({ ledger: { seed: 600000, bets: [] } })),
+  ]);
+
+  const fpath = fileRes?.result?.file_path;
+  if (!fpath) return "⚠️ 이미지를 불러오지 못했습니다. 다시 캡처해서 보내주세요.";
+
+  const imgResp = await fetchT(`https://api.telegram.org/file/bot${token}/${fpath}`, { cache: "no-store" }, 5000);
+  if (!imgResp.ok) return "⚠️ 이미지 다운로드에 실패했습니다.";
+  const imgBuf = Buffer.from(await imgResp.arrayBuffer());
+  const imgB64 = imgBuf.toString("base64");
+
+  // Fetch live boxscores for active NBA games (if any)
+  const nbaGames = nbaData?.today_predictions || [];
+  const activeLive = (liveGames || []).filter((l) => l.state === "in").slice(0, 5);
+  const liveBoxMap = new Map();
+  if (activeLive.length) {
+    const boxes = await Promise.all(
+      activeLive.map((lg) => {
+        const pg = nbaGames.find((x) => x.away_team === lg.away_team && x.home_team === lg.home_team);
+        return fetchLiveBoxscore(lg, pg);
+      })
+    );
+    activeLive.forEach((lg, i) => {
+      if (boxes[i]) liveBoxMap.set(`${lg.away_team}@${lg.home_team}`, boxes[i]);
+    });
+  }
+
+  // Build compact quant sheet for NBA + KR 4 leagues
+  const liveByPair = new Map((liveGames || []).map((l) => [`${l.away_team}@${l.home_team}`, l]));
+  const nbaSheet = nbaGames.map((g) => {
+    const pair = `${g.away_team}@${g.home_team}`;
+    const lg = liveByPair.get(pair);
+    const box = liveBoxMap.get(pair);
+    if (lg && lg.state === "in") {
+      const elapsed = calcElapsedMinutes(lg);
+      const remFrac = Math.max(0.04, (48.0 - Math.min(47.0, elapsed)) / 48.0);
+      const curMgn = lg.home_score - lg.away_score;
+      const curTot = lg.home_score + lg.away_score;
+      const regM = box ? box.reg_home_margin_next_q * (remFrac * 3.0) : 0;
+      const regT = box ? box.reg_total_next_q * (remFrac * 3.0) : 0;
+      const fairMgn = Number((curMgn + Number(g.pred_margin_home || 0) * remFrac + regM).toFixed(1));
+      const fairTot = Number((curTot + Number(g.pred_total || 220) * remFrac + regT).toFixed(1));
+      const sig = Math.max(2.5, 14.8 * Math.sqrt(remFrac));
+      const pHome = Number((normalCdf(fairMgn / sig) * 100).toFixed(1));
+      return {
+        matchup: `${g.away_ko}@${g.home_ko}`,
+        state: `LIVE ${lg.detail} (${lg.away_score}-${lg.home_score})`,
+        live_win_pct: { home: pHome, away: Number((100 - pHome).toFixed(1)) },
+        live_fair_home_margin: fairMgn,
+        live_fair_total: fairTot,
+        rem_sigma_margin: Number(sig.toFixed(1)),
+        rem_sigma_total: Number((Math.max(3.5, 18.5 * Math.sqrt(remFrac))).toFixed(1)),
+        pace_efg: box ? { live_pace: box.live_pace, pre_pace: box.pre_pace, away_efg: box.away.efg_pct, home_efg: box.home.efg_pct, flags: box.flags } : null,
+        q_ml: g.quarters ? { q2: g.quarters.q2?.total, q3: g.quarters.q3?.total, q4: g.quarters.q4?.total } : null,
+      };
+    }
+    return {
+      matchup: `${g.away_ko}@${g.home_ko}`,
+      state: lg?.state === "post" ? "FINISHED" : `PRE (${g.tipoff_kst})`,
+      home_win_pct: Number(((g.moneyline?.home_win_prob || 0.5) * 100).toFixed(1)),
+      fair_home_margin: g.pred_margin_home,
+      fair_total: g.pred_total,
+      q1: g.quarters?.q1 ? { pick: g.quarters.q1.pick_ko, prob: Math.round(g.quarters.q1.pick_prob * 100), tot: g.quarters.q1.total } : null,
+      h1: g.quarters?.first_half ? { pick: g.quarters.first_half.pick_ko, prob: Math.round(g.quarters.first_half.pick_prob * 100), tot: g.quarters.first_half.total } : null,
+      signals: g.market_signals?.tags || [],
+    };
+  });
+
+  const compactKr = (kd) =>
+    (kd?.today_predictions || []).map((g) => ({
+      matchup: `${g.away_ko}@${g.home_ko}`,
+      date: g.tipoff_kst,
+      home_win_pct: Number(((g.moneyline?.home_win_prob || 0.5) * 100).toFixed(1)),
+      fair_home_margin: g.pred_margin_home ?? g.pred_point_margin_home,
+      fair_total: g.pred_total,
+      set_hc: g.set_handicap ? { home_m15_pct: Math.round(g.set_handicap.home_minus_1_5_prob * 100), away_m15_pct: Math.round(g.set_handicap.away_minus_1_5_prob * 100), pred_sets: g.pred_sets } : undefined,
+      set1: g.set1 ? { pick: g.set1.pick_ko, prob: Math.round(g.set1.pick_prob * 100), tot: g.set1.pred_total } : undefined,
+      signals: g.signals?.tags || [],
+    }));
+
+  const brInfo = ledgerMod.getCurrentBankroll(ldWrap.ledger);
+  const br = brInfo.current_bankroll;
+  const u2 = Math.round((br * 0.02) / 1000) * 1000;
+  const u35 = Math.round((br * 0.035) / 1000) * 1000;
+  const u5 = Math.round((br * 0.05) / 1000) * 1000;
+  const pMax = Math.round((br * 0.02) / 1000) * 1000;
+
+  const quantCtx = {
+    bankroll: {
+      current_krw: br,
+      rules: `EV +3%미만: 0원(패스) | EV +3~7%: ${u2.toLocaleString()}원(2%) | EV +7~12%: ${u35.toLocaleString()}원(3.5%) | EV +12%+: 최대 ${u5.toLocaleString()}원(5%) | 다폴: 최대 ${pMax.toLocaleString()}원(2%)`,
+    },
+    nba: nbaSheet,
+    kbl: compactKr(krAll.kbl),
+    wkbl: compactKr(krAll.wkbl),
+    kovo_m: compactKr(krAll.kovo_m),
+    kovo_w: compactKr(krAll.kovo_w),
+  };
+
+  const sysPrompt =
+    "당신은 스포츠 배당판 스크린샷 분석 전문 퀀트 AI입니다.\n" +
+    "절대 규칙:\n" +
+    "1) 이미지에 보이는 팀명·마켓(승패/핸디캡/언더오버/쿼터/세트핸디)·기준점·배당률을 정확히 읽으세요.\n" +
+    "2) 아래 제공된 우리 AI 모델 데이터(nba/kbl/wkbl/kovo_m/kovo_w)와 매칭해 각 선택지의 추정 적중확률(p)과 EV = (p × 배당 - 1) × 100% 를 계산하세요. (핸디/총점은 모델 예상값과 화면 기준점 차이를 정규분포 σ 기준 NBA 풀게임 마진14.9/총점18.8, NBA 쿼터 마진8.3/총점8.4, KBL 마진10/총점14, 배구 총점18 로 근사 계산)\n" +
+    "3) 화면의 선택지 중 EV +3.5% 이상인 '가장 먹을 게 있는 픽' 1~2개만 추려 추천하고, bankroll.rules 기준 권장 금액(시드 2%~최대 5%)을 함께 제시하세요.\n" +
+    "4) 만약 화면에 보이는 모든 배당이 EV +3% 미만(먹을 게 없음)이거나 이미 종료된 경기면, 억지로 추천하지 말고 솔직하게 '❌ 이 화면엔 EV+ 가치 배당 없음 → 패스 추천'이라고 답하세요.\n" +
+    "5) 이미 72% 이상으로 승패가 기운 저배당 일반승(1.05~1.30배)은 절대 추천 금지!\n" +
+    "6) 화면에 없는 팀이나 없는 종목(예: 축구·야구 등 우리 모델에 없는 경기)이면, '우리 AI 모델 데이터에 없는 경기라 배당 구조(마진·손익분기 승률) 기준 참고 의견'임을 솔직히 밝히고 답하세요.\n" +
+    "7) 출력 형식은 모바일에서 한눈에 보이게 군더더기 없이 딱 아래 구조(450자 이내)로 작성:\n" +
+    "📸 인식: (경기명 · 주요 기준점/배당 1줄)\n" +
+    "🏆 최우선 추천: (픽 · 기준점 @ 배당 | 모델확률 vs 손익분기 → EV +% | 권장 금액)\n" +
+    "• 근거: (핵심 1~2줄)\n" +
+    "⚠️ 비추천/함정: (피해야 할 선택지 1줄)";
+
+  const userPrompt = captionText
+    ? `[사용자 질문] ${captionText}\n\n[우리 AI 모델·실시간·시드 데이터]\n${JSON.stringify(quantCtx)}`
+    : `[사용자 요청] 이 캡처 화면의 기준점과 배당률을 보고, EV 기준으로 가장 진입 가치가 높은 픽(없으면 패스)과 권장 금액을 딱 핵심만 알려줘.\n\n[우리 AI 모델·실시간·시드 데이터]\n${JSON.stringify(quantCtx)}`;
+
+  const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
+  for (const model of models) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetchT(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: [{
+            role: "user",
+            parts: [
+              { inlineData: { mimeType: mimeType || "image/jpeg", data: imgB64 } },
+              { text: userPrompt },
+            ],
+          }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 850 },
+        }),
+      }, 12000);
+      if (!resp.ok) continue;
+      const json = await resp.json();
+      const answer = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (answer) return answer.trim();
+    } catch (_) {
+      continue;
+    }
+  }
+  return "⚠️ 이미지 분석 응답이 지연되었습니다. 잠시 후 다시 보내주세요.";
+}
+
 module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     if (req.query?.diag === "1") {
@@ -2100,11 +2258,41 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // 2) Text Messages
+    // 2) Photo / Screenshot OR Text Messages
     const msg = update.message;
-    if (!msg || !msg.text) return res.status(200).json({ ok: true });
+    if (!msg) return res.status(200).json({ ok: true });
     const chatId = String(msg.chat.id);
     if (allowedChatId && chatId !== allowedChatId) return res.status(200).json({ ok: true });
+
+    // 2.0) Screenshot / Photo Bet Screen Analyzer!
+    const hasPhoto = Array.isArray(msg.photo) && msg.photo.length > 0;
+    const hasImgDoc = msg.document && String(msg.document.mime_type || "").startsWith("image/");
+    if (hasPhoto || hasImgDoc) {
+      await tgCall(token, "sendChatAction", { chat_id: chatId, action: "typing" });
+      const chosenPhoto = hasPhoto
+        ? msg.photo[Math.min(msg.photo.length - 1, Math.max(0, msg.photo.length - 1))]
+        : null;
+      const fileId = hasPhoto ? chosenPhoto.file_id : msg.document.file_id;
+      const mimeType = hasPhoto ? "image/jpeg" : msg.document.mime_type;
+      const caption = String(msg.caption || "").trim();
+
+      const analysis = await analyzeBetScreenshot(token, chatId, fileId, mimeType, caption);
+      await sendMsg(token, chatId, `📸 <b>캡처 화면 배당 · EV 분석</b>\n\n${escHtml(analysis)}`, {
+        inline_keyboard: [
+          [
+            { text: "🔴 실시간 라이브", callback_data: "menu:live" },
+            { text: "📒 내 가계부", callback_data: "ledger:view" },
+          ],
+          [
+            { text: "🏀 NBA 경기", callback_data: "menu:today" },
+            { text: "🇰🇷 국내 4종목", callback_data: "kr:hub" },
+          ],
+        ],
+      });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (!msg.text) return res.status(200).json({ ok: true });
 
     const text = msg.text.trim();
     const low = text.toLowerCase();
