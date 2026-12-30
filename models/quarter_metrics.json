@@ -1,69 +1,69 @@
 {
-  "trained_at_utc": "2026-12-29T20:33:23.132595+00:00",
-  "total_games": 6937,
-  "val_games": 1388,
+  "trained_at_utc": "2026-12-30T20:33:09.117105+00:00",
+  "total_games": 6946,
+  "val_games": 1390,
   "val_period": {
-    "start": "2025-12-20",
-    "end": "2026-12-28"
+    "start": "2025-12-21",
+    "end": "2026-12-29"
   },
   "periods": {
     "q1": {
       "label": "1Q",
-      "win_accuracy": 0.5821,
-      "high_conf_accuracy": 0.6337,
-      "high_conf_coverage": 0.5125,
-      "margin_mae": 6.82,
-      "margin_sigma": 8.57,
-      "total_mae": 6.55,
-      "total_sigma": 8.23
+      "win_accuracy": 0.584,
+      "high_conf_accuracy": 0.6259,
+      "high_conf_coverage": 0.5136,
+      "margin_mae": 6.83,
+      "margin_sigma": 8.59,
+      "total_mae": 6.53,
+      "total_sigma": 8.2
     },
     "q2": {
       "label": "2Q",
-      "win_accuracy": 0.5788,
-      "high_conf_accuracy": 0.6341,
-      "high_conf_coverage": 0.4227,
-      "margin_mae": 6.68,
-      "margin_sigma": 8.33,
-      "total_mae": 6.68,
-      "total_sigma": 8.38
+      "win_accuracy": 0.5761,
+      "high_conf_accuracy": 0.6329,
+      "high_conf_coverage": 0.4291,
+      "margin_mae": 6.71,
+      "margin_sigma": 8.37,
+      "total_mae": 6.65,
+      "total_sigma": 8.34
     },
     "first_half": {
       "label": "1H",
-      "win_accuracy": 0.6304,
-      "high_conf_accuracy": 0.6935,
-      "high_conf_coverage": 0.5007,
-      "margin_mae": 9.15,
-      "margin_sigma": 11.44,
-      "total_mae": 9.64,
-      "total_sigma": 12.14
+      "win_accuracy": 0.631,
+      "high_conf_accuracy": 0.692,
+      "high_conf_coverage": 0.5,
+      "margin_mae": 9.19,
+      "margin_sigma": 11.5,
+      "total_mae": 9.61,
+      "total_sigma": 12.11
     },
     "q3": {
       "label": "3Q",
-      "win_accuracy": 0.5761,
-      "high_conf_accuracy": 0.6081,
-      "high_conf_coverage": 0.4529,
-      "margin_mae": 6.9,
-      "margin_sigma": 8.5,
-      "total_mae": 6.93,
+      "win_accuracy": 0.5763,
+      "high_conf_accuracy": 0.6078,
+      "high_conf_coverage": 0.4496,
+      "margin_mae": 6.91,
+      "margin_sigma": 8.52,
+      "total_mae": 6.91,
       "total_sigma": 8.68
     },
     "q4": {
       "label": "4Q",
-      "win_accuracy": 0.5285,
-      "high_conf_accuracy": 0.5844,
-      "high_conf_coverage": 0.2339,
-      "margin_mae": 6.38,
-      "margin_sigma": 8.07,
-      "total_mae": 6.89,
-      "total_sigma": 8.66
+      "win_accuracy": 0.5299,
+      "high_conf_accuracy": 0.5949,
+      "high_conf_coverage": 0.2396,
+      "margin_mae": 6.36,
+      "margin_sigma": 8.05,
+      "total_mae": 6.91,
+      "total_sigma": 8.68
     },
     "second_half": {
       "label": "2H",
-      "win_accuracy": 0.5856,
-      "high_conf_accuracy": 0.6273,
-      "high_conf_coverage": 0.4018,
-      "margin_mae": 8.79,
-      "margin_sigma": 11.03,
+      "win_accuracy": 0.5836,
+      "high_conf_accuracy": 0.6222,
+      "high_conf_coverage": 0.3994,
+      "margin_mae": 8.82,
+      "margin_sigma": 11.04,
       "total_mae": 10.29,
       "total_sigma": 12.94
     }
