@@ -2,86 +2,88 @@
   "league": "KOVO_W",
   "label": "V-리그 여자배구",
   "sport": "volleyball",
-  "slate_date": "2026-12-30",
-  "updated_kst": "2026-12-30 16:51 KST",
+  "slate_date": "2026-12-31",
+  "updated_kst": "2026-12-31 13:27 KST",
   "today_predictions": [
     {
       "league": "KOVO_W",
       "sport": "volleyball",
-      "game_key": "KOVO_W_20261230_VW_KGC@VW_IBK",
-      "naver_id": "20261230023F104",
-      "us_date": "2026-12-30",
-      "tipoff_kst": "12/30 19:00 KST",
-      "home_team": "VW_IBK",
-      "away_team": "VW_KGC",
-      "home_ko": "IBK기업은행",
-      "away_ko": "정관장(여배)",
-      "elo_home": 1537.7,
-      "elo_away": 1402.1,
-      "pred_sets": 3.75,
-      "pred_set_margin_home": 0.77,
-      "pred_point_margin_home": 4.2,
-      "pred_total": 166.5,
+      "game_key": "KOVO_W_20261231_VW_HI@VW_HYUN",
+      "naver_id": "20261231023F106",
+      "us_date": "2026-12-31",
+      "tipoff_kst": "12/31 19:00 KST",
+      "home_team": "VW_HYUN",
+      "away_team": "VW_HI",
+      "home_ko": "현대건설",
+      "away_ko": "한국도로공사",
+      "elo_home": 1482.0,
+      "elo_away": 1615.2,
+      "pred_sets": 3.83,
+      "pred_set_margin_home": -0.25,
+      "pred_point_margin_home": -1.3,
+      "pred_total": 170.3,
       "moneyline": {
-        "home_win_prob": 0.7083,
-        "away_win_prob": 0.2917,
-        "pick_team": "VW_IBK",
-        "pick_ko": "IBK기업은행",
-        "pick_prob": 0.7083,
-        "tier": "A"
+        "home_win_prob": 0.4356,
+        "away_win_prob": 0.5644,
+        "pick_team": "VW_HI",
+        "pick_ko": "한국도로공사",
+        "pick_prob": 0.5644,
+        "tier": "C"
       },
       "set_handicap": {
-        "home_minus_1_5_prob": 0.3738,
-        "away_minus_1_5_prob": 0.1566,
-        "pick_label": "정관장(여배) +1.5",
-        "pick_prob": 0.6262,
-        "tier": "B"
+        "home_minus_1_5_prob": 0.2174,
+        "away_minus_1_5_prob": 0.2895,
+        "pick_label": "현대건설 +1.5",
+        "pick_prob": 0.7105,
+        "tier": "A"
       },
       "spread": {
-        "fair_home_point_spread": -4.0,
-        "pred_home_margin": 4.2,
-        "sigma": 13.9
+        "fair_home_point_spread": 1.5,
+        "pred_home_margin": -1.3,
+        "sigma": 13.79
       },
       "total": {
-        "pred_total": 166.5,
-        "sigma": 28.6
+        "pred_total": 170.3,
+        "sigma": 28.38
       },
       "set1": {
-        "pick_team": "VW_IBK",
-        "pick_ko": "IBK기업은행",
-        "pick_prob": 0.6565,
+        "pick_team": "VW_HI",
+        "pick_ko": "한국도로공사",
+        "pick_prob": 0.5797,
         "pred_total": 45.7,
-        "tier": "A"
+        "tier": "B"
       },
       "signals": {
         "h2h_n": 6,
-        "h2h_home_wins": 5,
-        "h2h_avg_total": 167.3,
-        "h_prev_5set": false,
+        "h2h_home_wins": 2,
+        "h2h_avg_total": 161.0,
+        "h_prev_5set": true,
         "a_prev_5set": false,
-        "h_streak": -2,
-        "a_streak": -1,
-        "clash_srv_rcv_diff": -0.14,
-        "clash_blk_atk_diff": 0.32,
+        "h_streak": -1,
+        "a_streak": 4,
+        "clash_srv_rcv_diff": -0.08,
+        "clash_blk_atk_diff": 0.08,
         "tags": [
-          "최근 맞대결 IBK기업은행 5승1패 (평균 167.3점)"
+          "현대건설 직전 5세트 혈투 피로(휴식 4일)",
+          "최근 맞대결 현대건설 2승4패 (평균 161.0점)",
+          "한국도로공사 4연승"
         ]
       },
       "team_stats": {
         "home": {
-          "atk": 36.8,
-          "blk": 2.27,
-          "srv": 1.01,
-          "rcv": 31.8,
-          "err": 5.5,
+          "atk": 39.6,
+          "blk": 2.0,
+          "srv": 1.18,
+          "rcv": 33.2,
+          "err": 5.2,
           "rest": 4
         },
         "away": {
-          "atk": 35.6,
-          "blk": 1.81,
-          "srv": 1.27,
-          "rcv": 28.2,
-          "err": 6.1,
+          "atk": 39.5,
+          "blk": 1.88,
+          "srv": 1.24,
+          "rcv": 36.7,
+          "err": 4.1,
           "rest": 5
         }
       },
@@ -92,6 +94,90 @@
     {
       "league": "KOVO_W",
       "sport": "volleyball",
+      "game_key": "KOVO_W_20261231_VW_HI@VW_HYUN",
+      "naver_id": "20261231023F106",
+      "us_date": "2026-12-31",
+      "tipoff_kst": "12/31 19:00 KST",
+      "home_team": "VW_HYUN",
+      "away_team": "VW_HI",
+      "home_ko": "현대건설",
+      "away_ko": "한국도로공사",
+      "elo_home": 1482.0,
+      "elo_away": 1615.2,
+      "pred_sets": 3.83,
+      "pred_set_margin_home": -0.25,
+      "pred_point_margin_home": -1.3,
+      "pred_total": 170.3,
+      "moneyline": {
+        "home_win_prob": 0.4356,
+        "away_win_prob": 0.5644,
+        "pick_team": "VW_HI",
+        "pick_ko": "한국도로공사",
+        "pick_prob": 0.5644,
+        "tier": "C"
+      },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.2174,
+        "away_minus_1_5_prob": 0.2895,
+        "pick_label": "현대건설 +1.5",
+        "pick_prob": 0.7105,
+        "tier": "A"
+      },
+      "spread": {
+        "fair_home_point_spread": 1.5,
+        "pred_home_margin": -1.3,
+        "sigma": 13.79
+      },
+      "total": {
+        "pred_total": 170.3,
+        "sigma": 28.38
+      },
+      "set1": {
+        "pick_team": "VW_HI",
+        "pick_ko": "한국도로공사",
+        "pick_prob": 0.5797,
+        "pred_total": 45.7,
+        "tier": "B"
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 2,
+        "h2h_avg_total": 161.0,
+        "h_prev_5set": true,
+        "a_prev_5set": false,
+        "h_streak": -1,
+        "a_streak": 4,
+        "clash_srv_rcv_diff": -0.08,
+        "clash_blk_atk_diff": 0.08,
+        "tags": [
+          "현대건설 직전 5세트 혈투 피로(휴식 4일)",
+          "최근 맞대결 현대건설 2승4패 (평균 161.0점)",
+          "한국도로공사 4연승"
+        ]
+      },
+      "team_stats": {
+        "home": {
+          "atk": 39.6,
+          "blk": 2.0,
+          "srv": 1.18,
+          "rcv": 33.2,
+          "err": 5.2,
+          "rest": 4
+        },
+        "away": {
+          "atk": 39.5,
+          "blk": 1.88,
+          "srv": 1.24,
+          "rcv": 36.7,
+          "err": 4.1,
+          "rest": 5
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "KOVO_W",
+      "sport": "volleyball",
       "game_key": "KOVO_W_20261230_VW_KGC@VW_IBK",
       "naver_id": "20261230023F104",
       "us_date": "2026-12-30",
@@ -169,7 +255,12 @@
           "rest": 5
         }
       },
-      "result": null
+      "result": {
+        "home_sets": 3,
+        "away_sets": 1,
+        "total_pts": 183,
+        "ml_grade": "WIN"
+      }
     },
     {
       "league": "KOVO_W",
@@ -260,37 +351,37 @@
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 1,
+    "total_graded_games": 2,
     "moneyline": {
-      "wins": 1,
+      "wins": 2,
       "losses": 0,
       "win_rate": 100.0
     }
   },
   "backtest_metrics": {
     "league": "KOVO_W",
-    "total_games": 313,
+    "total_games": 314,
     "val_games": 63,
     "val_period": {
       "start": "2026-10-11",
-      "end": "2026-12-29"
+      "end": "2026-12-30"
     },
     "win_model": {
-      "accuracy": 0.7302,
+      "accuracy": 0.746,
       "elo_baseline_accuracy": 0.7143,
-      "high_conf_accuracy": 0.75,
-      "high_conf_coverage": 0.5079
+      "high_conf_accuracy": 0.7576,
+      "high_conf_coverage": 0.5238
     },
     "set1_win_accuracy": 0.5556,
-    "point_margin_mae": 12.02,
-    "total_points_mae": 25.75,
-    "total_points_sigma": 28.6
+    "point_margin_mae": 11.85,
+    "total_points_mae": 25.32,
+    "total_points_sigma": 28.38
   },
   "set_patterns": {
-    "sample_games": 338,
-    "s1_winner_match_win_pct": 78.1,
-    "s2_trailing_bounceback_pct": 41.7,
-    "five_set_rate_pct": 24.6,
+    "sample_games": 339,
+    "s1_winner_match_win_pct": 78.2,
+    "s2_trailing_bounceback_pct": 41.9,
+    "five_set_rate_pct": 24.5,
     "avg_total_points": 170.3
   }
 }

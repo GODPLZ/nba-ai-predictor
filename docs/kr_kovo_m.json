@@ -2,87 +2,88 @@
   "league": "KOVO_M",
   "label": "V-리그 남자배구",
   "sport": "volleyball",
-  "slate_date": "2026-12-30",
-  "updated_kst": "2026-12-30 16:51 KST",
+  "slate_date": "2026-12-31",
+  "updated_kst": "2026-12-31 13:27 KST",
   "today_predictions": [
     {
       "league": "KOVO_M",
       "sport": "volleyball",
-      "game_key": "KOVO_M_20261230_VM_OK@VM_KEPCO",
-      "naver_id": "20261230023M103",
-      "us_date": "2026-12-30",
-      "tipoff_kst": "12/30 19:00 KST",
-      "home_team": "VM_KEPCO",
-      "away_team": "VM_OK",
-      "home_ko": "한국전력",
-      "away_ko": "OK저축은행",
-      "elo_home": 1582.2,
-      "elo_away": 1411.1,
-      "pred_sets": 3.91,
-      "pred_set_margin_home": 0.9,
-      "pred_point_margin_home": 5.6,
-      "pred_total": 177.0,
+      "game_key": "KOVO_M_20261231_VM_HYUN@VM_WOORI",
+      "naver_id": "20261231023M105",
+      "us_date": "2026-12-31",
+      "tipoff_kst": "12/31 19:00 KST",
+      "home_team": "VM_WOORI",
+      "away_team": "VM_HYUN",
+      "home_ko": "우리카드",
+      "away_ko": "현대캐피탈",
+      "elo_home": 1485.6,
+      "elo_away": 1569.0,
+      "pred_sets": 3.88,
+      "pred_set_margin_home": -0.42,
+      "pred_point_margin_home": -1.8,
+      "pred_total": 177.1,
       "moneyline": {
-        "home_win_prob": 0.7516,
-        "away_win_prob": 0.2484,
-        "pick_team": "VM_KEPCO",
-        "pick_ko": "한국전력",
-        "pick_prob": 0.7516,
-        "tier": "A"
-      },
-      "set_handicap": {
-        "home_minus_1_5_prob": 0.3886,
-        "away_minus_1_5_prob": 0.128,
-        "pick_label": "OK저축은행 +1.5",
-        "pick_prob": 0.6114,
+        "home_win_prob": 0.4058,
+        "away_win_prob": 0.5942,
+        "pick_team": "VM_HYUN",
+        "pick_ko": "현대캐피탈",
+        "pick_prob": 0.5942,
         "tier": "B"
       },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.184,
+        "away_minus_1_5_prob": 0.3057,
+        "pick_label": "우리카드 +1.5",
+        "pick_prob": 0.6943,
+        "tier": "A"
+      },
       "spread": {
-        "fair_home_point_spread": -5.5,
-        "pred_home_margin": 5.6,
-        "sigma": 10.57
+        "fair_home_point_spread": 2.0,
+        "pred_home_margin": -1.8,
+        "sigma": 10.6
       },
       "total": {
-        "pred_total": 177.0,
-        "sigma": 27.64
+        "pred_total": 177.1,
+        "sigma": 28.1
       },
       "set1": {
-        "pick_team": "VM_KEPCO",
-        "pick_ko": "한국전력",
-        "pick_prob": 0.6804,
-        "pred_total": 47.0,
-        "tier": "A"
+        "pick_team": "VM_HYUN",
+        "pick_ko": "현대캐피탈",
+        "pick_prob": 0.593,
+        "pred_total": 46.6,
+        "tier": "B"
       },
       "signals": {
         "h2h_n": 6,
         "h2h_home_wins": 3,
-        "h2h_avg_total": 180.5,
+        "h2h_avg_total": 191.8,
         "h_prev_5set": false,
         "a_prev_5set": false,
-        "h_streak": 3,
+        "h_streak": -3,
         "a_streak": -2,
-        "clash_srv_rcv_diff": -0.25,
-        "clash_blk_atk_diff": 0.24,
+        "clash_srv_rcv_diff": -0.39,
+        "clash_blk_atk_diff": -0.39,
         "tags": [
-          "최근 맞대결 한국전력 3승3패 (평균 180.5점)",
-          "한국전력 3연승"
+          "최근 맞대결 우리카드 3승3패 (평균 191.8점)",
+          "서브-리시브 상성 현대캐피탈 우세",
+          "우리카드 3연패"
         ]
       },
       "team_stats": {
         "home": {
-          "atk": 52.9,
-          "blk": 2.71,
-          "srv": 1.14,
-          "rcv": 31.2,
+          "atk": 49.4,
+          "blk": 1.96,
+          "srv": 0.74,
+          "rcv": 34.4,
           "err": 5.5,
           "rest": 4
         },
         "away": {
-          "atk": 49.1,
-          "blk": 2.43,
-          "srv": 1.51,
-          "rcv": 30.3,
-          "err": 5.8,
+          "atk": 54.0,
+          "blk": 2.56,
+          "srv": 1.31,
+          "rcv": 36.2,
+          "err": 6.2,
           "rest": 5
         }
       },
@@ -93,6 +94,90 @@
     {
       "league": "KOVO_M",
       "sport": "volleyball",
+      "game_key": "KOVO_M_20261231_VM_HYUN@VM_WOORI",
+      "naver_id": "20261231023M105",
+      "us_date": "2026-12-31",
+      "tipoff_kst": "12/31 19:00 KST",
+      "home_team": "VM_WOORI",
+      "away_team": "VM_HYUN",
+      "home_ko": "우리카드",
+      "away_ko": "현대캐피탈",
+      "elo_home": 1485.6,
+      "elo_away": 1569.0,
+      "pred_sets": 3.88,
+      "pred_set_margin_home": -0.42,
+      "pred_point_margin_home": -1.8,
+      "pred_total": 177.1,
+      "moneyline": {
+        "home_win_prob": 0.4058,
+        "away_win_prob": 0.5942,
+        "pick_team": "VM_HYUN",
+        "pick_ko": "현대캐피탈",
+        "pick_prob": 0.5942,
+        "tier": "B"
+      },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.184,
+        "away_minus_1_5_prob": 0.3057,
+        "pick_label": "우리카드 +1.5",
+        "pick_prob": 0.6943,
+        "tier": "A"
+      },
+      "spread": {
+        "fair_home_point_spread": 2.0,
+        "pred_home_margin": -1.8,
+        "sigma": 10.6
+      },
+      "total": {
+        "pred_total": 177.1,
+        "sigma": 28.1
+      },
+      "set1": {
+        "pick_team": "VM_HYUN",
+        "pick_ko": "현대캐피탈",
+        "pick_prob": 0.593,
+        "pred_total": 46.6,
+        "tier": "B"
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 3,
+        "h2h_avg_total": 191.8,
+        "h_prev_5set": false,
+        "a_prev_5set": false,
+        "h_streak": -3,
+        "a_streak": -2,
+        "clash_srv_rcv_diff": -0.39,
+        "clash_blk_atk_diff": -0.39,
+        "tags": [
+          "최근 맞대결 우리카드 3승3패 (평균 191.8점)",
+          "서브-리시브 상성 현대캐피탈 우세",
+          "우리카드 3연패"
+        ]
+      },
+      "team_stats": {
+        "home": {
+          "atk": 49.4,
+          "blk": 1.96,
+          "srv": 0.74,
+          "rcv": 34.4,
+          "err": 5.5,
+          "rest": 4
+        },
+        "away": {
+          "atk": 54.0,
+          "blk": 2.56,
+          "srv": 1.31,
+          "rcv": 36.2,
+          "err": 6.2,
+          "rest": 5
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "KOVO_M",
+      "sport": "volleyball",
       "game_key": "KOVO_M_20261230_VM_OK@VM_KEPCO",
       "naver_id": "20261230023M103",
       "us_date": "2026-12-30",
@@ -171,7 +256,12 @@
           "rest": 5
         }
       },
-      "result": null
+      "result": {
+        "home_sets": 3,
+        "away_sets": 0,
+        "total_pts": 140,
+        "ml_grade": "WIN"
+      }
     },
     {
       "league": "KOVO_M",
@@ -263,37 +353,37 @@
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 1,
+    "total_graded_games": 2,
     "moneyline": {
-      "wins": 0,
+      "wins": 1,
       "losses": 1,
-      "win_rate": 0.0
+      "win_rate": 50.0
     }
   },
   "backtest_metrics": {
     "league": "KOVO_M",
-    "total_games": 304,
+    "total_games": 305,
     "val_games": 61,
     "val_period": {
-      "start": "2026-10-19",
-      "end": "2026-12-29"
+      "start": "2026-10-20",
+      "end": "2026-12-30"
     },
     "win_model": {
       "accuracy": 0.623,
       "elo_baseline_accuracy": 0.623,
-      "high_conf_accuracy": 0.5333,
-      "high_conf_coverage": 0.4918
+      "high_conf_accuracy": 0.5161,
+      "high_conf_coverage": 0.5082
     },
-    "set1_win_accuracy": 0.5082,
-    "point_margin_mae": 9.22,
-    "total_points_mae": 24.13,
-    "total_points_sigma": 27.64
+    "set1_win_accuracy": 0.4918,
+    "point_margin_mae": 9.25,
+    "total_points_mae": 24.57,
+    "total_points_sigma": 28.1
   },
   "set_patterns": {
-    "sample_games": 329,
-    "s1_winner_match_win_pct": 72.6,
-    "s2_trailing_bounceback_pct": 42.9,
-    "five_set_rate_pct": 24.3,
-    "avg_total_points": 177.8
+    "sample_games": 330,
+    "s1_winner_match_win_pct": 72.7,
+    "s2_trailing_bounceback_pct": 42.7,
+    "five_set_rate_pct": 24.2,
+    "avg_total_points": 177.6
   }
 }

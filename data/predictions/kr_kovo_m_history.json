@@ -2,6 +2,90 @@
   {
     "league": "KOVO_M",
     "sport": "volleyball",
+    "game_key": "KOVO_M_20261231_VM_HYUN@VM_WOORI",
+    "naver_id": "20261231023M105",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "12/31 19:00 KST",
+    "home_team": "VM_WOORI",
+    "away_team": "VM_HYUN",
+    "home_ko": "우리카드",
+    "away_ko": "현대캐피탈",
+    "elo_home": 1485.6,
+    "elo_away": 1569.0,
+    "pred_sets": 3.88,
+    "pred_set_margin_home": -0.42,
+    "pred_point_margin_home": -1.8,
+    "pred_total": 177.1,
+    "moneyline": {
+      "home_win_prob": 0.4058,
+      "away_win_prob": 0.5942,
+      "pick_team": "VM_HYUN",
+      "pick_ko": "현대캐피탈",
+      "pick_prob": 0.5942,
+      "tier": "B"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.184,
+      "away_minus_1_5_prob": 0.3057,
+      "pick_label": "우리카드 +1.5",
+      "pick_prob": 0.6943,
+      "tier": "A"
+    },
+    "spread": {
+      "fair_home_point_spread": 2.0,
+      "pred_home_margin": -1.8,
+      "sigma": 10.6
+    },
+    "total": {
+      "pred_total": 177.1,
+      "sigma": 28.1
+    },
+    "set1": {
+      "pick_team": "VM_HYUN",
+      "pick_ko": "현대캐피탈",
+      "pick_prob": 0.593,
+      "pred_total": 46.6,
+      "tier": "B"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 3,
+      "h2h_avg_total": 191.8,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": -3,
+      "a_streak": -2,
+      "clash_srv_rcv_diff": -0.39,
+      "clash_blk_atk_diff": -0.39,
+      "tags": [
+        "최근 맞대결 우리카드 3승3패 (평균 191.8점)",
+        "서브-리시브 상성 현대캐피탈 우세",
+        "우리카드 3연패"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 49.4,
+        "blk": 1.96,
+        "srv": 0.74,
+        "rcv": 34.4,
+        "err": 5.5,
+        "rest": 4
+      },
+      "away": {
+        "atk": 54.0,
+        "blk": 2.56,
+        "srv": 1.31,
+        "rcv": 36.2,
+        "err": 6.2,
+        "rest": 5
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_M",
+    "sport": "volleyball",
     "game_key": "KOVO_M_20261230_VM_OK@VM_KEPCO",
     "naver_id": "20261230023M103",
     "us_date": "2026-12-30",
@@ -80,7 +164,12 @@
         "rest": 5
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 3,
+      "away_sets": 0,
+      "total_pts": 140,
+      "ml_grade": "WIN"
+    }
   },
   {
     "league": "KOVO_M",

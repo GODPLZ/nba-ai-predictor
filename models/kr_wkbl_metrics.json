@@ -1,23 +1,23 @@
 {
   "league": "WKBL",
-  "total_games": 120,
-  "val_games": 24,
+  "total_games": 121,
+  "val_games": 25,
   "val_period": {
     "start": "2026-12-02",
-    "end": "2026-12-28"
+    "end": "2026-12-30"
   },
   "win_model": {
-    "accuracy": 0.5417,
-    "elo_baseline_accuracy": 0.4167,
-    "high_conf_accuracy": 0.6667,
-    "high_conf_coverage": 0.125
+    "accuracy": 0.52,
+    "elo_baseline_accuracy": 0.44,
+    "high_conf_accuracy": 1.0,
+    "high_conf_coverage": 0.08
   },
   "spread_model": {
-    "mae": 11.43,
-    "residual_sigma": 12.96
+    "mae": 11.86,
+    "residual_sigma": 13.45
   },
   "total_model": {
-    "mae": 10.65,
-    "residual_sigma": 11.74
+    "mae": 10.36,
+    "residual_sigma": 11.52
   }
 }

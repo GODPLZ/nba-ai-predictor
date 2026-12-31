@@ -1,23 +1,23 @@
 {
   "league": "KBL",
-  "total_games": 671,
+  "total_games": 672,
   "val_games": 135,
   "val_period": {
-    "start": "2026-04-24",
-    "end": "2026-12-29"
+    "start": "2026-04-25",
+    "end": "2026-12-30"
   },
   "win_model": {
     "accuracy": 0.5185,
-    "elo_baseline_accuracy": 0.5259,
-    "high_conf_accuracy": 0.4878,
-    "high_conf_coverage": 0.3037
+    "elo_baseline_accuracy": 0.5333,
+    "high_conf_accuracy": 0.5,
+    "high_conf_coverage": 0.2963
   },
   "spread_model": {
-    "mae": 9.25,
-    "residual_sigma": 11.61
+    "mae": 9.16,
+    "residual_sigma": 11.51
   },
   "total_model": {
-    "mae": 13.94,
-    "residual_sigma": 16.32
+    "mae": 13.95,
+    "residual_sigma": 16.33
   }
 }
