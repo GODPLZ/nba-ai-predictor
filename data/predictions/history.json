@@ -1,5 +1,4168 @@
 [
   {
+    "game_key": "20261231_NYK@PHX",
+    "espn_id": "401910234",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 11:00 KST",
+    "tipoff_utc": "2027-01-01T02:00Z",
+    "home_team": "PHX",
+    "away_team": "NYK",
+    "home_ko": "피닉스",
+    "away_ko": "뉴욕",
+    "home_record": "17-16",
+    "away_record": "17-16",
+    "elo_home": 1503.3,
+    "elo_away": 1570.9,
+    "pred_home_score": 109.7,
+    "pred_away_score": 106.8,
+    "pred_margin_home": 2.9,
+    "pred_total": 216.5,
+    "moneyline": {
+      "home_win_prob": 0.5627,
+      "away_win_prob": 0.4373,
+      "pick_team": "PHX",
+      "pick_ko": "피닉스",
+      "pick_prob": 0.5627,
+      "tier": "A",
+      "home_ml_decimal": 1.85,
+      "away_ml_decimal": 2.05,
+      "market_home_prob": 0.5256,
+      "edge_pct": 3.7
+    },
+    "spread": {
+      "market_home_spread": -1.0,
+      "pred_home_margin": 2.9,
+      "pick_team": "PHX",
+      "pick_ko": "피닉스",
+      "pick_line": -1.0,
+      "edge_pts": 1.9,
+      "cover_prob": 0.5518,
+      "tier": "B"
+    },
+    "total": {
+      "market_total_line": 212.5,
+      "pred_total": 216.5,
+      "pick": "OVER",
+      "edge_pts": 4.0,
+      "hit_prob": 0.5848,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": 2.5,
+      "close_spread_home": -1.5,
+      "spread_move": -4.0,
+      "open_total": 212.5,
+      "close_total": 212.5,
+      "total_move": 0.0,
+      "open_home_prob": 0.4552,
+      "soft_home_prob": 0.5273,
+      "pinnacle_home_prob": 0.5256,
+      "ml_prob_move_pp": 7.2,
+      "sharp_prob_diff_pp": -0.2,
+      "sharp_spread_diff": 0.5,
+      "sharp_total_diff": 0.0,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "Series starts 12/31",
+      "referees": [],
+      "ref_ou_lean": null,
+      "ref_notes": [],
+      "h_travel_miles": 0,
+      "a_travel_miles": 506,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 13.0,
+      "a_margin_std": 7.2,
+      "h_streak": 2,
+      "a_streak": 2,
+      "tags": [
+        "핸디무빙 +2.5→-1.5 (피닉스쪽 자금)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 1.05,
+      "away_penalty_pts": 6.16,
+      "home_key_out": [
+        {
+          "name": "Dillon Brooks",
+          "status": "Out",
+          "base_impact": 1.83,
+          "freshness": 0.5,
+          "weighted_impact": 0.92,
+          "note": "Brooks (knee) is out for Wednesday's game against the 76ers."
+        },
+        {
+          "name": "Mark Williams",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of tim"
+        },
+        {
+          "name": "Koa Peat",
+          "status": "Out",
+          "base_impact": 0.08,
+          "freshness": 0.5,
+          "weighted_impact": 0.04,
+          "note": "Peat (ankle) remains on the inactive list for Wednesday's game against the 76ers."
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "OG Anunoby",
+          "status": "Out",
+          "base_impact": 2.71,
+          "freshness": 1.0,
+          "weighted_impact": 2.71,
+          "note": "Anunoby (left toe sprain) is out for Thursday's game against the Suns."
+        },
+        {
+          "name": "Landry Shamet",
+          "status": "Out",
+          "base_impact": 1.85,
+          "freshness": 1.0,
+          "weighted_impact": 1.85,
+          "note": "Shamet (calf) has been ruled out for Thursday's game at Phoenix."
+        },
+        {
+          "name": "Jalen Brunson",
+          "status": "Day-To-Day",
+          "base_impact": 4.0,
+          "freshness": 1.0,
+          "weighted_impact": 1.2,
+          "note": "Brunson (neck) is listed as questionable for Thursday's game against the Suns."
+        },
+        {
+          "name": "Miles McBride",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.5,
+          "weighted_impact": 0.3,
+          "note": "McBride (groin) will not travel with the Knicks for the entirety of an upcoming six-game road trip, Stefan Bondy of The "
+        },
+        {
+          "name": "Mohamed Diawara",
+          "status": "Out",
+          "base_impact": 0.19,
+          "freshness": 0.5,
+          "weighted_impact": 0.1,
+          "note": "Diawara (calf) has been ruled out for Wednesday's game against the Jazz."
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 1,
+      "away_rest_days": 1,
+      "home_b2b": true,
+      "away_b2b": true,
+      "home_netrtg_10": 0.9,
+      "away_netrtg_10": 0.0,
+      "exp_pace": 98.1,
+      "notes": [
+        "피닉스 백투백(피로)",
+        "뉴욕 백투백(피로)",
+        "뉴욕 부상변수(OG Anunoby, Landry Shamet)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 27.8,
+        "away": 27.5,
+        "margin_home": 0.3,
+        "total": 55.3,
+        "home_win_prob": 0.5087,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5087,
+        "tier": "C",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": -0.5
+      },
+      "q2": {
+        "home": 27.5,
+        "away": 26.6,
+        "margin_home": 0.9,
+        "total": 54.1,
+        "home_win_prob": 0.532,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.532,
+        "tier": "C",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": -1.0
+      },
+      "first_half": {
+        "home": 55.6,
+        "away": 54.0,
+        "margin_home": 1.5,
+        "total": 109.6,
+        "home_win_prob": 0.5477,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5477,
+        "tier": "C",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": -1.5
+      },
+      "q3": {
+        "home": 28.2,
+        "away": 26.6,
+        "margin_home": 1.6,
+        "total": 54.8,
+        "home_win_prob": 0.5975,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5975,
+        "tier": "B",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -1.5
+      },
+      "q4": {
+        "home": 26.0,
+        "away": 26.3,
+        "margin_home": -0.3,
+        "total": 52.3,
+        "home_win_prob": 0.4866,
+        "pick_team": "NYK",
+        "pick_ko": "뉴욕",
+        "pick_prob": 0.5134,
+        "tier": "C",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": 0.5
+      },
+      "second_half": {
+        "home": 54.3,
+        "away": 52.7,
+        "margin_home": 1.6,
+        "total": 107.0,
+        "home_win_prob": 0.5654,
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5654,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -1.5
+      },
+      "best_quarter_pick": {
+        "period": "q3",
+        "label": "3Q",
+        "pick_team": "PHX",
+        "pick_ko": "피닉스",
+        "pick_prob": 0.5975,
+        "tier": "B",
+        "margin_home": 1.6,
+        "total": 54.8
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          27.5,
+          29.2,
+          29.6,
+          24.7
+        ],
+        "avg_against": [
+          28.6,
+          26.3,
+          29.2,
+          27.4
+        ],
+        "avg_margin": [
+          -1.1,
+          2.9,
+          0.4,
+          -2.6
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          27.8,
+          27.0,
+          26.0,
+          27.7
+        ],
+        "avg_against": [
+          29.4,
+          27.0,
+          28.1,
+          24.5
+        ],
+        "avg_margin": [
+          -1.7,
+          -0.1,
+          -2.1,
+          3.2
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-30",
+          "opp": "PHI",
+          "opp_ko": "필라델피아",
+          "venue": "홈",
+          "wl": "W",
+          "score": "123-117",
+          "margin": 6
+        },
+        {
+          "date": "2026-12-28",
+          "opp": "GSW",
+          "opp_ko": "골든스테이트",
+          "venue": "홈",
+          "wl": "W",
+          "score": "110-107",
+          "margin": 3
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "DAL",
+          "opp_ko": "댈러스",
+          "venue": "원정",
+          "wl": "L",
+          "score": "109-117",
+          "margin": -8
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "IND",
+          "opp_ko": "인디애나",
+          "venue": "홈",
+          "wl": "L",
+          "score": "82-111",
+          "margin": -29
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "MIN",
+          "opp_ko": "미네소타",
+          "venue": "원정",
+          "wl": "W",
+          "score": "119-113",
+          "margin": 6
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-30",
+          "opp": "UTA",
+          "opp_ko": "유타",
+          "venue": "원정",
+          "wl": "W",
+          "score": "115-111",
+          "margin": 4
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "BKN",
+          "opp_ko": "브루클린",
+          "venue": "홈",
+          "wl": "W",
+          "score": "115-106",
+          "margin": 9
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "SAS",
+          "opp_ko": "샌안토니오",
+          "venue": "홈",
+          "wl": "L",
+          "score": "91-93",
+          "margin": -2
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "UTA",
+          "opp_ko": "유타",
+          "venue": "홈",
+          "wl": "L",
+          "score": "114-127",
+          "margin": -13
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "CLE",
+          "opp_ko": "클리블랜드",
+          "venue": "원정",
+          "wl": "L",
+          "score": "100-107",
+          "margin": -7
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-01-17",
+          "matchup": "피닉스 106 - 99 뉴욕",
+          "winner": "PHX",
+          "winner_ko": "피닉스",
+          "total": 205
+        },
+        {
+          "date": "2026-01-09",
+          "matchup": "뉴욕 107 - 112 피닉스",
+          "winner": "PHX",
+          "winner_ko": "피닉스",
+          "total": 219
+        },
+        {
+          "date": "2025-04-06",
+          "matchup": "피닉스 98 - 112 뉴욕",
+          "winner": "NYK",
+          "winner_ko": "뉴욕",
+          "total": 210
+        },
+        {
+          "date": "2024-11-20",
+          "matchup": "뉴욕 138 - 122 피닉스",
+          "winner": "NYK",
+          "winner_ko": "뉴욕",
+          "total": 260
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 114.9,
+          "drtg_10": 114.0,
+          "netrtg_10": 0.9,
+          "pace_10": 98.4,
+          "efg_pct_10": 54.6,
+          "tov_pct_10": 13.5,
+          "orb_pct_10": 27.8,
+          "ftr_10": 27.2,
+          "fg3_pct_10": 37.9,
+          "win_pct_10": 70.0,
+          "pts_for_10": 113.0,
+          "pts_against_10": 111.9
+        },
+        "away": {
+          "ortg_10": 110.1,
+          "drtg_10": 110.0,
+          "netrtg_10": 0.0,
+          "pace_10": 98.1,
+          "efg_pct_10": 53.0,
+          "tov_pct_10": 13.0,
+          "orb_pct_10": 24.0,
+          "ftr_10": 25.1,
+          "fg3_pct_10": 33.1,
+          "win_pct_10": 50.0,
+          "pts_for_10": 107.9,
+          "pts_against_10": 107.9
+        }
+      },
+      "reasons": [
+        "예상 페이스 98.1 기준 모델 총점(216.5)이 기준선(212.5) 대비 오버 4.0점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_LAL@NOP",
+    "espn_id": "401910232",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 10:00 KST",
+    "tipoff_utc": "2027-01-01T01:00Z",
+    "home_team": "NOP",
+    "away_team": "LAL",
+    "home_ko": "뉴올리언스",
+    "away_ko": "LA 레이커스",
+    "home_record": "8-27",
+    "away_record": "25-8",
+    "elo_home": 1315.0,
+    "elo_away": 1601.5,
+    "pred_home_score": 105.2,
+    "pred_away_score": 116.4,
+    "pred_margin_home": -11.2,
+    "pred_total": 221.7,
+    "moneyline": {
+      "home_win_prob": 0.1781,
+      "away_win_prob": 0.8219,
+      "pick_team": "LAL",
+      "pick_ko": "LA 레이커스",
+      "pick_prob": 0.8219,
+      "tier": "C",
+      "home_ml_decimal": 5.22,
+      "away_ml_decimal": 1.18,
+      "market_home_prob": 0.1844,
+      "edge_pct": 0.6
+    },
+    "spread": {
+      "market_home_spread": 10.5,
+      "pred_home_margin": -11.2,
+      "pick_team": "LAL",
+      "pick_ko": "LA 레이커스",
+      "pick_line": -10.5,
+      "edge_pts": 0.7,
+      "cover_prob": 0.5191,
+      "tier": "C"
+    },
+    "total": {
+      "market_total_line": 225.5,
+      "pred_total": 221.7,
+      "pick": "UNDER",
+      "edge_pts": 3.8,
+      "hit_prob": 0.582,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": 12.5,
+      "close_spread_home": 10.5,
+      "spread_move": -2.0,
+      "open_total": 227.5,
+      "close_total": 225.5,
+      "total_move": -2.0,
+      "open_home_prob": 0.1755,
+      "soft_home_prob": 0.1834,
+      "pinnacle_home_prob": 0.1844,
+      "ml_prob_move_pp": 0.8,
+      "sharp_prob_diff_pp": 0.1,
+      "sharp_spread_diff": 0.0,
+      "sharp_total_diff": 0.0,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "LAL lead series 2-0",
+      "referees": [],
+      "ref_ou_lean": null,
+      "ref_notes": [],
+      "h_travel_miles": 941,
+      "a_travel_miles": 1670,
+      "a_eastbound_jetlag": 2,
+      "h_margin_std": 8.1,
+      "a_margin_std": 13.3,
+      "h_streak": -5,
+      "a_streak": 2,
+      "tags": [
+        "핸디무빙 +12.5→+10.5 (뉴올리언스쪽 자금)",
+        "총점무빙 227.5→225.5 (언더 유입)",
+        "LA 레이커스 서→동 시차피로(+2h)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 4.44,
+      "away_penalty_pts": 0.89,
+      "home_key_out": [
+        {
+          "name": "Zion Williamson",
+          "status": "Out",
+          "base_impact": 2.99,
+          "freshness": 1.0,
+          "weighted_impact": 2.99,
+          "note": "Williamson (lower back pain) is out for Thursday's game against the Lakers."
+        },
+        {
+          "name": "Michael Porter Jr.",
+          "status": "Day-To-Day",
+          "base_impact": 2.49,
+          "freshness": 1.0,
+          "weighted_impact": 0.75,
+          "note": "Porter (illness) is questionable for Thursday's game against the Lakers."
+        },
+        {
+          "name": "Saddiq Bey",
+          "status": "Day-To-Day",
+          "base_impact": 1.68,
+          "freshness": 1.0,
+          "weighted_impact": 0.5,
+          "note": "Bey (illness) is questionable for Thursday's game against the Lakers."
+        },
+        {
+          "name": "Herbert Jones",
+          "status": "Day-To-Day",
+          "base_impact": 0.66,
+          "freshness": 1.0,
+          "weighted_impact": 0.2,
+          "note": "Jones (ankle) is listed as questionable for Thursday's game against the Lakers."
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Walker Kessler",
+          "status": "Day-To-Day",
+          "base_impact": 2.98,
+          "freshness": 1.0,
+          "weighted_impact": 0.89,
+          "note": "Kessler (illness) has been downgraded to questionable for Thursday's game at New Orleans, Trevor Lane of LakersNation.co"
+        },
+        {
+          "name": "Chris Manon",
+          "status": "Day-To-Day",
+          "base_impact": 0.0,
+          "freshness": 0.15,
+          "weighted_impact": 0.0,
+          "note": "Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Mond"
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 1,
+      "away_rest_days": 2,
+      "home_b2b": true,
+      "away_b2b": false,
+      "home_netrtg_10": -7.7,
+      "away_netrtg_10": 2.2,
+      "exp_pace": 100.0,
+      "notes": [
+        "뉴올리언스 백투백(피로)",
+        "뉴올리언스 부상변수(Zion Williamson, Michael Porter Jr.)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 26.4,
+        "away": 31.0,
+        "margin_home": -4.6,
+        "total": 57.4,
+        "home_win_prob": 0.2522,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.7478,
+        "tier": "A",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": 4.5
+      },
+      "q2": {
+        "home": 26.9,
+        "away": 29.1,
+        "margin_home": -2.2,
+        "total": 56.0,
+        "home_win_prob": 0.4079,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.5921,
+        "tier": "B",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": 2.0
+      },
+      "first_half": {
+        "home": 52.9,
+        "away": 60.2,
+        "margin_home": -7.3,
+        "total": 113.2,
+        "home_win_prob": 0.25,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.75,
+        "tier": "A",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": 7.5
+      },
+      "q3": {
+        "home": 25.7,
+        "away": 28.7,
+        "margin_home": -3.0,
+        "total": 54.4,
+        "home_win_prob": 0.3729,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.6271,
+        "tier": "A",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": 3.0
+      },
+      "q4": {
+        "home": 26.0,
+        "away": 27.9,
+        "margin_home": -1.9,
+        "total": 53.9,
+        "home_win_prob": 0.3909,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.6091,
+        "tier": "A",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": 2.0
+      },
+      "second_half": {
+        "home": 51.8,
+        "away": 56.8,
+        "margin_home": -4.9,
+        "total": 108.6,
+        "home_win_prob": 0.305,
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.695,
+        "tier": "A",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": 5.0
+      },
+      "best_quarter_pick": {
+        "period": "first_half",
+        "label": "전반(1H)",
+        "pick_team": "LAL",
+        "pick_ko": "LA 레이커스",
+        "pick_prob": 0.75,
+        "tier": "A",
+        "margin_home": -7.3,
+        "total": 113.2
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          27.5,
+          26.9,
+          24.9,
+          26.9
+        ],
+        "avg_against": [
+          28.8,
+          26.8,
+          27.5,
+          29.6
+        ],
+        "avg_margin": [
+          -1.3,
+          0.1,
+          -2.6,
+          -2.7
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          32.5,
+          26.0,
+          27.4,
+          27.7
+        ],
+        "avg_against": [
+          28.9,
+          28.5,
+          27.5,
+          26.6
+        ],
+        "avg_margin": [
+          3.6,
+          -2.5,
+          -0.1,
+          1.1
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-30",
+          "opp": "DET",
+          "opp_ko": "디트로이트",
+          "venue": "원정",
+          "wl": "L",
+          "score": "97-115",
+          "margin": -18
+        },
+        {
+          "date": "2026-12-28",
+          "opp": "TOR",
+          "opp_ko": "토론토",
+          "venue": "원정",
+          "wl": "L",
+          "score": "95-108",
+          "margin": -13
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "BKN",
+          "opp_ko": "브루클린",
+          "venue": "원정",
+          "wl": "L",
+          "score": "110-113",
+          "margin": -3
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "OKC",
+          "opp_ko": "오클라호마시티",
+          "venue": "홈",
+          "wl": "L",
+          "score": "98-108",
+          "margin": -10
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "MEM",
+          "opp_ko": "멤피스",
+          "venue": "홈",
+          "wl": "L",
+          "score": "90-102",
+          "margin": -12
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "HOU",
+          "opp_ko": "휴스턴",
+          "venue": "홈",
+          "wl": "W",
+          "score": "131-113",
+          "margin": 18
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "MEM",
+          "opp_ko": "멤피스",
+          "venue": "홈",
+          "wl": "W",
+          "score": "110-98",
+          "margin": 12
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "PHI",
+          "opp_ko": "필라델피아",
+          "venue": "홈",
+          "wl": "L",
+          "score": "104-126",
+          "margin": -22
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "DEN",
+          "opp_ko": "덴버",
+          "venue": "홈",
+          "wl": "L",
+          "score": "110-132",
+          "margin": -22
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "IND",
+          "opp_ko": "인디애나",
+          "venue": "홈",
+          "wl": "W",
+          "score": "109-108",
+          "margin": 1
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-12-14",
+          "matchup": "뉴올리언스 103 - 111 LA 레이커스",
+          "winner": "LAL",
+          "winner_ko": "LA 레이커스",
+          "total": 214
+        },
+        {
+          "date": "2026-12-02",
+          "matchup": "LA 레이커스 129 - 123 뉴올리언스",
+          "winner": "LAL",
+          "winner_ko": "LA 레이커스",
+          "total": 252
+        },
+        {
+          "date": "2026-03-03",
+          "matchup": "뉴올리언스 101 - 110 LA 레이커스",
+          "winner": "LAL",
+          "winner_ko": "LA 레이커스",
+          "total": 211
+        },
+        {
+          "date": "2026-01-06",
+          "matchup": "LA 레이커스 111 - 103 뉴올리언스",
+          "winner": "LAL",
+          "winner_ko": "LA 레이커스",
+          "total": 214
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 103.1,
+          "drtg_10": 110.9,
+          "netrtg_10": -7.7,
+          "pace_10": 100.6,
+          "efg_pct_10": 48.6,
+          "tov_pct_10": 14.9,
+          "orb_pct_10": 25.1,
+          "ftr_10": 34.2,
+          "fg3_pct_10": 32.3,
+          "win_pct_10": 10.0,
+          "pts_for_10": 103.6,
+          "pts_against_10": 111.3
+        },
+        "away": {
+          "ortg_10": 115.2,
+          "drtg_10": 113.0,
+          "netrtg_10": 2.2,
+          "pace_10": 100.8,
+          "efg_pct_10": 56.3,
+          "tov_pct_10": 16.0,
+          "orb_pct_10": 29.2,
+          "ftr_10": 33.4,
+          "fg3_pct_10": 35.9,
+          "win_pct_10": 70.0,
+          "pts_for_10": 116.0,
+          "pts_against_10": 114.0
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 LA 레이커스이(가) 9.9점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 LA 레이커스이(가) +217 우위",
+        "뉴올리언스 백투백(체력 부담) vs LA 레이커스 휴식 우위(2일)",
+        "예상 페이스 100.0 기준 모델 총점(221.7)이 기준선(225.5) 대비 언더 3.8점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_MIA@OKC",
+    "espn_id": "401910233",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 10:00 KST",
+    "tipoff_utc": "2027-01-01T01:00Z",
+    "home_team": "OKC",
+    "away_team": "MIA",
+    "home_ko": "오클라호마시티",
+    "away_ko": "마이애미",
+    "home_record": "19-14",
+    "away_record": "20-13",
+    "elo_home": 1608.1,
+    "elo_away": 1502.3,
+    "pred_home_score": 114.9,
+    "pred_away_score": 110.2,
+    "pred_margin_home": 4.7,
+    "pred_total": 225.1,
+    "moneyline": {
+      "home_win_prob": 0.6288,
+      "away_win_prob": 0.3712,
+      "pick_team": "OKC",
+      "pick_ko": "오클라호마시티",
+      "pick_prob": 0.6288,
+      "tier": "A",
+      "home_ml_decimal": 1.78,
+      "away_ml_decimal": 2.17,
+      "market_home_prob": 0.5494,
+      "edge_pct": 7.9
+    },
+    "spread": {
+      "market_home_spread": -2.5,
+      "pred_home_margin": 4.7,
+      "pick_team": "OKC",
+      "pick_ko": "오클라호마시티",
+      "pick_line": -2.5,
+      "edge_pts": 2.2,
+      "cover_prob": 0.5577,
+      "tier": "B"
+    },
+    "total": {
+      "market_total_line": 226.0,
+      "pred_total": 225.1,
+      "pick": "UNDER",
+      "edge_pts": 0.9,
+      "hit_prob": 0.5195,
+      "tier": "C"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": -1.5,
+      "close_spread_home": -2.5,
+      "spread_move": -1.0,
+      "open_total": 230.5,
+      "close_total": 226.5,
+      "total_move": -4.0,
+      "open_home_prob": 0.5345,
+      "soft_home_prob": 0.5428,
+      "pinnacle_home_prob": 0.5494,
+      "ml_prob_move_pp": 0.8,
+      "sharp_prob_diff_pp": 0.7,
+      "sharp_spread_diff": 0.0,
+      "sharp_total_diff": -0.5,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "MIA leads series 1-0",
+      "referees": [],
+      "ref_ou_lean": null,
+      "ref_notes": [],
+      "h_travel_miles": 0,
+      "a_travel_miles": 189,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 9.8,
+      "a_margin_std": 18.6,
+      "h_streak": 4,
+      "a_streak": -4,
+      "tags": [
+        "핸디무빙 -1.5→-2.5 (오클라호마시티쪽 자금)",
+        "총점무빙 230.5→226.5 (언더 유입)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 2.11,
+      "away_penalty_pts": 0.09,
+      "home_key_out": [
+        {
+          "name": "Ajay Mitchell",
+          "status": "Out",
+          "base_impact": 2.48,
+          "freshness": 0.5,
+          "weighted_impact": 1.24,
+          "note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the seas"
+        },
+        {
+          "name": "Chet Holmgren",
+          "status": "Out",
+          "base_impact": 2.26,
+          "freshness": 0.15,
+          "weighted_impact": 0.34,
+          "note": "Holmgren (knee) is out for Thursday's game against the Heat."
+        },
+        {
+          "name": "Jalen Williams",
+          "status": "Out",
+          "base_impact": 2.24,
+          "freshness": 0.15,
+          "weighted_impact": 0.34,
+          "note": "Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
+        },
+        {
+          "name": "Cason Wallace",
+          "status": "Out",
+          "base_impact": 0.69,
+          "freshness": 0.15,
+          "weighted_impact": 0.1,
+          "note": "Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of"
+        },
+        {
+          "name": "Thomas Sorber",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right"
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Tim Hardaway Jr.",
+          "status": "Day-To-Day",
+          "base_impact": 0.29,
+          "freshness": 1.0,
+          "weighted_impact": 0.09,
+          "note": "Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City."
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": 7.1,
+      "away_netrtg_10": -6.7,
+      "exp_pace": 98.9,
+      "notes": [
+        "오클라호마시티 부상변수(Ajay Mitchell, Chet Holmgren)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 28.6,
+        "away": 27.6,
+        "margin_home": 1.0,
+        "total": 56.2,
+        "home_win_prob": 0.5483,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5483,
+        "tier": "C",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": -1.0
+      },
+      "q2": {
+        "home": 28.8,
+        "away": 27.7,
+        "margin_home": 1.1,
+        "total": 56.5,
+        "home_win_prob": 0.5656,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5656,
+        "tier": "B",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": -1.0
+      },
+      "first_half": {
+        "home": 57.2,
+        "away": 55.0,
+        "margin_home": 2.2,
+        "total": 112.3,
+        "home_win_prob": 0.5796,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5796,
+        "tier": "B",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": -2.0
+      },
+      "q3": {
+        "home": 29.5,
+        "away": 27.2,
+        "margin_home": 2.3,
+        "total": 56.7,
+        "home_win_prob": 0.6329,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.6329,
+        "tier": "A",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -2.5
+      },
+      "q4": {
+        "home": 27.6,
+        "away": 26.7,
+        "margin_home": 0.9,
+        "total": 54.3,
+        "home_win_prob": 0.5657,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.5657,
+        "tier": "B",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": -1.0
+      },
+      "second_half": {
+        "home": 56.8,
+        "away": 53.7,
+        "margin_home": 3.2,
+        "total": 110.5,
+        "home_win_prob": 0.6142,
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.6142,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -3.0
+      },
+      "best_quarter_pick": {
+        "period": "q3",
+        "label": "3Q",
+        "pick_team": "OKC",
+        "pick_ko": "오클라호마시티",
+        "pick_prob": 0.6329,
+        "tier": "A",
+        "margin_home": 2.3,
+        "total": 56.7
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          29.0,
+          27.6,
+          30.3,
+          28.1
+        ],
+        "avg_against": [
+          28.8,
+          28.1,
+          28.2,
+          26.3
+        ],
+        "avg_margin": [
+          0.1,
+          -0.4,
+          2.1,
+          1.8
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          31.1,
+          28.3,
+          28.3,
+          27.3
+        ],
+        "avg_against": [
+          27.0,
+          29.9,
+          29.0,
+          30.9
+        ],
+        "avg_margin": [
+          4.1,
+          -1.6,
+          -0.8,
+          -3.6
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "MIL",
+          "opp_ko": "밀워키",
+          "venue": "홈",
+          "wl": "W",
+          "score": "116-104",
+          "margin": 12
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "HOU",
+          "opp_ko": "휴스턴",
+          "venue": "원정",
+          "wl": "W",
+          "score": "119-102",
+          "margin": 17
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "MIN",
+          "opp_ko": "미네소타",
+          "venue": "원정",
+          "wl": "W",
+          "score": "114-107",
+          "margin": 7
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "NOP",
+          "opp_ko": "뉴올리언스",
+          "venue": "원정",
+          "wl": "W",
+          "score": "108-98",
+          "margin": 10
+        },
+        {
+          "date": "2026-12-22",
+          "opp": "DET",
+          "opp_ko": "디트로이트",
+          "venue": "홈",
+          "wl": "L",
+          "score": "117-127",
+          "margin": -10
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "DAL",
+          "opp_ko": "댈러스",
+          "venue": "원정",
+          "wl": "L",
+          "score": "99-115",
+          "margin": -16
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "CHA",
+          "opp_ko": "샬럿",
+          "venue": "홈",
+          "wl": "L",
+          "score": "123-129",
+          "margin": -6
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "BOS",
+          "opp_ko": "보스턴",
+          "venue": "원정",
+          "wl": "L",
+          "score": "85-131",
+          "margin": -46
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "CHI",
+          "opp_ko": "시카고",
+          "venue": "홈",
+          "wl": "L",
+          "score": "110-143",
+          "margin": -33
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "CHI",
+          "opp_ko": "시카고",
+          "venue": "홈",
+          "wl": "W",
+          "score": "128-122",
+          "margin": 6
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-11-22",
+          "matchup": "오클라호마시티 113 - 123 마이애미",
+          "winner": "MIA",
+          "winner_ko": "마이애미",
+          "total": 236
+        },
+        {
+          "date": "2026-01-17",
+          "matchup": "오클라호마시티 120 - 122 마이애미",
+          "winner": "MIA",
+          "winner_ko": "마이애미",
+          "total": 242
+        },
+        {
+          "date": "2026-01-11",
+          "matchup": "마이애미 112 - 124 오클라호마시티",
+          "winner": "OKC",
+          "winner_ko": "오클라호마시티",
+          "total": 236
+        },
+        {
+          "date": "2025-02-12",
+          "matchup": "마이애미 101 - 115 오클라호마시티",
+          "winner": "OKC",
+          "winner_ko": "오클라호마시티",
+          "total": 216
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 119.2,
+          "drtg_10": 112.1,
+          "netrtg_10": 7.1,
+          "pace_10": 97.0,
+          "efg_pct_10": 56.6,
+          "tov_pct_10": 13.2,
+          "orb_pct_10": 29.3,
+          "ftr_10": 26.9,
+          "fg3_pct_10": 39.6,
+          "win_pct_10": 80.0,
+          "pts_for_10": 115.5,
+          "pts_against_10": 108.5
+        },
+        "away": {
+          "ortg_10": 109.2,
+          "drtg_10": 115.9,
+          "netrtg_10": -6.7,
+          "pace_10": 102.3,
+          "efg_pct_10": 54.0,
+          "tov_pct_10": 15.0,
+          "orb_pct_10": 25.4,
+          "ftr_10": 31.8,
+          "fg3_pct_10": 36.1,
+          "win_pct_10": 50.0,
+          "pts_for_10": 111.6,
+          "pts_against_10": 118.4
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 오클라호마시티이(가) 13.8점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 오클라호마시티이(가) +176 우위"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_BKN@SAC",
+    "espn_id": "401910231",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 08:00 KST",
+    "tipoff_utc": "2026-12-31T23:00Z",
+    "home_team": "SAC",
+    "away_team": "BKN",
+    "home_ko": "새크라멘토",
+    "away_ko": "브루클린",
+    "home_record": "4-27",
+    "away_record": "12-21",
+    "elo_home": 1264.6,
+    "elo_away": 1383.2,
+    "pred_home_score": 108.3,
+    "pred_away_score": 114.3,
+    "pred_margin_home": -6.1,
+    "pred_total": 222.6,
+    "moneyline": {
+      "home_win_prob": 0.3269,
+      "away_win_prob": 0.6731,
+      "pick_team": "BKN",
+      "pick_ko": "브루클린",
+      "pick_prob": 0.6731,
+      "tier": "B",
+      "home_ml_decimal": 2.65,
+      "away_ml_decimal": 1.53,
+      "market_home_prob": 0.366,
+      "edge_pct": 3.9
+    },
+    "spread": {
+      "market_home_spread": 5.0,
+      "pred_home_margin": -6.1,
+      "pick_team": "BKN",
+      "pick_ko": "브루클린",
+      "pick_line": -5.0,
+      "edge_pts": 1.1,
+      "cover_prob": 0.5284,
+      "tier": "C"
+    },
+    "total": {
+      "market_total_line": 223.5,
+      "pred_total": 222.6,
+      "pick": "UNDER",
+      "edge_pts": 0.9,
+      "hit_prob": 0.5198,
+      "tier": "C"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": 4.5,
+      "close_spread_home": 5.5,
+      "spread_move": 1.0,
+      "open_total": 225.5,
+      "close_total": 224.5,
+      "total_move": -1.0,
+      "open_home_prob": 0.3704,
+      "soft_home_prob": 0.3635,
+      "pinnacle_home_prob": 0.366,
+      "ml_prob_move_pp": -0.7,
+      "sharp_prob_diff_pp": 0.3,
+      "sharp_spread_diff": -0.5,
+      "sharp_total_diff": -1.0,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "Series starts 12/31",
+      "referees": [],
+      "ref_ou_lean": null,
+      "ref_notes": [],
+      "h_travel_miles": 0,
+      "a_travel_miles": 484,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 15.0,
+      "a_margin_std": 8.4,
+      "h_streak": -5,
+      "a_streak": -2,
+      "tags": [
+        "핸디무빙 +4.5→+5.5 (브루클린쪽 자금)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 1.78,
+      "away_penalty_pts": 0.14,
+      "home_key_out": [
+        {
+          "name": "De'Andre Hunter",
+          "status": "Out",
+          "base_impact": 1.28,
+          "freshness": 1.0,
+          "weighted_impact": 1.28,
+          "note": "Hunter (right hip soreness) is out for Thursday's game against the Nets."
+        },
+        {
+          "name": "Leaky Black",
+          "status": "Out",
+          "base_impact": 0.27,
+          "freshness": 1.0,
+          "weighted_impact": 0.27,
+          "note": "Black (foot) will remain on the inactive list for Thursday's game versus the Nets."
+        },
+        {
+          "name": "Gabe Vincent",
+          "status": "Out",
+          "base_impact": 0.14,
+          "freshness": 1.0,
+          "weighted_impact": 0.14,
+          "note": "Vincent (knee) is on the inactive list for Thursday's game against the Nets."
+        },
+        {
+          "name": "Ben Simmons",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento r"
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Nolan Traore",
+          "status": "Out",
+          "base_impact": 0.92,
+          "freshness": 0.15,
+          "weighted_impact": 0.14,
+          "note": "Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com"
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": -11.5,
+      "away_netrtg_10": -2.3,
+      "exp_pace": 100.4,
+      "notes": []
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 27.0,
+        "away": 29.4,
+        "margin_home": -2.4,
+        "total": 56.4,
+        "home_win_prob": 0.3879,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.6121,
+        "tier": "A",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": 2.5
+      },
+      "q2": {
+        "home": 27.1,
+        "away": 29.4,
+        "margin_home": -2.3,
+        "total": 56.5,
+        "home_win_prob": 0.3821,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.6179,
+        "tier": "A",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": 2.5
+      },
+      "first_half": {
+        "home": 53.8,
+        "away": 58.9,
+        "margin_home": -5.1,
+        "total": 112.6,
+        "home_win_prob": 0.3227,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.6773,
+        "tier": "A",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": 5.0
+      },
+      "q3": {
+        "home": 27.1,
+        "away": 29.1,
+        "margin_home": -2.0,
+        "total": 56.2,
+        "home_win_prob": 0.3805,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.6195,
+        "tier": "A",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": 2.0
+      },
+      "q4": {
+        "home": 26.9,
+        "away": 27.2,
+        "margin_home": -0.3,
+        "total": 54.1,
+        "home_win_prob": 0.464,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.536,
+        "tier": "C",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": 0.5
+      },
+      "second_half": {
+        "home": 53.8,
+        "away": 56.5,
+        "margin_home": -2.7,
+        "total": 110.4,
+        "home_win_prob": 0.382,
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.618,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": 2.5
+      },
+      "best_quarter_pick": {
+        "period": "first_half",
+        "label": "전반(1H)",
+        "pick_team": "BKN",
+        "pick_ko": "브루클린",
+        "pick_prob": 0.6773,
+        "tier": "A",
+        "margin_home": -5.1,
+        "total": 112.6
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          23.9,
+          26.6,
+          27.5,
+          27.5
+        ],
+        "avg_against": [
+          30.7,
+          31.4,
+          29.1,
+          27.4
+        ],
+        "avg_margin": [
+          -6.8,
+          -4.8,
+          -1.5,
+          0.1
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          28.1,
+          28.6,
+          25.7,
+          26.1
+        ],
+        "avg_against": [
+          27.5,
+          27.9,
+          29.2,
+          26.8
+        ],
+        "avg_margin": [
+          0.7,
+          0.8,
+          -3.5,
+          -0.7
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "PHI",
+          "opp_ko": "필라델피아",
+          "venue": "홈",
+          "wl": "L",
+          "score": "85-128",
+          "margin": -43
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "UTA",
+          "opp_ko": "유타",
+          "venue": "홈",
+          "wl": "L",
+          "score": "117-122",
+          "margin": -5
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "DAL",
+          "opp_ko": "댈러스",
+          "venue": "홈",
+          "wl": "L",
+          "score": "111-117",
+          "margin": -6
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "ORL",
+          "opp_ko": "올랜도",
+          "venue": "원정",
+          "wl": "L",
+          "score": "103-136",
+          "margin": -33
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "MIA",
+          "opp_ko": "마이애미",
+          "venue": "원정",
+          "wl": "L",
+          "score": "107-119",
+          "margin": -12
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "POR",
+          "opp_ko": "포틀랜드",
+          "venue": "원정",
+          "wl": "L",
+          "score": "118-132",
+          "margin": -14
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "NYK",
+          "opp_ko": "뉴욕",
+          "venue": "원정",
+          "wl": "L",
+          "score": "106-115",
+          "margin": -9
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "NOP",
+          "opp_ko": "뉴올리언스",
+          "venue": "홈",
+          "wl": "W",
+          "score": "113-110",
+          "margin": 3
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "SAS",
+          "opp_ko": "샌안토니오",
+          "venue": "홈",
+          "wl": "L",
+          "score": "90-94",
+          "margin": -4
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "POR",
+          "opp_ko": "포틀랜드",
+          "venue": "홈",
+          "wl": "W",
+          "score": "112-95",
+          "margin": 17
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-03-29",
+          "matchup": "새크라멘토 99 - 116 브루클린",
+          "winner": "BKN",
+          "winner_ko": "브루클린",
+          "total": 215
+        },
+        {
+          "date": "2026-03-22",
+          "matchup": "브루클린 122 - 126 새크라멘토",
+          "winner": "SAC",
+          "winner_ko": "새크라멘토",
+          "total": 248
+        },
+        {
+          "date": "2025-01-27",
+          "matchup": "새크라멘토 110 - 96 브루클린",
+          "winner": "SAC",
+          "winner_ko": "새크라멘토",
+          "total": 206
+        },
+        {
+          "date": "2024-11-24",
+          "matchup": "브루클린 108 - 103 새크라멘토",
+          "winner": "BKN",
+          "winner_ko": "브루클린",
+          "total": 211
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 104.7,
+          "drtg_10": 116.2,
+          "netrtg_10": -11.5,
+          "pace_10": 102.4,
+          "efg_pct_10": 50.0,
+          "tov_pct_10": 14.9,
+          "orb_pct_10": 27.3,
+          "ftr_10": 25.0,
+          "fg3_pct_10": 35.4,
+          "win_pct_10": 20.0,
+          "pts_for_10": 106.9,
+          "pts_against_10": 119.0
+        },
+        "away": {
+          "ortg_10": 109.3,
+          "drtg_10": 111.7,
+          "netrtg_10": -2.3,
+          "pace_10": 98.1,
+          "efg_pct_10": 51.7,
+          "tov_pct_10": 16.4,
+          "orb_pct_10": 29.7,
+          "ftr_10": 28.0,
+          "fg3_pct_10": 39.3,
+          "win_pct_10": 40.0,
+          "pts_for_10": 107.2,
+          "pts_against_10": 109.4
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 브루클린이(가) 9.2점 우세"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_DEN@MIN",
+    "espn_id": "401910230",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 06:00 KST",
+    "tipoff_utc": "2026-12-31T21:00Z",
+    "home_team": "MIN",
+    "away_team": "DEN",
+    "home_ko": "미네소타",
+    "away_ko": "덴버",
+    "home_record": "22-12",
+    "away_record": "18-13",
+    "elo_home": 1593.6,
+    "elo_away": 1572.0,
+    "pred_home_score": 111.4,
+    "pred_away_score": 113.0,
+    "pred_margin_home": -1.6,
+    "pred_total": 224.4,
+    "moneyline": {
+      "home_win_prob": 0.4417,
+      "away_win_prob": 0.5583,
+      "pick_team": "DEN",
+      "pick_ko": "덴버",
+      "pick_prob": 0.5583,
+      "tier": "B",
+      "home_ml_decimal": 2.14,
+      "away_ml_decimal": 1.81,
+      "market_home_prob": 0.4582,
+      "edge_pct": 1.6
+    },
+    "spread": {
+      "market_home_spread": 2.0,
+      "pred_home_margin": -1.6,
+      "pick_team": "MIN",
+      "pick_ko": "미네소타",
+      "pick_line": 2.0,
+      "edge_pts": 0.4,
+      "cover_prob": 0.5108,
+      "tier": "C"
+    },
+    "total": {
+      "market_total_line": 230.5,
+      "pred_total": 224.4,
+      "pick": "UNDER",
+      "edge_pts": 6.1,
+      "hit_prob": 0.6297,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": 1.5,
+      "close_spread_home": 1.5,
+      "spread_move": 0.0,
+      "open_total": 228.5,
+      "close_total": 229.5,
+      "total_move": 1.0,
+      "open_home_prob": 0.4727,
+      "soft_home_prob": 0.4675,
+      "pinnacle_home_prob": 0.4582,
+      "ml_prob_move_pp": -0.5,
+      "sharp_prob_diff_pp": -0.9,
+      "sharp_spread_diff": 0.5,
+      "sharp_total_diff": 1.0,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "MIN leads series 1-0",
+      "referees": [
+        "James Capers",
+        "Sha'Rae Mitchell",
+        "Matt Myers"
+      ],
+      "ref_ou_lean": "UNDER",
+      "ref_notes": [
+        "James Capers(UNDER)"
+      ],
+      "h_travel_miles": 698,
+      "a_travel_miles": 698,
+      "a_eastbound_jetlag": 1,
+      "h_margin_std": 8.3,
+      "a_margin_std": 18.2,
+      "h_streak": 1,
+      "a_streak": -1,
+      "tags": [
+        "심판 James Capers(UNDER)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 6.8,
+      "away_penalty_pts": 3.36,
+      "home_key_out": [
+        {
+          "name": "Jonathan Kuminga",
+          "status": "Out",
+          "base_impact": 2.48,
+          "freshness": 1.0,
+          "weighted_impact": 2.48,
+          "note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN."
+        },
+        {
+          "name": "Terrence Shannon Jr.",
+          "status": "Out",
+          "base_impact": 1.54,
+          "freshness": 1.0,
+          "weighted_impact": 1.54,
+          "note": "Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette."
+        },
+        {
+          "name": "Bones Hyland",
+          "status": "Out",
+          "base_impact": 1.12,
+          "freshness": 1.0,
+          "weighted_impact": 1.12,
+          "note": "Hyland (ankle) has been ruled out for Thursday's game against the Nuggets."
+        },
+        {
+          "name": "Anthony Edwards",
+          "status": "Out",
+          "base_impact": 5.75,
+          "freshness": 0.15,
+          "weighted_impact": 0.86,
+          "note": "Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
+        },
+        {
+          "name": "Joan Beringer",
+          "status": "Out",
+          "base_impact": 0.84,
+          "freshness": 0.5,
+          "weighted_impact": 0.42,
+          "note": "Beringer (knee) has been ruled out for Monday's game at Denver."
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Rui Hachimura",
+          "status": "Out",
+          "base_impact": 1.67,
+          "freshness": 1.0,
+          "weighted_impact": 1.67,
+          "note": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com."
+        },
+        {
+          "name": "Derrick Jones Jr.",
+          "status": "Out",
+          "base_impact": 1.35,
+          "freshness": 1.0,
+          "weighted_impact": 1.35,
+          "note": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com."
+        },
+        {
+          "name": "Trevon Brazile",
+          "status": "Out",
+          "base_impact": 0.52,
+          "freshness": 0.5,
+          "weighted_impact": 0.26,
+          "note": "Brazile (thumb) has been ruled out for Monday's game against Minnesota."
+        },
+        {
+          "name": "Spencer Jones",
+          "status": "Out",
+          "base_impact": 0.08,
+          "freshness": 1.0,
+          "weighted_impact": 0.08,
+          "note": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves."
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 3,
+      "away_rest_days": 3,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": 0.1,
+      "away_netrtg_10": 6.0,
+      "exp_pace": 102.7,
+      "notes": [
+        "미네소타 부상변수(Jonathan Kuminga, Terrence Shannon Jr.)",
+        "덴버 부상변수(Rui Hachimura, Derrick Jones Jr.)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 28.3,
+        "away": 28.6,
+        "margin_home": -0.3,
+        "total": 56.9,
+        "home_win_prob": 0.5064,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.5064,
+        "tier": "C",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": 0.5
+      },
+      "q2": {
+        "home": 27.9,
+        "away": 28.2,
+        "margin_home": -0.3,
+        "total": 56.1,
+        "home_win_prob": 0.4769,
+        "pick_team": "DEN",
+        "pick_ko": "덴버",
+        "pick_prob": 0.5231,
+        "tier": "C",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": 0.5
+      },
+      "first_half": {
+        "home": 56.5,
+        "away": 56.9,
+        "margin_home": -0.4,
+        "total": 113.4,
+        "home_win_prob": 0.4881,
+        "pick_team": "DEN",
+        "pick_ko": "덴버",
+        "pick_prob": 0.5119,
+        "tier": "C",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": 0.5
+      },
+      "q3": {
+        "home": 29.1,
+        "away": 28.4,
+        "margin_home": 0.7,
+        "total": 57.5,
+        "home_win_prob": 0.567,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.567,
+        "tier": "B",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -0.5
+      },
+      "q4": {
+        "home": 27.5,
+        "away": 27.6,
+        "margin_home": -0.1,
+        "total": 55.1,
+        "home_win_prob": 0.5146,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.5146,
+        "tier": "C",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": 0.0
+      },
+      "second_half": {
+        "home": 56.9,
+        "away": 56.1,
+        "margin_home": 0.8,
+        "total": 113.0,
+        "home_win_prob": 0.5497,
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.5497,
+        "tier": "C",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -1.0
+      },
+      "best_quarter_pick": {
+        "period": "q3",
+        "label": "3Q",
+        "pick_team": "MIN",
+        "pick_ko": "미네소타",
+        "pick_prob": 0.567,
+        "tier": "B",
+        "margin_home": 0.7,
+        "total": 57.5
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          28.3,
+          28.3,
+          30.3,
+          26.0
+        ],
+        "avg_against": [
+          28.5,
+          26.3,
+          27.0,
+          28.4
+        ],
+        "avg_margin": [
+          -0.2,
+          2.0,
+          3.3,
+          -2.4
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          29.7,
+          27.3,
+          31.2,
+          27.7
+        ],
+        "avg_against": [
+          28.0,
+          28.5,
+          27.8,
+          29.2
+        ],
+        "avg_margin": [
+          1.7,
+          -1.2,
+          3.5,
+          -1.5
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-28",
+          "opp": "DEN",
+          "opp_ko": "덴버",
+          "venue": "원정",
+          "wl": "W",
+          "score": "113-101",
+          "margin": 12
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "GSW",
+          "opp_ko": "골든스테이트",
+          "venue": "원정",
+          "wl": "L",
+          "score": "104-105",
+          "margin": -1
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "OKC",
+          "opp_ko": "오클라호마시티",
+          "venue": "홈",
+          "wl": "L",
+          "score": "107-114",
+          "margin": -7
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "MIL",
+          "opp_ko": "밀워키",
+          "venue": "원정",
+          "wl": "W",
+          "score": "104-96",
+          "margin": 8
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "PHX",
+          "opp_ko": "피닉스",
+          "venue": "홈",
+          "wl": "L",
+          "score": "113-119",
+          "margin": -6
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-28",
+          "opp": "MIN",
+          "opp_ko": "미네소타",
+          "venue": "홈",
+          "wl": "L",
+          "score": "101-113",
+          "margin": -12
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "IND",
+          "opp_ko": "인디애나",
+          "venue": "홈",
+          "wl": "W",
+          "score": "125-102",
+          "margin": 23
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "GSW",
+          "opp_ko": "골든스테이트",
+          "venue": "원정",
+          "wl": "W",
+          "score": "116-108",
+          "margin": 8
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "LAL",
+          "opp_ko": "LA 레이커스",
+          "venue": "원정",
+          "wl": "W",
+          "score": "132-110",
+          "margin": 22
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "LAC",
+          "opp_ko": "LA 클리퍼스",
+          "venue": "원정",
+          "wl": "W",
+          "score": "126-88",
+          "margin": 38
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-12-28",
+          "matchup": "미네소타 113 - 101 덴버",
+          "winner": "MIN",
+          "winner_ko": "미네소타",
+          "total": 214
+        },
+        {
+          "date": "2026-04-30",
+          "matchup": "덴버 98 - 110 미네소타",
+          "winner": "MIN",
+          "winner_ko": "미네소타",
+          "total": 208
+        },
+        {
+          "date": "2026-04-27",
+          "matchup": "미네소타 113 - 125 덴버",
+          "winner": "DEN",
+          "winner_ko": "덴버",
+          "total": 238
+        },
+        {
+          "date": "2026-04-25",
+          "matchup": "덴버 96 - 112 미네소타",
+          "winner": "MIN",
+          "winner_ko": "미네소타",
+          "total": 208
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 111.3,
+          "drtg_10": 111.2,
+          "netrtg_10": 0.1,
+          "pace_10": 101.8,
+          "efg_pct_10": 55.1,
+          "tov_pct_10": 15.8,
+          "orb_pct_10": 31.2,
+          "ftr_10": 26.3,
+          "fg3_pct_10": 37.0,
+          "win_pct_10": 40.0,
+          "pts_for_10": 113.1,
+          "pts_against_10": 113.0
+        },
+        "away": {
+          "ortg_10": 115.2,
+          "drtg_10": 109.2,
+          "netrtg_10": 6.0,
+          "pace_10": 103.8,
+          "efg_pct_10": 56.1,
+          "tov_pct_10": 12.8,
+          "orb_pct_10": 21.8,
+          "ftr_10": 29.9,
+          "fg3_pct_10": 36.4,
+          "win_pct_10": 60.0,
+          "pts_for_10": 119.5,
+          "pts_against_10": 113.3
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 덴버이(가) 5.9점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 미네소타이(가) +92 우위",
+        "예상 페이스 102.7 기준 모델 총점(224.4)이 기준선(230.5) 대비 언더 6.1점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_MIL@ATL",
+    "espn_id": "401910227",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 05:00 KST",
+    "tipoff_utc": "2026-12-31T20:00Z",
+    "home_team": "ATL",
+    "away_team": "MIL",
+    "home_ko": "애틀랜타",
+    "away_ko": "밀워키",
+    "home_record": "19-13",
+    "away_record": "5-29",
+    "elo_home": 1560.4,
+    "elo_away": 1297.8,
+    "pred_home_score": 117.4,
+    "pred_away_score": 105.8,
+    "pred_margin_home": 11.6,
+    "pred_total": 223.2,
+    "moneyline": {
+      "home_win_prob": 0.7945,
+      "away_win_prob": 0.2055,
+      "pick_team": "ATL",
+      "pick_ko": "애틀랜타",
+      "pick_prob": 0.7945,
+      "tier": "C",
+      "home_ml_decimal": 1.19,
+      "away_ml_decimal": 4.66,
+      "market_home_prob": 0.7966,
+      "edge_pct": -0.2
+    },
+    "spread": {
+      "market_home_spread": -11.0,
+      "pred_home_margin": 11.6,
+      "pick_team": "ATL",
+      "pick_ko": "애틀랜타",
+      "pick_line": -11.0,
+      "edge_pts": 0.6,
+      "cover_prob": 0.5153,
+      "tier": "C"
+    },
+    "total": {
+      "market_total_line": 228.5,
+      "pred_total": 223.2,
+      "pick": "UNDER",
+      "edge_pts": 5.3,
+      "hit_prob": 0.6117,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": -9.5,
+      "close_spread_home": -11.5,
+      "spread_move": -2.0,
+      "open_total": 228.5,
+      "close_total": 228.5,
+      "total_move": 0.0,
+      "open_home_prob": 0.7781,
+      "soft_home_prob": 0.8052,
+      "pinnacle_home_prob": 0.7966,
+      "ml_prob_move_pp": 2.7,
+      "sharp_prob_diff_pp": -0.9,
+      "sharp_spread_diff": 0.5,
+      "sharp_total_diff": 0.0,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "ATL leads series 1-0",
+      "referees": [
+        "Kevin Scott",
+        "Andy Nagy",
+        "Chelisa Painter"
+      ],
+      "ref_ou_lean": "NEUTRAL",
+      "ref_notes": [],
+      "h_travel_miles": 0,
+      "a_travel_miles": 755,
+      "a_eastbound_jetlag": 1,
+      "h_margin_std": 16.5,
+      "a_margin_std": 7.3,
+      "h_streak": 1,
+      "a_streak": -5,
+      "tags": [
+        "핸디무빙 -9.5→-11.5 (애틀랜타쪽 자금)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 3.01,
+      "away_penalty_pts": 3.22,
+      "home_key_out": [
+        {
+          "name": "Jalen Johnson",
+          "status": "Out",
+          "base_impact": 2.95,
+          "freshness": 0.5,
+          "weighted_impact": 1.48,
+          "note": "Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked"
+        },
+        {
+          "name": "Aaron Wiggins",
+          "status": "Out",
+          "base_impact": 1.72,
+          "freshness": 0.5,
+          "weighted_impact": 0.86,
+          "note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven "
+        },
+        {
+          "name": "Jock Landale",
+          "status": "Out",
+          "base_impact": 0.44,
+          "freshness": 1.0,
+          "weighted_impact": 0.44,
+          "note": "Landale (knee) has been ruled out for Thursday's game against the Bucks."
+        },
+        {
+          "name": "Mouhamed Gueye",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports."
+        },
+        {
+          "name": "Henri Veesaar",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Ryan Rollins",
+          "status": "Out",
+          "base_impact": 1.22,
+          "freshness": 1.0,
+          "weighted_impact": 1.22,
+          "note": "Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks."
+        },
+        {
+          "name": "Kyle Kuzma",
+          "status": "Out",
+          "base_impact": 1.22,
+          "freshness": 1.0,
+          "weighted_impact": 1.22,
+          "note": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks."
+        },
+        {
+          "name": "Jaime Jaquez Jr.",
+          "status": "Out",
+          "base_impact": 1.33,
+          "freshness": 0.5,
+          "weighted_impact": 0.67,
+          "note": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder."
+        },
+        {
+          "name": "Myles Turner",
+          "status": "Out",
+          "base_impact": 0.75,
+          "freshness": 0.15,
+          "weighted_impact": 0.11,
+          "note": "The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com dur"
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": -3.3,
+      "away_netrtg_10": -14.8,
+      "exp_pace": 99.8,
+      "notes": [
+        "애틀랜타 부상변수(Jalen Johnson, Aaron Wiggins)",
+        "밀워키 부상변수(Ryan Rollins, Kyle Kuzma)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 29.1,
+        "away": 25.7,
+        "margin_home": 3.4,
+        "total": 54.8,
+        "home_win_prob": 0.6652,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.6652,
+        "tier": "A",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": -3.5
+      },
+      "q2": {
+        "home": 28.8,
+        "away": 26.1,
+        "margin_home": 2.7,
+        "total": 54.9,
+        "home_win_prob": 0.645,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.645,
+        "tier": "A",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": -2.5
+      },
+      "first_half": {
+        "home": 58.0,
+        "away": 51.4,
+        "margin_home": 6.6,
+        "total": 109.4,
+        "home_win_prob": 0.7133,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.7133,
+        "tier": "A",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": -6.5
+      },
+      "q3": {
+        "home": 30.6,
+        "away": 27.6,
+        "margin_home": 3.0,
+        "total": 58.2,
+        "home_win_prob": 0.6454,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.6454,
+        "tier": "A",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -3.0
+      },
+      "q4": {
+        "home": 28.8,
+        "away": 26.9,
+        "margin_home": 1.9,
+        "total": 55.7,
+        "home_win_prob": 0.6099,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.6099,
+        "tier": "A",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": -2.0
+      },
+      "second_half": {
+        "home": 59.3,
+        "away": 54.3,
+        "margin_home": 5.1,
+        "total": 113.6,
+        "home_win_prob": 0.6835,
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.6835,
+        "tier": "A",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -5.0
+      },
+      "best_quarter_pick": {
+        "period": "first_half",
+        "label": "전반(1H)",
+        "pick_team": "ATL",
+        "pick_ko": "애틀랜타",
+        "pick_prob": 0.7133,
+        "tier": "A",
+        "margin_home": 6.6,
+        "total": 109.4
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          26.1,
+          29.8,
+          28.8,
+          25.3
+        ],
+        "avg_against": [
+          30.8,
+          27.3,
+          27.2,
+          24.4
+        ],
+        "avg_margin": [
+          -4.8,
+          2.5,
+          1.6,
+          0.9
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          25.8,
+          25.2,
+          28.7,
+          29.0
+        ],
+        "avg_against": [
+          28.3,
+          28.8,
+          31.9,
+          29.8
+        ],
+        "avg_margin": [
+          -2.5,
+          -3.6,
+          -3.2,
+          -0.8
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "CHI",
+          "opp_ko": "시카고",
+          "venue": "홈",
+          "wl": "W",
+          "score": "112-111",
+          "margin": 1
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "SAS",
+          "opp_ko": "샌안토니오",
+          "venue": "원정",
+          "wl": "L",
+          "score": "96-132",
+          "margin": -36
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "CHA",
+          "opp_ko": "샬럿",
+          "venue": "홈",
+          "wl": "L",
+          "score": "107-111",
+          "margin": -4
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "DET",
+          "opp_ko": "디트로이트",
+          "venue": "홈",
+          "wl": "W",
+          "score": "129-102",
+          "margin": 27
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "OKC",
+          "opp_ko": "오클라호마시티",
+          "venue": "홈",
+          "wl": "L",
+          "score": "110-120",
+          "margin": -10
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "OKC",
+          "opp_ko": "오클라호마시티",
+          "venue": "원정",
+          "wl": "L",
+          "score": "104-116",
+          "margin": -12
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "ORL",
+          "opp_ko": "올랜도",
+          "venue": "원정",
+          "wl": "L",
+          "score": "92-113",
+          "margin": -21
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "MIN",
+          "opp_ko": "미네소타",
+          "venue": "홈",
+          "wl": "L",
+          "score": "96-104",
+          "margin": -8
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "SAS",
+          "opp_ko": "샌안토니오",
+          "venue": "원정",
+          "wl": "L",
+          "score": "103-118",
+          "margin": -15
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "GSW",
+          "opp_ko": "골든스테이트",
+          "venue": "홈",
+          "wl": "L",
+          "score": "101-116",
+          "margin": -15
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-11-15",
+          "matchup": "애틀랜타 113 - 106 밀워키",
+          "winner": "ATL",
+          "winner_ko": "애틀랜타",
+          "total": 219
+        },
+        {
+          "date": "2026-03-14",
+          "matchup": "밀워키 99 - 122 애틀랜타",
+          "winner": "ATL",
+          "winner_ko": "애틀랜타",
+          "total": 221
+        },
+        {
+          "date": "2026-03-04",
+          "matchup": "애틀랜타 131 - 113 밀워키",
+          "winner": "ATL",
+          "winner_ko": "애틀랜타",
+          "total": 244
+        },
+        {
+          "date": "2026-01-19",
+          "matchup": "밀워키 112 - 110 애틀랜타",
+          "winner": "MIL",
+          "winner_ko": "밀워키",
+          "total": 222
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 109.3,
+          "drtg_10": 112.5,
+          "netrtg_10": -3.3,
+          "pace_10": 100.6,
+          "efg_pct_10": 50.9,
+          "tov_pct_10": 12.4,
+          "orb_pct_10": 27.2,
+          "ftr_10": 24.8,
+          "fg3_pct_10": 32.5,
+          "win_pct_10": 50.0,
+          "pts_for_10": 109.9,
+          "pts_against_10": 113.1
+        },
+        "away": {
+          "ortg_10": 104.8,
+          "drtg_10": 119.5,
+          "netrtg_10": -14.8,
+          "pace_10": 99.9,
+          "efg_pct_10": 51.7,
+          "tov_pct_10": 15.4,
+          "orb_pct_10": 24.7,
+          "ftr_10": 22.9,
+          "fg3_pct_10": 35.5,
+          "win_pct_10": 0.0,
+          "pts_for_10": 104.6,
+          "pts_against_10": 119.3
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 애틀랜타이(가) 11.5점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 애틀랜타이(가) +333 우위",
+        "예상 페이스 99.8 기준 모델 총점(223.2)이 기준선(228.5) 대비 언더 5.3점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_LAC@CLE",
+    "espn_id": "401910228",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 05:00 KST",
+    "tipoff_utc": "2026-12-31T20:00Z",
+    "home_team": "CLE",
+    "away_team": "LAC",
+    "home_ko": "클리블랜드",
+    "away_ko": "LA 클리퍼스",
+    "home_record": "15-18",
+    "away_record": "6-26",
+    "elo_home": 1506.1,
+    "elo_away": 1360.0,
+    "pred_home_score": 118.9,
+    "pred_away_score": 109.1,
+    "pred_margin_home": 9.8,
+    "pred_total": 228.0,
+    "moneyline": {
+      "home_win_prob": 0.7626,
+      "away_win_prob": 0.2374,
+      "pick_team": "CLE",
+      "pick_ko": "클리블랜드",
+      "pick_prob": 0.7626,
+      "tier": "C",
+      "home_ml_decimal": 1.13,
+      "away_ml_decimal": 6.87,
+      "market_home_prob": 0.8588,
+      "edge_pct": -9.6
+    },
+    "spread": {
+      "market_home_spread": -13.0,
+      "pred_home_margin": 9.8,
+      "pick_team": "LAC",
+      "pick_ko": "LA 클리퍼스",
+      "pick_line": 13.0,
+      "edge_pts": 3.2,
+      "cover_prob": 0.5853,
+      "tier": "B"
+    },
+    "total": {
+      "market_total_line": 235.0,
+      "pred_total": 228.0,
+      "pick": "UNDER",
+      "edge_pts": 7.0,
+      "hit_prob": 0.6461,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": -11.5,
+      "close_spread_home": -10.5,
+      "spread_move": 1.0,
+      "open_total": 229.5,
+      "close_total": 230.5,
+      "total_move": 1.0,
+      "open_home_prob": 0.8104,
+      "soft_home_prob": 0.7907,
+      "pinnacle_home_prob": 0.8588,
+      "ml_prob_move_pp": -2.0,
+      "sharp_prob_diff_pp": 6.8,
+      "sharp_spread_diff": -2.5,
+      "sharp_total_diff": 4.5,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "Season Matchup",
+      "referees": [
+        "Ray Acosta",
+        "Eric Dalen",
+        "Brent Haskill"
+      ],
+      "ref_ou_lean": "NEUTRAL",
+      "ref_notes": [],
+      "h_travel_miles": 549,
+      "a_travel_miles": 263,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 19.4,
+      "a_margin_std": 12.1,
+      "h_streak": -1,
+      "a_streak": -3,
+      "tags": [
+        "핸디무빙 -11.5→-10.5 (LA 클리퍼스쪽 자금)",
+        "피나클 샤프 클리블랜드 선호 (+6.8%p)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 0.41,
+      "away_penalty_pts": 0.46,
+      "home_key_out": [
+        {
+          "name": "Jaylon Tyson",
+          "status": "Out",
+          "base_impact": 0.64,
+          "freshness": 0.5,
+          "weighted_impact": 0.32,
+          "note": "Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers."
+        },
+        {
+          "name": "Nae'Qwan Tomlin",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Baba Miller",
+          "status": "Out",
+          "base_impact": 0.28,
+          "freshness": 1.0,
+          "weighted_impact": 0.28,
+          "note": "Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio"
+        },
+        {
+          "name": "Bradley Beal",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
+        },
+        {
+          "name": "Jordan Miller",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Mu"
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 3,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": -2.5,
+      "away_netrtg_10": -11.7,
+      "exp_pace": 101.1,
+      "notes": []
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 30.2,
+        "away": 27.2,
+        "margin_home": 3.0,
+        "total": 57.4,
+        "home_win_prob": 0.6252,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.6252,
+        "tier": "A",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": -3.0
+      },
+      "q2": {
+        "home": 28.4,
+        "away": 27.2,
+        "margin_home": 1.2,
+        "total": 55.6,
+        "home_win_prob": 0.5642,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.5642,
+        "tier": "B",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": -1.0
+      },
+      "first_half": {
+        "home": 58.6,
+        "away": 54.3,
+        "margin_home": 4.2,
+        "total": 112.9,
+        "home_win_prob": 0.662,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.662,
+        "tier": "A",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": -4.0
+      },
+      "q3": {
+        "home": 29.9,
+        "away": 27.7,
+        "margin_home": 2.2,
+        "total": 57.6,
+        "home_win_prob": 0.6074,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.6074,
+        "tier": "A",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -2.0
+      },
+      "q4": {
+        "home": 28.5,
+        "away": 27.2,
+        "margin_home": 1.3,
+        "total": 55.7,
+        "home_win_prob": 0.5582,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.5582,
+        "tier": "B",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": -1.5
+      },
+      "second_half": {
+        "home": 57.8,
+        "away": 55.0,
+        "margin_home": 2.8,
+        "total": 112.8,
+        "home_win_prob": 0.6146,
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.6146,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -3.0
+      },
+      "best_quarter_pick": {
+        "period": "first_half",
+        "label": "전반(1H)",
+        "pick_team": "CLE",
+        "pick_ko": "클리블랜드",
+        "pick_prob": 0.662,
+        "tier": "A",
+        "margin_home": 4.2,
+        "total": 112.9
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          29.2,
+          28.7,
+          29.7,
+          27.4
+        ],
+        "avg_against": [
+          27.9,
+          29.2,
+          28.4,
+          31.9
+        ],
+        "avg_margin": [
+          1.3,
+          -0.5,
+          1.3,
+          -4.5
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          27.5,
+          27.3,
+          26.5,
+          25.1
+        ],
+        "avg_against": [
+          28.6,
+          26.0,
+          31.1,
+          30.1
+        ],
+        "avg_margin": [
+          -1.1,
+          1.4,
+          -4.6,
+          -5.0
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-28",
+          "opp": "BOS",
+          "opp_ko": "보스턴",
+          "venue": "원정",
+          "wl": "L",
+          "score": "120-134",
+          "margin": -14
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "WAS",
+          "opp_ko": "워싱턴",
+          "venue": "홈",
+          "wl": "W",
+          "score": "123-104",
+          "margin": 19
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "WAS",
+          "opp_ko": "워싱턴",
+          "venue": "원정",
+          "wl": "W",
+          "score": "125-112",
+          "margin": 13
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "NYK",
+          "opp_ko": "뉴욕",
+          "venue": "홈",
+          "wl": "W",
+          "score": "107-100",
+          "margin": 7
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "UTA",
+          "opp_ko": "유타",
+          "venue": "홈",
+          "wl": "W",
+          "score": "119-115",
+          "margin": 4
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "IND",
+          "opp_ko": "인디애나",
+          "venue": "원정",
+          "wl": "L",
+          "score": "118-120",
+          "margin": -2
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "PHI",
+          "opp_ko": "필라델피아",
+          "venue": "홈",
+          "wl": "L",
+          "score": "117-119",
+          "margin": -2
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "MEM",
+          "opp_ko": "멤피스",
+          "venue": "홈",
+          "wl": "L",
+          "score": "100-122",
+          "margin": -22
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "GSW",
+          "opp_ko": "골든스테이트",
+          "venue": "홈",
+          "wl": "W",
+          "score": "114-109",
+          "margin": 5
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "DEN",
+          "opp_ko": "덴버",
+          "venue": "홈",
+          "wl": "L",
+          "score": "88-126",
+          "margin": -38
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-02-04",
+          "matchup": "클리블랜드 124 - 91 LA 클리퍼스",
+          "winner": "CLE",
+          "winner_ko": "클리블랜드",
+          "total": 215
+        },
+        {
+          "date": "2025-11-23",
+          "matchup": "LA 클리퍼스 105 - 120 클리블랜드",
+          "winner": "CLE",
+          "winner_ko": "클리블랜드",
+          "total": 225
+        },
+        {
+          "date": "2025-03-30",
+          "matchup": "LA 클리퍼스 122 - 127 클리블랜드",
+          "winner": "CLE",
+          "winner_ko": "클리블랜드",
+          "total": 249
+        },
+        {
+          "date": "2025-03-18",
+          "matchup": "클리블랜드 119 - 132 LA 클리퍼스",
+          "winner": "LAC",
+          "winner_ko": "LA 클리퍼스",
+          "total": 251
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 113.9,
+          "drtg_10": 116.3,
+          "netrtg_10": -2.5,
+          "pace_10": 100.3,
+          "efg_pct_10": 56.7,
+          "tov_pct_10": 14.9,
+          "orb_pct_10": 25.0,
+          "ftr_10": 31.3,
+          "fg3_pct_10": 37.8,
+          "win_pct_10": 50.0,
+          "pts_for_10": 114.1,
+          "pts_against_10": 116.7
+        },
+        "away": {
+          "ortg_10": 104.6,
+          "drtg_10": 116.3,
+          "netrtg_10": -11.7,
+          "pace_10": 102.6,
+          "efg_pct_10": 50.6,
+          "tov_pct_10": 14.4,
+          "orb_pct_10": 22.4,
+          "ftr_10": 27.0,
+          "fg3_pct_10": 35.0,
+          "win_pct_10": 10.0,
+          "pts_for_10": 107.2,
+          "pts_against_10": 119.2
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 클리블랜드이(가) 9.2점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 클리블랜드이(가) +216 우위",
+        "예상 페이스 101.1 기준 모델 총점(228.0)이 기준선(235.0) 대비 언더 7.0점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_ORL@IND",
+    "espn_id": "401910229",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 05:00 KST",
+    "tipoff_utc": "2026-12-31T20:00Z",
+    "home_team": "IND",
+    "away_team": "ORL",
+    "home_ko": "인디애나",
+    "away_ko": "올랜도",
+    "home_record": "15-18",
+    "away_record": "17-15",
+    "elo_home": 1492.4,
+    "elo_away": 1510.5,
+    "pred_home_score": 107.4,
+    "pred_away_score": 107.7,
+    "pred_margin_home": -0.2,
+    "pred_total": 215.1,
+    "moneyline": {
+      "home_win_prob": 0.5068,
+      "away_win_prob": 0.4932,
+      "pick_team": "IND",
+      "pick_ko": "인디애나",
+      "pick_prob": 0.5068,
+      "tier": "A",
+      "home_ml_decimal": 2.37,
+      "away_ml_decimal": 1.62,
+      "market_home_prob": 0.406,
+      "edge_pct": 10.1
+    },
+    "spread": {
+      "market_home_spread": 3.5,
+      "pred_home_margin": -0.2,
+      "pick_team": "IND",
+      "pick_ko": "인디애나",
+      "pick_line": 3.5,
+      "edge_pts": 3.3,
+      "cover_prob": 0.5869,
+      "tier": "B"
+    },
+    "total": {
+      "market_total_line": 211.0,
+      "pred_total": 215.1,
+      "pick": "OVER",
+      "edge_pts": 4.1,
+      "hit_prob": 0.5879,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": -2.5,
+      "close_spread_home": -1.5,
+      "spread_move": 1.0,
+      "open_total": 219.5,
+      "close_total": 216.5,
+      "total_move": -3.0,
+      "open_home_prob": 0.558,
+      "soft_home_prob": 0.5221,
+      "pinnacle_home_prob": 0.406,
+      "ml_prob_move_pp": -3.6,
+      "sharp_prob_diff_pp": -11.6,
+      "sharp_spread_diff": 5.0,
+      "sharp_total_diff": -5.5,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "Season Matchup",
+      "referees": [
+        "Josh Tiven",
+        "Eric Lewis",
+        "Tyler Ricks"
+      ],
+      "ref_ou_lean": "OVER",
+      "ref_notes": [
+        "Josh Tiven(OVER)"
+      ],
+      "h_travel_miles": 0,
+      "a_travel_miles": 428,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 14.2,
+      "a_margin_std": 19.6,
+      "h_streak": 1,
+      "a_streak": -1,
+      "tags": [
+        "핸디무빙 -2.5→-1.5 (올랜도쪽 자금)",
+        "총점무빙 219.5→216.5 (언더 유입)",
+        "피나클 샤프 올랜도 선호 (-11.6%p)",
+        "심판 Josh Tiven(OVER)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 1.71,
+      "away_penalty_pts": 3.21,
+      "home_key_out": [
+        {
+          "name": "Tyrese Haliburton",
+          "status": "Out",
+          "base_impact": 3.1,
+          "freshness": 0.5,
+          "weighted_impact": 1.55,
+          "note": "Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
+        },
+        {
+          "name": "Quenton Jackson",
+          "status": "Out",
+          "base_impact": 1.02,
+          "freshness": 0.15,
+          "weighted_impact": 0.15,
+          "note": "Jackson, who's been sidelined since Dec. 4 with a Jones fracture in his left foot, has developed a blood clot in the sam"
+        },
+        {
+          "name": "Ben Sheppard",
+          "status": "Out",
+          "base_impact": 0.08,
+          "freshness": 0.15,
+          "weighted_impact": 0.01,
+          "note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after undergoing surgery to repair a torn meniscus in his "
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "Franz Wagner",
+          "status": "Out",
+          "base_impact": 4.25,
+          "freshness": 0.5,
+          "weighted_impact": 2.12,
+          "note": "Wagner (ankle) is out for Thursday's game against the Pacers."
+        },
+        {
+          "name": "Paolo Banchero",
+          "status": "Out",
+          "base_impact": 2.84,
+          "freshness": 0.15,
+          "weighted_impact": 0.43,
+          "note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
+        },
+        {
+          "name": "Goga Bitadze",
+          "status": "Out",
+          "base_impact": 0.77,
+          "freshness": 0.5,
+          "weighted_impact": 0.39,
+          "note": "Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Be"
+        },
+        {
+          "name": "Noah Penda",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday."
+        },
+        {
+          "name": "Jonathan Isaac",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Isaac (knee) is out for Tuesday's game against Charlotte."
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 2,
+      "away_rest_days": 2,
+      "home_b2b": false,
+      "away_b2b": false,
+      "home_netrtg_10": 4.7,
+      "away_netrtg_10": 5.1,
+      "exp_pace": 98.0,
+      "notes": [
+        "올랜도 부상변수(Franz Wagner, Paolo Banchero)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 27.3,
+        "away": 27.4,
+        "margin_home": -0.1,
+        "total": 54.7,
+        "home_win_prob": 0.4942,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_prob": 0.5058,
+        "tier": "C",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": 0.0
+      },
+      "q2": {
+        "home": 27.0,
+        "away": 27.5,
+        "margin_home": -0.5,
+        "total": 54.5,
+        "home_win_prob": 0.4847,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_prob": 0.5153,
+        "tier": "C",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": 0.5
+      },
+      "first_half": {
+        "home": 54.0,
+        "away": 54.5,
+        "margin_home": -0.6,
+        "total": 108.5,
+        "home_win_prob": 0.485,
+        "pick_team": "ORL",
+        "pick_ko": "올랜도",
+        "pick_prob": 0.515,
+        "tier": "C",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": 0.5
+      },
+      "q3": {
+        "home": 27.4,
+        "away": 27.0,
+        "margin_home": 0.4,
+        "total": 54.4,
+        "home_win_prob": 0.5175,
+        "pick_team": "IND",
+        "pick_ko": "인디애나",
+        "pick_prob": 0.5175,
+        "tier": "C",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": -0.5
+      },
+      "q4": {
+        "home": 26.1,
+        "away": 25.1,
+        "margin_home": 1.0,
+        "total": 51.2,
+        "home_win_prob": 0.5776,
+        "pick_team": "IND",
+        "pick_ko": "인디애나",
+        "pick_prob": 0.5776,
+        "tier": "B",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": -1.0
+      },
+      "second_half": {
+        "home": 53.7,
+        "away": 51.9,
+        "margin_home": 1.8,
+        "total": 105.6,
+        "home_win_prob": 0.5675,
+        "pick_team": "IND",
+        "pick_ko": "인디애나",
+        "pick_prob": 0.5675,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": -2.0
+      },
+      "best_quarter_pick": {
+        "period": "second_half",
+        "label": "후반(2H)",
+        "pick_team": "IND",
+        "pick_ko": "인디애나",
+        "pick_prob": 0.5675,
+        "tier": "B",
+        "margin_home": 1.8,
+        "total": 105.6
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          26.9,
+          29.0,
+          31.0,
+          28.5
+        ],
+        "avg_against": [
+          29.2,
+          28.6,
+          28.8,
+          26.0
+        ],
+        "avg_margin": [
+          -2.3,
+          0.4,
+          2.2,
+          2.4
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          27.1,
+          27.1,
+          27.7,
+          25.9
+        ],
+        "avg_against": [
+          25.4,
+          27.5,
+          26.4,
+          24.8
+        ],
+        "avg_margin": [
+          1.7,
+          -0.4,
+          1.3,
+          1.1
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "LAC",
+          "opp_ko": "LA 클리퍼스",
+          "venue": "홈",
+          "wl": "W",
+          "score": "120-118",
+          "margin": 2
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "DEN",
+          "opp_ko": "덴버",
+          "venue": "원정",
+          "wl": "L",
+          "score": "102-125",
+          "margin": -23
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "UTA",
+          "opp_ko": "유타",
+          "venue": "원정",
+          "wl": "W",
+          "score": "118-114",
+          "margin": 4
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "PHX",
+          "opp_ko": "피닉스",
+          "venue": "원정",
+          "wl": "W",
+          "score": "111-82",
+          "margin": 29
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "LAL",
+          "opp_ko": "LA 레이커스",
+          "venue": "원정",
+          "wl": "L",
+          "score": "108-109",
+          "margin": -1
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "CHA",
+          "opp_ko": "샬럿",
+          "venue": "원정",
+          "wl": "L",
+          "score": "79-102",
+          "margin": -23
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "MIL",
+          "opp_ko": "밀워키",
+          "venue": "홈",
+          "wl": "W",
+          "score": "113-92",
+          "margin": 21
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "TOR",
+          "opp_ko": "토론토",
+          "venue": "홈",
+          "wl": "W",
+          "score": "94-84",
+          "margin": 10
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "CHA",
+          "opp_ko": "샬럿",
+          "venue": "홈",
+          "wl": "L",
+          "score": "114-129",
+          "margin": -15
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "SAC",
+          "opp_ko": "새크라멘토",
+          "venue": "홈",
+          "wl": "W",
+          "score": "136-103",
+          "margin": 33
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-03-23",
+          "matchup": "인디애나 128 - 126 올랜도",
+          "winner": "IND",
+          "winner_ko": "인디애나",
+          "total": 254
+        },
+        {
+          "date": "2026-01-04",
+          "matchup": "인디애나 127 - 135 올랜도",
+          "winner": "ORL",
+          "winner_ko": "올랜도",
+          "total": 262
+        },
+        {
+          "date": "2025-12-31",
+          "matchup": "올랜도 112 - 110 인디애나",
+          "winner": "ORL",
+          "winner_ko": "올랜도",
+          "total": 222
+        },
+        {
+          "date": "2025-04-11",
+          "matchup": "올랜도 129 - 115 인디애나",
+          "winner": "ORL",
+          "winner_ko": "올랜도",
+          "total": 244
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 115.1,
+          "drtg_10": 110.4,
+          "netrtg_10": 4.7,
+          "pace_10": 99.6,
+          "efg_pct_10": 56.5,
+          "tov_pct_10": 13.5,
+          "orb_pct_10": 24.9,
+          "ftr_10": 25.3,
+          "fg3_pct_10": 42.8,
+          "win_pct_10": 60.0,
+          "pts_for_10": 114.7,
+          "pts_against_10": 110.0
+        },
+        "away": {
+          "ortg_10": 111.6,
+          "drtg_10": 106.5,
+          "netrtg_10": 5.1,
+          "pace_10": 97.6,
+          "efg_pct_10": 53.3,
+          "tov_pct_10": 15.5,
+          "orb_pct_10": 30.8,
+          "ftr_10": 29.7,
+          "fg3_pct_10": 34.1,
+          "win_pct_10": 60.0,
+          "pts_for_10": 109.1,
+          "pts_against_10": 103.7
+        }
+      },
+      "reasons": [
+        "예상 페이스 98.0 기준 모델 총점(215.1)이 기준선(211.0) 대비 오버 4.1점 엣지"
+      ]
+    }
+  },
+  {
+    "game_key": "20261231_SAS@CHA",
+    "espn_id": "401910226",
+    "us_date": "2026-12-31",
+    "tipoff_kst": "01/01 03:00 KST",
+    "tipoff_utc": "2026-12-31T18:00Z",
+    "home_team": "CHA",
+    "away_team": "SAS",
+    "home_ko": "샬럿",
+    "away_ko": "샌안토니오",
+    "home_record": "14-19",
+    "away_record": "30-6",
+    "elo_home": 1517.9,
+    "elo_away": 1740.0,
+    "pred_home_score": 100.9,
+    "pred_away_score": 109.2,
+    "pred_margin_home": -8.3,
+    "pred_total": 210.1,
+    "moneyline": {
+      "home_win_prob": 0.2632,
+      "away_win_prob": 0.7368,
+      "pick_team": "SAS",
+      "pick_ko": "샌안토니오",
+      "pick_prob": 0.7368,
+      "tier": "C",
+      "home_ml_decimal": 3.86,
+      "away_ml_decimal": 1.279,
+      "market_home_prob": 0.2489,
+      "edge_pct": -1.4
+    },
+    "spread": {
+      "market_home_spread": 12.5,
+      "pred_home_margin": -8.3,
+      "pick_team": "CHA",
+      "pick_ko": "샬럿",
+      "pick_line": 12.5,
+      "edge_pts": 4.2,
+      "cover_prob": 0.6098,
+      "tier": "A"
+    },
+    "total": {
+      "market_total_line": 201.0,
+      "pred_total": 210.1,
+      "pick": "OVER",
+      "edge_pts": 9.1,
+      "hit_prob": 0.6882,
+      "tier": "A"
+    },
+    "odds_source": "Pinnacle (Sharp)",
+    "market_signals": {
+      "soft_book": "DraftKings",
+      "open_spread_home": 9.5,
+      "close_spread_home": 8.5,
+      "spread_move": -1.0,
+      "open_total": 209.5,
+      "close_total": 204.5,
+      "total_move": -5.0,
+      "open_home_prob": 0.2464,
+      "soft_home_prob": 0.2489,
+      "pinnacle_home_prob": null,
+      "ml_prob_move_pp": 0.3,
+      "sharp_prob_diff_pp": null,
+      "sharp_spread_diff": 4.0,
+      "sharp_total_diff": -3.5,
+      "ats_home": null,
+      "ats_away": null,
+      "season_series": "SA leads series 1-0",
+      "referees": [
+        "Zach Zarba",
+        "Kevin Cutler",
+        "Robert Hussey"
+      ],
+      "ref_ou_lean": "OVER",
+      "ref_notes": [
+        "Zach Zarba(OVER)"
+      ],
+      "h_travel_miles": 0,
+      "a_travel_miles": 0,
+      "a_eastbound_jetlag": 0,
+      "h_margin_std": 13.4,
+      "a_margin_std": 11.0,
+      "h_streak": -1,
+      "a_streak": 5,
+      "tags": [
+        "핸디무빙 +9.5→+8.5 (샬럿쪽 자금)",
+        "총점무빙 209.5→204.5 (언더 유입)",
+        "심판 Zach Zarba(OVER)"
+      ]
+    },
+    "injuries": {
+      "home_penalty_pts": 2.53,
+      "away_penalty_pts": 1.64,
+      "home_key_out": [
+        {
+          "name": "Coby White",
+          "status": "Out",
+          "base_impact": 1.82,
+          "freshness": 1.0,
+          "weighted_impact": 1.82,
+          "note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte."
+        },
+        {
+          "name": "Grant Williams",
+          "status": "Out",
+          "base_impact": 0.71,
+          "freshness": 1.0,
+          "weighted_impact": 0.71,
+          "note": "Williams (personal) has been ruled out for Thursday's game against the Spurs."
+        },
+        {
+          "name": "Kon Knueppel",
+          "status": "Out",
+          "base_impact": 0.0,
+          "freshness": 0.15,
+          "weighted_impact": 0.0,
+          "note": "Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni o"
+        }
+      ],
+      "away_key_out": [
+        {
+          "name": "De'Aaron Fox",
+          "status": "Out",
+          "base_impact": 2.74,
+          "freshness": 0.5,
+          "weighted_impact": 1.37,
+          "note": "Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+        },
+        {
+          "name": "Keldon Johnson",
+          "status": "Out",
+          "base_impact": 1.23,
+          "freshness": 0.15,
+          "weighted_impact": 0.18,
+          "note": "Johnson (hamstring) won't play Thursday against the Hornets."
+        },
+        {
+          "name": "Jayden Quaintance",
+          "status": "Out",
+          "base_impact": 0.6,
+          "freshness": 0.15,
+          "weighted_impact": 0.09,
+          "note": "Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets."
+        },
+        {
+          "name": "Maliq Brown",
+          "status": "Day-To-Day",
+          "base_impact": 0.0,
+          "freshness": 0.5,
+          "weighted_impact": 0.0,
+          "note": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102"
+        }
+      ]
+    },
+    "context": {
+      "home_rest_days": 0,
+      "away_rest_days": 0,
+      "home_b2b": true,
+      "away_b2b": true,
+      "home_netrtg_10": 7.8,
+      "away_netrtg_10": 12.8,
+      "exp_pace": 95.5,
+      "notes": [
+        "샬럿 백투백(피로)",
+        "샌안토니오 백투백(피로)",
+        "샬럿 부상변수(Coby White, Grant Williams)"
+      ]
+    },
+    "result": null,
+    "quarters": {
+      "q1": {
+        "home": 25.7,
+        "away": 27.6,
+        "margin_home": -1.9,
+        "total": 53.3,
+        "home_win_prob": 0.409,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.591,
+        "tier": "B",
+        "margin_sigma": 8.59,
+        "total_sigma": 8.18,
+        "fair_home_spread": 2.0
+      },
+      "q2": {
+        "home": 24.9,
+        "away": 27.7,
+        "margin_home": -2.8,
+        "total": 52.6,
+        "home_win_prob": 0.3745,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.6255,
+        "tier": "A",
+        "margin_sigma": 8.36,
+        "total_sigma": 8.32,
+        "fair_home_spread": 3.0
+      },
+      "first_half": {
+        "home": 50.1,
+        "away": 55.5,
+        "margin_home": -5.4,
+        "total": 105.6,
+        "home_win_prob": 0.3354,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.6646,
+        "tier": "A",
+        "margin_sigma": 11.49,
+        "total_sigma": 12.05,
+        "fair_home_spread": 5.5
+      },
+      "q3": {
+        "home": 26.2,
+        "away": 27.7,
+        "margin_home": -1.5,
+        "total": 53.9,
+        "home_win_prob": 0.4453,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.5547,
+        "tier": "B",
+        "margin_sigma": 8.52,
+        "total_sigma": 8.66,
+        "fair_home_spread": 1.5
+      },
+      "q4": {
+        "home": 24.6,
+        "away": 25.6,
+        "margin_home": -1.0,
+        "total": 50.2,
+        "home_win_prob": 0.4659,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.5341,
+        "tier": "C",
+        "margin_sigma": 8.05,
+        "total_sigma": 8.68,
+        "fair_home_spread": 1.0
+      },
+      "second_half": {
+        "home": 50.9,
+        "away": 53.1,
+        "margin_home": -2.2,
+        "total": 104.1,
+        "home_win_prob": 0.4248,
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.5752,
+        "tier": "B",
+        "margin_sigma": 11.04,
+        "total_sigma": 12.92,
+        "fair_home_spread": 2.0
+      },
+      "best_quarter_pick": {
+        "period": "first_half",
+        "label": "전반(1H)",
+        "pick_team": "SAS",
+        "pick_ko": "샌안토니오",
+        "pick_prob": 0.6646,
+        "tier": "A",
+        "margin_home": -5.4,
+        "total": 105.6
+      },
+      "home_profile": {
+        "games": 30,
+        "avg_for": [
+          27.8,
+          28.0,
+          29.8,
+          24.7
+        ],
+        "avg_against": [
+          28.9,
+          26.5,
+          24.0,
+          26.0
+        ],
+        "avg_margin": [
+          -1.1,
+          1.5,
+          5.8,
+          -1.3
+        ]
+      },
+      "away_profile": {
+        "games": 30,
+        "avg_for": [
+          24.6,
+          30.4,
+          28.1,
+          28.4
+        ],
+        "avg_against": [
+          26.0,
+          23.1,
+          25.8,
+          27.2
+        ],
+        "avg_margin": [
+          -1.4,
+          7.3,
+          2.3,
+          1.2
+        ]
+      },
+      "model_type": "Dedicated Quarter ML (7,013G)"
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-31",
+          "opp": "SAS",
+          "opp_ko": "샌안토니오",
+          "venue": "홈",
+          "wl": "L",
+          "score": "93-115",
+          "margin": -22
+        },
+        {
+          "date": "2026-12-29",
+          "opp": "ORL",
+          "opp_ko": "올랜도",
+          "venue": "홈",
+          "wl": "W",
+          "score": "102-79",
+          "margin": 23
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "MIA",
+          "opp_ko": "마이애미",
+          "venue": "원정",
+          "wl": "W",
+          "score": "129-123",
+          "margin": 6
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "ATL",
+          "opp_ko": "애틀랜타",
+          "venue": "원정",
+          "wl": "W",
+          "score": "111-107",
+          "margin": 4
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "ORL",
+          "opp_ko": "올랜도",
+          "venue": "원정",
+          "wl": "W",
+          "score": "129-114",
+          "margin": 15
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-31",
+          "opp": "CHA",
+          "opp_ko": "샬럿",
+          "venue": "원정",
+          "wl": "W",
+          "score": "115-93",
+          "margin": 22
+        },
+        {
+          "date": "2026-12-29",
+          "opp": "MEM",
+          "opp_ko": "멤피스",
+          "venue": "원정",
+          "wl": "W",
+          "score": "123-104",
+          "margin": 19
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "ATL",
+          "opp_ko": "애틀랜타",
+          "venue": "홈",
+          "wl": "W",
+          "score": "132-96",
+          "margin": 36
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "NYK",
+          "opp_ko": "뉴욕",
+          "venue": "원정",
+          "wl": "W",
+          "score": "93-91",
+          "margin": 2
+        },
+        {
+          "date": "2026-12-23",
+          "opp": "BKN",
+          "opp_ko": "브루클린",
+          "venue": "원정",
+          "wl": "W",
+          "score": "94-90",
+          "margin": 4
+        }
+      ],
+      "h2h_recent": [
+        {
+          "date": "2026-12-31",
+          "matchup": "샌안토니오 115 - 93 샬럿",
+          "winner": "SAS",
+          "winner_ko": "샌안토니오",
+          "total": 208
+        },
+        {
+          "date": "2026-03-14",
+          "matchup": "샬럿 102 - 115 샌안토니오",
+          "winner": "SAS",
+          "winner_ko": "샌안토니오",
+          "total": 217
+        },
+        {
+          "date": "2026-01-31",
+          "matchup": "샌안토니오 106 - 111 샬럿",
+          "winner": "CHA",
+          "winner_ko": "샬럿",
+          "total": 217
+        },
+        {
+          "date": "2025-03-14",
+          "matchup": "샬럿 145 - 134 샌안토니오",
+          "winner": "CHA",
+          "winner_ko": "샬럿",
+          "total": 279
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 118.3,
+          "drtg_10": 110.5,
+          "netrtg_10": 7.8,
+          "pace_10": 94.7,
+          "efg_pct_10": 58.8,
+          "tov_pct_10": 15.4,
+          "orb_pct_10": 26.8,
+          "ftr_10": 24.2,
+          "fg3_pct_10": 42.2,
+          "win_pct_10": 80.0,
+          "pts_for_10": 111.9,
+          "pts_against_10": 104.7
+        },
+        "away": {
+          "ortg_10": 113.7,
+          "drtg_10": 100.9,
+          "netrtg_10": 12.8,
+          "pace_10": 98.0,
+          "efg_pct_10": 52.1,
+          "tov_pct_10": 12.3,
+          "orb_pct_10": 28.0,
+          "ftr_10": 30.6,
+          "fg3_pct_10": 34.0,
+          "win_pct_10": 90.0,
+          "pts_for_10": 111.4,
+          "pts_against_10": 99.0
+        }
+      },
+      "reasons": [
+        "최근 10경기 순효율(NetRtg)에서 샌안토니오이(가) 5.0점 우세",
+        "홈 어드밴티지 반영 전력 레이팅(Elo)에서 샌안토니오이(가) +152 우위",
+        "예상 페이스 95.5 기준 모델 총점(210.1)이 기준선(201.0) 대비 오버 9.1점 엣지"
+      ]
+    }
+  },
+  {
     "game_key": "20261230_HOU@GSW",
     "espn_id": "401910225",
     "us_date": "2026-12-30",
@@ -158,7 +4321,55 @@
         "골든스테이트 부상변수(Stephen Curry, Anthony Davis)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 106,
+      "away_score": 105,
+      "actual_margin": 1,
+      "actual_total": 211,
+      "actual_winner": "GSW",
+      "ml_grade": "LOSS",
+      "spread_grade": "WIN",
+      "total_grade": "LOSS",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 30,
+          "actual_away": 30,
+          "actual_total": 60,
+          "grade": "PUSH"
+        },
+        "q2": {
+          "actual_home": 27,
+          "actual_away": 24,
+          "actual_total": 51,
+          "grade": "LOSS"
+        },
+        "first_half": {
+          "actual_home": 57,
+          "actual_away": 54,
+          "actual_total": 111,
+          "grade": "LOSS"
+        },
+        "q3": {
+          "actual_home": 26,
+          "actual_away": 30,
+          "actual_total": 56,
+          "grade": "WIN"
+        },
+        "q4": {
+          "actual_home": 23,
+          "actual_away": 21,
+          "actual_total": 44,
+          "grade": "LOSS"
+        },
+        "second_half": {
+          "actual_home": 49,
+          "actual_away": 51,
+          "actual_total": 100,
+          "grade": "WIN"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780421+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 27.4,
@@ -611,7 +4822,55 @@
         "필라델피아 부상변수(Joel Embiid, LeBron James)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 123,
+      "away_score": 117,
+      "actual_margin": 6,
+      "actual_total": 240,
+      "actual_winner": "PHX",
+      "ml_grade": "WIN",
+      "spread_grade": "WIN",
+      "total_grade": "LOSS",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 26,
+          "actual_away": 33,
+          "actual_total": 59,
+          "grade": "LOSS"
+        },
+        "q2": {
+          "actual_home": 29,
+          "actual_away": 25,
+          "actual_total": 54,
+          "grade": "WIN"
+        },
+        "first_half": {
+          "actual_home": 55,
+          "actual_away": 58,
+          "actual_total": 113,
+          "grade": "LOSS"
+        },
+        "q3": {
+          "actual_home": 35,
+          "actual_away": 32,
+          "actual_total": 67,
+          "grade": "WIN"
+        },
+        "q4": {
+          "actual_home": 33,
+          "actual_away": 27,
+          "actual_total": 60,
+          "grade": "WIN"
+        },
+        "second_half": {
+          "actual_home": 68,
+          "actual_away": 59,
+          "actual_total": 127,
+          "grade": "WIN"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780450+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 28.6,
@@ -1071,7 +5330,55 @@
         "유타 부상변수(Jusuf Nurkic, Darryn Peterson)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 111,
+      "away_score": 115,
+      "actual_margin": -4,
+      "actual_total": 226,
+      "actual_winner": "NYK",
+      "ml_grade": "WIN",
+      "spread_grade": "WIN",
+      "total_grade": "WIN",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 29,
+          "actual_away": 44,
+          "actual_total": 73,
+          "grade": "WIN"
+        },
+        "q2": {
+          "actual_home": 28,
+          "actual_away": 23,
+          "actual_total": 51,
+          "grade": "LOSS"
+        },
+        "first_half": {
+          "actual_home": 57,
+          "actual_away": 67,
+          "actual_total": 124,
+          "grade": "WIN"
+        },
+        "q3": {
+          "actual_home": 32,
+          "actual_away": 17,
+          "actual_total": 49,
+          "grade": "LOSS"
+        },
+        "q4": {
+          "actual_home": 22,
+          "actual_away": 31,
+          "actual_total": 53,
+          "grade": "WIN"
+        },
+        "second_half": {
+          "actual_home": 54,
+          "actual_away": 48,
+          "actual_total": 102,
+          "grade": "LOSS"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780464+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 28.2,
@@ -1504,7 +5811,55 @@
         "시카고 백투백(피로)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 100,
+      "away_score": 115,
+      "actual_margin": -15,
+      "actual_total": 215,
+      "actual_winner": "BOS",
+      "ml_grade": "WIN",
+      "spread_grade": "LOSS",
+      "total_grade": "WIN",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 26,
+          "actual_away": 28,
+          "actual_total": 54,
+          "grade": "WIN"
+        },
+        "q2": {
+          "actual_home": 25,
+          "actual_away": 29,
+          "actual_total": 54,
+          "grade": "WIN"
+        },
+        "first_half": {
+          "actual_home": 51,
+          "actual_away": 57,
+          "actual_total": 108,
+          "grade": "WIN"
+        },
+        "q3": {
+          "actual_home": 32,
+          "actual_away": 38,
+          "actual_total": 70,
+          "grade": "WIN"
+        },
+        "q4": {
+          "actual_home": 17,
+          "actual_away": 20,
+          "actual_total": 37,
+          "grade": "LOSS"
+        },
+        "second_half": {
+          "actual_home": 49,
+          "actual_away": 58,
+          "actual_total": 107,
+          "grade": "WIN"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780475+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 27.4,
@@ -1988,7 +6343,55 @@
         "워싱턴 부상변수(Kyshawn George, Draymond Green)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 113,
+      "away_score": 100,
+      "actual_margin": 13,
+      "actual_total": 213,
+      "actual_winner": "TOR",
+      "ml_grade": "WIN",
+      "spread_grade": "WIN",
+      "total_grade": "LOSS",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 36,
+          "actual_away": 26,
+          "actual_total": 62,
+          "grade": "WIN"
+        },
+        "q2": {
+          "actual_home": 28,
+          "actual_away": 32,
+          "actual_total": 60,
+          "grade": "LOSS"
+        },
+        "first_half": {
+          "actual_home": 64,
+          "actual_away": 58,
+          "actual_total": 122,
+          "grade": "WIN"
+        },
+        "q3": {
+          "actual_home": 24,
+          "actual_away": 16,
+          "actual_total": 40,
+          "grade": "WIN"
+        },
+        "q4": {
+          "actual_home": 25,
+          "actual_away": 26,
+          "actual_total": 51,
+          "grade": "LOSS"
+        },
+        "second_half": {
+          "actual_home": 49,
+          "actual_away": 42,
+          "actual_total": 91,
+          "grade": "WIN"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780486+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 28.4,
@@ -2446,7 +6849,55 @@
         "뉴올리언스 부상변수(Saddiq Bey, Michael Porter Jr.)"
       ]
     },
-    "result": null,
+    "result": {
+      "home_score": 115,
+      "away_score": 97,
+      "actual_margin": 18,
+      "actual_total": 212,
+      "actual_winner": "DET",
+      "ml_grade": "WIN",
+      "spread_grade": "LOSS",
+      "total_grade": "LOSS",
+      "quarter_grades": {
+        "q1": {
+          "actual_home": 31,
+          "actual_away": 23,
+          "actual_total": 54,
+          "grade": "WIN"
+        },
+        "q2": {
+          "actual_home": 23,
+          "actual_away": 34,
+          "actual_total": 57,
+          "grade": "LOSS"
+        },
+        "first_half": {
+          "actual_home": 54,
+          "actual_away": 57,
+          "actual_total": 111,
+          "grade": "LOSS"
+        },
+        "q3": {
+          "actual_home": 34,
+          "actual_away": 14,
+          "actual_total": 48,
+          "grade": "WIN"
+        },
+        "q4": {
+          "actual_home": 27,
+          "actual_away": 26,
+          "actual_total": 53,
+          "grade": "WIN"
+        },
+        "second_half": {
+          "actual_home": 61,
+          "actual_away": 40,
+          "actual_total": 101,
+          "grade": "WIN"
+        }
+      },
+      "graded_at_utc": "2026-12-31T20:28:57.780496+00:00"
+    },
     "quarters": {
       "q1": {
         "home": 28.6,
