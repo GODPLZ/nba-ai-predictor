@@ -2,6 +2,590 @@
   {
     "league": "KBL",
     "sport": "basketball",
+    "game_key": "KBL_20270101_KBL_SK@KBL_MOB",
+    "naver_id": "2027010110554901129",
+    "us_date": "2027-01-01",
+    "tipoff_kst": "01/01 16:30 KST",
+    "home_team": "KBL_MOB",
+    "away_team": "KBL_SK",
+    "home_ko": "모비스",
+    "away_ko": "SK",
+    "elo_home": 1410.5,
+    "elo_away": 1487.6,
+    "pred_home_score": 80.9,
+    "pred_away_score": 80.9,
+    "pred_margin_home": -0.0,
+    "pred_total": 161.7,
+    "moneyline": {
+      "home_win_prob": 0.4694,
+      "away_win_prob": 0.5306,
+      "pick_team": "KBL_SK",
+      "pick_ko": "SK",
+      "pick_prob": 0.5306,
+      "tier": "C"
+    },
+    "spread": {
+      "fair_home_spread": 0.0,
+      "pred_home_margin": -0.0,
+      "sigma": 11.83
+    },
+    "total": {
+      "pred_total": 161.7,
+      "sigma": 16.36
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 3,
+      "h2h_avg_total": 153.8,
+      "h_streak": -1,
+      "a_streak": -2,
+      "h_margin_std": 9.4,
+      "a_margin_std": 11.3,
+      "naver_h2h": {
+        "home_avg": "81.0",
+        "away_avg": "85.5",
+        "home_fg_pct": "43.3",
+        "away_fg_pct": "51.9"
+      },
+      "tags": [
+        "최근 맞대결 모비스 3승3패 (평균 153.8점)",
+        "공격리바운드 상성 모비스 우세"
+      ]
+    },
+    "context": {
+      "home_rest_days": 2,
+      "away_rest_days": 5,
+      "home_b2b": false,
+      "away_b2b": false,
+      "exp_pace": 75.5,
+      "notes": []
+    },
+    "quarters": {
+      "q1": {
+        "home": 20.7,
+        "away": 19.8,
+        "margin_home": 0.9,
+        "total": 40.5,
+        "home_win_prob": 0.5574,
+        "pick_team": "KBL_MOB",
+        "pick_ko": "모비스",
+        "pick_prob": 0.5574,
+        "tier": "C",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q2": {
+        "home": 20.6,
+        "away": 21.7,
+        "margin_home": -1.1,
+        "total": 42.2,
+        "home_win_prob": 0.4288,
+        "pick_team": "KBL_SK",
+        "pick_ko": "SK",
+        "pick_prob": 0.5712,
+        "tier": "B",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q3": {
+        "home": 20.8,
+        "away": 20.2,
+        "margin_home": 0.6,
+        "total": 41.0,
+        "home_win_prob": 0.5426,
+        "pick_team": "KBL_MOB",
+        "pick_ko": "모비스",
+        "pick_prob": 0.5426,
+        "tier": "C",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q4": {
+        "home": 18.8,
+        "away": 19.3,
+        "margin_home": -0.4,
+        "total": 38.1,
+        "home_win_prob": 0.4728,
+        "pick_team": "KBL_SK",
+        "pick_ko": "SK",
+        "pick_prob": 0.5272,
+        "tier": "C",
+        "margin_sigma": 6.3,
+        "total_sigma": 7.9
+      },
+      "first_half": {
+        "home": 41.3,
+        "away": 41.5,
+        "margin_home": -0.2,
+        "total": 82.7,
+        "home_win_prob": 0.4901,
+        "pick_team": "KBL_SK",
+        "pick_ko": "SK",
+        "pick_prob": 0.5099,
+        "tier": "C",
+        "margin_sigma": 8.5,
+        "total_sigma": 10.6
+      },
+      "second_half": {
+        "home": 39.6,
+        "away": 39.4,
+        "margin_home": 0.2,
+        "total": 79.1,
+        "home_win_prob": 0.5096,
+        "pick_team": "KBL_MOB",
+        "pick_ko": "모비스",
+        "pick_prob": 0.5096,
+        "tier": "C",
+        "margin_sigma": 8.8,
+        "total_sigma": 11.0
+      },
+      "home_profile": {
+        "games": 20,
+        "avg_for": [
+          20.4,
+          20.5,
+          20.6,
+          18.2
+        ],
+        "avg_against": [
+          20.9,
+          21.3,
+          21.7,
+          19.7
+        ],
+        "avg_margin": [
+          -0.6,
+          -0.8,
+          -1.1,
+          -1.4
+        ],
+        "for_share": [
+          0.25573991463923795,
+          0.2573349675749307,
+          0.25793999783038146,
+          0.22898511995544993
+        ],
+        "against_share": [
+          0.250328489935001,
+          0.2548893376155313,
+          0.25938861004579855,
+          0.23539356240366918
+        ]
+      },
+      "away_profile": {
+        "games": 20,
+        "avg_for": [
+          19.1,
+          21.9,
+          19.2,
+          19.0
+        ],
+        "avg_against": [
+          20.5,
+          20.0,
+          20.5,
+          19.1
+        ],
+        "avg_margin": [
+          -1.3,
+          1.9,
+          -1.3,
+          -0.1
+        ],
+        "for_share": [
+          0.24138811308661717,
+          0.2761787548172338,
+          0.2425987011147599,
+          0.23983443098138918
+        ],
+        "against_share": [
+          0.25555580425616875,
+          0.249874065305867,
+          0.2561946540095668,
+          0.23837547642839732
+        ]
+      }
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-30",
+          "opp": "가스공사",
+          "wl": "L",
+          "score": "81-89"
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "SK",
+          "wl": "W",
+          "score": "86-79"
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "소노",
+          "wl": "L",
+          "score": "73-80"
+        },
+        {
+          "date": "2026-12-22",
+          "opp": "삼성",
+          "wl": "L",
+          "score": "96-99"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "KCC",
+          "wl": "W",
+          "score": "96-80"
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-27",
+          "opp": "모비스",
+          "wl": "L",
+          "score": "79-86"
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "삼성",
+          "wl": "L",
+          "score": "94-95"
+        },
+        {
+          "date": "2026-12-20",
+          "opp": "소노",
+          "wl": "W",
+          "score": "72-69"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "DB",
+          "wl": "W",
+          "score": "85-83"
+        },
+        {
+          "date": "2026-12-15",
+          "opp": "KT",
+          "wl": "L",
+          "score": "75-92"
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 109.2,
+          "drtg_10": 112.6,
+          "netrtg_10": -3.4,
+          "efg_pct_10": 50.3,
+          "pace_10": 75.1
+        },
+        "away": {
+          "ortg_10": 101.6,
+          "drtg_10": 104.9,
+          "netrtg_10": -3.4,
+          "efg_pct_10": 49.2,
+          "pace_10": 76.5
+        }
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KBL",
+    "sport": "basketball",
+    "game_key": "KBL_20270101_KBL_LG@KBL_DB",
+    "naver_id": "2027010116504901128",
+    "us_date": "2027-01-01",
+    "tipoff_kst": "01/01 14:00 KST",
+    "home_team": "KBL_DB",
+    "away_team": "KBL_LG",
+    "home_ko": "DB",
+    "away_ko": "LG",
+    "elo_home": 1459.5,
+    "elo_away": 1525.2,
+    "pred_home_score": 80.2,
+    "pred_away_score": 80.6,
+    "pred_margin_home": -0.4,
+    "pred_total": 160.8,
+    "moneyline": {
+      "home_win_prob": 0.4796,
+      "away_win_prob": 0.5204,
+      "pick_team": "KBL_LG",
+      "pick_ko": "LG",
+      "pick_prob": 0.5204,
+      "tier": "C"
+    },
+    "spread": {
+      "fair_home_spread": 0.5,
+      "pred_home_margin": -0.4,
+      "sigma": 11.83
+    },
+    "total": {
+      "pred_total": 160.8,
+      "sigma": 16.36
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 2,
+      "h2h_avg_total": 165.2,
+      "h_streak": -4,
+      "a_streak": -3,
+      "h_margin_std": 12.7,
+      "a_margin_std": 12.0,
+      "naver_h2h": {
+        "home_avg": "98.0",
+        "away_avg": "97.0",
+        "home_fg_pct": "52.3",
+        "away_fg_pct": "51.7"
+      },
+      "tags": [
+        "최근 맞대결 DB 2승4패 (평균 165.2점)",
+        "DB 4연패",
+        "LG 3연패",
+        "공격리바운드 상성 LG 우세"
+      ]
+    },
+    "context": {
+      "home_rest_days": 4,
+      "away_rest_days": 3,
+      "home_b2b": false,
+      "away_b2b": false,
+      "exp_pace": 75.7,
+      "notes": []
+    },
+    "quarters": {
+      "q1": {
+        "home": 19.2,
+        "away": 20.7,
+        "margin_home": -1.5,
+        "total": 40.0,
+        "home_win_prob": 0.4008,
+        "pick_team": "KBL_LG",
+        "pick_ko": "LG",
+        "pick_prob": 0.5992,
+        "tier": "B",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q2": {
+        "home": 21.9,
+        "away": 20.8,
+        "margin_home": 1.1,
+        "total": 42.7,
+        "home_win_prob": 0.5705,
+        "pick_team": "KBL_DB",
+        "pick_ko": "DB",
+        "pick_prob": 0.5705,
+        "tier": "B",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q3": {
+        "home": 21.2,
+        "away": 20.3,
+        "margin_home": 0.9,
+        "total": 41.5,
+        "home_win_prob": 0.5611,
+        "pick_team": "KBL_DB",
+        "pick_ko": "DB",
+        "pick_prob": 0.5611,
+        "tier": "B",
+        "margin_sigma": 6.0,
+        "total_sigma": 7.5
+      },
+      "q4": {
+        "home": 17.9,
+        "away": 18.7,
+        "margin_home": -0.9,
+        "total": 36.6,
+        "home_win_prob": 0.4445,
+        "pick_team": "KBL_LG",
+        "pick_ko": "LG",
+        "pick_prob": 0.5555,
+        "tier": "C",
+        "margin_sigma": 6.3,
+        "total_sigma": 7.9
+      },
+      "first_half": {
+        "home": 41.1,
+        "away": 41.6,
+        "margin_home": -0.4,
+        "total": 82.7,
+        "home_win_prob": 0.4792,
+        "pick_team": "KBL_LG",
+        "pick_ko": "LG",
+        "pick_prob": 0.5208,
+        "tier": "C",
+        "margin_sigma": 8.5,
+        "total_sigma": 10.6
+      },
+      "second_half": {
+        "home": 39.1,
+        "away": 39.0,
+        "margin_home": 0.0,
+        "total": 78.1,
+        "home_win_prob": 0.5019,
+        "pick_team": "KBL_DB",
+        "pick_ko": "DB",
+        "pick_prob": 0.5019,
+        "tier": "C",
+        "margin_sigma": 8.8,
+        "total_sigma": 11.0
+      },
+      "home_profile": {
+        "games": 20,
+        "avg_for": [
+          19.7,
+          22.4,
+          21.7,
+          17.6
+        ],
+        "avg_against": [
+          20.4,
+          23.0,
+          20.9,
+          19.2
+        ],
+        "avg_margin": [
+          -0.7,
+          -0.6,
+          0.8,
+          -1.6
+        ],
+        "for_share": [
+          0.24183049934395967,
+          0.2751584601641257,
+          0.2671494897967694,
+          0.2158615506951453
+        ],
+        "against_share": [
+          0.2443802907375682,
+          0.2753170108764365,
+          0.2505535413445827,
+          0.2297491570414125
+        ]
+      },
+      "away_profile": {
+        "games": 20,
+        "avg_for": [
+          22.1,
+          20.5,
+          21.0,
+          19.5
+        ],
+        "avg_against": [
+          19.2,
+          21.9,
+          21.2,
+          18.9
+        ],
+        "avg_margin": [
+          2.9,
+          -1.4,
+          -0.2,
+          0.5
+        ],
+        "for_share": [
+          0.26581563703264954,
+          0.2470271404227317,
+          0.25265885247044834,
+          0.2344983700741704
+        ],
+        "against_share": [
+          0.2365561524732835,
+          0.2695560441584976,
+          0.26071629924432344,
+          0.23317150412389553
+        ]
+      }
+    },
+    "deep_stats": {
+      "home_last5": [
+        {
+          "date": "2026-12-28",
+          "opp": "KT",
+          "wl": "L",
+          "score": "75-104"
+        },
+        {
+          "date": "2026-12-26",
+          "opp": "정관장",
+          "wl": "L",
+          "score": "71-76"
+        },
+        {
+          "date": "2026-12-24",
+          "opp": "KCC",
+          "wl": "L",
+          "score": "84-101"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "SK",
+          "wl": "L",
+          "score": "83-85"
+        },
+        {
+          "date": "2026-12-17",
+          "opp": "모비스",
+          "wl": "W",
+          "score": "70-67"
+        }
+      ],
+      "away_last5": [
+        {
+          "date": "2026-12-29",
+          "opp": "정관장",
+          "wl": "L",
+          "score": "74-76"
+        },
+        {
+          "date": "2026-12-27",
+          "opp": "소노",
+          "wl": "L",
+          "score": "66-80"
+        },
+        {
+          "date": "2026-12-25",
+          "opp": "가스공사",
+          "wl": "L",
+          "score": "72-77"
+        },
+        {
+          "date": "2026-12-21",
+          "opp": "KCC",
+          "wl": "W",
+          "score": "90-86"
+        },
+        {
+          "date": "2026-12-19",
+          "opp": "KT",
+          "wl": "W",
+          "score": "101-90"
+        }
+      ],
+      "team_compare": {
+        "home": {
+          "ortg_10": 99.9,
+          "drtg_10": 106.6,
+          "netrtg_10": -6.6,
+          "efg_pct_10": 46.1,
+          "pace_10": 78.0
+        },
+        "away": {
+          "ortg_10": 112.6,
+          "drtg_10": 108.2,
+          "netrtg_10": 4.4,
+          "efg_pct_10": 54.3,
+          "pace_10": 71.4
+        }
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KBL",
+    "sport": "basketball",
     "game_key": "KBL_20261231_KBL_SAM@KBL_KGC",
     "naver_id": "2026123170354901127",
     "us_date": "2026-12-31",
@@ -288,7 +872,11 @@
         }
       }
     },
-    "result": null
+    "result": {
+      "home_score": 100,
+      "away_score": 64,
+      "ml_grade": "WIN"
+    }
   },
   {
     "league": "KBL",
@@ -580,7 +1168,11 @@
         }
       }
     },
-    "result": null
+    "result": {
+      "home_score": 92,
+      "away_score": 90,
+      "ml_grade": "WIN"
+    }
   },
   {
     "league": "KBL",

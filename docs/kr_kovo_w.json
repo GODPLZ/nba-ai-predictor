@@ -2,88 +2,86 @@
   "league": "KOVO_W",
   "label": "V-리그 여자배구",
   "sport": "volleyball",
-  "slate_date": "2026-12-31",
-  "updated_kst": "2026-12-31 13:27 KST",
+  "slate_date": "2027-01-01",
+  "updated_kst": "2027-01-01 13:29 KST",
   "today_predictions": [
     {
       "league": "KOVO_W",
       "sport": "volleyball",
-      "game_key": "KOVO_W_20261231_VW_HI@VW_HYUN",
-      "naver_id": "20261231023F106",
-      "us_date": "2026-12-31",
-      "tipoff_kst": "12/31 19:00 KST",
-      "home_team": "VW_HYUN",
-      "away_team": "VW_HI",
-      "home_ko": "현대건설",
-      "away_ko": "한국도로공사",
-      "elo_home": 1482.0,
-      "elo_away": 1615.2,
-      "pred_sets": 3.83,
-      "pred_set_margin_home": -0.25,
-      "pred_point_margin_home": -1.3,
-      "pred_total": 170.3,
+      "game_key": "KOVO_W_20270101_VW_SOOP@VW_GS",
+      "naver_id": "20270101023F108",
+      "us_date": "2027-01-01",
+      "tipoff_kst": "01/01 16:00 KST",
+      "home_team": "VW_GS",
+      "away_team": "VW_SOOP",
+      "home_ko": "GS칼텍스",
+      "away_ko": "SOOP(페퍼)",
+      "elo_home": 1619.7,
+      "elo_away": 1364.9,
+      "pred_sets": 3.79,
+      "pred_set_margin_home": 1.42,
+      "pred_point_margin_home": 8.3,
+      "pred_total": 168.1,
       "moneyline": {
-        "home_win_prob": 0.4356,
-        "away_win_prob": 0.5644,
-        "pick_team": "VW_HI",
-        "pick_ko": "한국도로공사",
-        "pick_prob": 0.5644,
-        "tier": "C"
-      },
-      "set_handicap": {
-        "home_minus_1_5_prob": 0.2174,
-        "away_minus_1_5_prob": 0.2895,
-        "pick_label": "현대건설 +1.5",
-        "pick_prob": 0.7105,
+        "home_win_prob": 0.8443,
+        "away_win_prob": 0.1557,
+        "pick_team": "VW_GS",
+        "pick_ko": "GS칼텍스",
+        "pick_prob": 0.8443,
         "tier": "A"
       },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.4864,
+        "away_minus_1_5_prob": 0.0955,
+        "pick_label": "SOOP(페퍼) +1.5",
+        "pick_prob": 0.5136,
+        "tier": "C"
+      },
       "spread": {
-        "fair_home_point_spread": 1.5,
-        "pred_home_margin": -1.3,
-        "sigma": 13.79
+        "fair_home_point_spread": -8.5,
+        "pred_home_margin": 8.3,
+        "sigma": 13.77
       },
       "total": {
-        "pred_total": 170.3,
-        "sigma": 28.38
+        "pred_total": 168.1,
+        "sigma": 28.54
       },
       "set1": {
-        "pick_team": "VW_HI",
-        "pick_ko": "한국도로공사",
-        "pick_prob": 0.5797,
+        "pick_team": "VW_GS",
+        "pick_ko": "GS칼텍스",
+        "pick_prob": 0.7972,
         "pred_total": 45.7,
-        "tier": "B"
+        "tier": "A"
       },
       "signals": {
         "h2h_n": 6,
-        "h2h_home_wins": 2,
-        "h2h_avg_total": 161.0,
-        "h_prev_5set": true,
-        "a_prev_5set": false,
-        "h_streak": -1,
-        "a_streak": 4,
-        "clash_srv_rcv_diff": -0.08,
-        "clash_blk_atk_diff": 0.08,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 153.8,
+        "h_prev_5set": false,
+        "a_prev_5set": true,
+        "h_streak": 2,
+        "a_streak": 1,
+        "clash_srv_rcv_diff": 0.1,
+        "clash_blk_atk_diff": 0.61,
         "tags": [
-          "현대건설 직전 5세트 혈투 피로(휴식 4일)",
-          "최근 맞대결 현대건설 2승4패 (평균 161.0점)",
-          "한국도로공사 4연승"
+          "최근 맞대결 GS칼텍스 5승1패 (평균 153.8점)"
         ]
       },
       "team_stats": {
         "home": {
-          "atk": 39.6,
-          "blk": 2.0,
-          "srv": 1.18,
-          "rcv": 33.2,
-          "err": 5.2,
-          "rest": 4
+          "atk": 44.2,
+          "blk": 2.76,
+          "srv": 1.19,
+          "rcv": 29.8,
+          "err": 4.7,
+          "rest": 3
         },
         "away": {
-          "atk": 39.5,
-          "blk": 1.88,
-          "srv": 1.24,
-          "rcv": 36.7,
-          "err": 4.1,
+          "atk": 35.5,
+          "blk": 2.09,
+          "srv": 0.99,
+          "rcv": 33.4,
+          "err": 5.4,
           "rest": 5
         }
       },
@@ -94,6 +92,88 @@
     {
       "league": "KOVO_W",
       "sport": "volleyball",
+      "game_key": "KOVO_W_20270101_VW_SOOP@VW_GS",
+      "naver_id": "20270101023F108",
+      "us_date": "2027-01-01",
+      "tipoff_kst": "01/01 16:00 KST",
+      "home_team": "VW_GS",
+      "away_team": "VW_SOOP",
+      "home_ko": "GS칼텍스",
+      "away_ko": "SOOP(페퍼)",
+      "elo_home": 1619.7,
+      "elo_away": 1364.9,
+      "pred_sets": 3.79,
+      "pred_set_margin_home": 1.42,
+      "pred_point_margin_home": 8.3,
+      "pred_total": 168.1,
+      "moneyline": {
+        "home_win_prob": 0.8443,
+        "away_win_prob": 0.1557,
+        "pick_team": "VW_GS",
+        "pick_ko": "GS칼텍스",
+        "pick_prob": 0.8443,
+        "tier": "A"
+      },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.4864,
+        "away_minus_1_5_prob": 0.0955,
+        "pick_label": "SOOP(페퍼) +1.5",
+        "pick_prob": 0.5136,
+        "tier": "C"
+      },
+      "spread": {
+        "fair_home_point_spread": -8.5,
+        "pred_home_margin": 8.3,
+        "sigma": 13.77
+      },
+      "total": {
+        "pred_total": 168.1,
+        "sigma": 28.54
+      },
+      "set1": {
+        "pick_team": "VW_GS",
+        "pick_ko": "GS칼텍스",
+        "pick_prob": 0.7972,
+        "pred_total": 45.7,
+        "tier": "A"
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 153.8,
+        "h_prev_5set": false,
+        "a_prev_5set": true,
+        "h_streak": 2,
+        "a_streak": 1,
+        "clash_srv_rcv_diff": 0.1,
+        "clash_blk_atk_diff": 0.61,
+        "tags": [
+          "최근 맞대결 GS칼텍스 5승1패 (평균 153.8점)"
+        ]
+      },
+      "team_stats": {
+        "home": {
+          "atk": 44.2,
+          "blk": 2.76,
+          "srv": 1.19,
+          "rcv": 29.8,
+          "err": 4.7,
+          "rest": 3
+        },
+        "away": {
+          "atk": 35.5,
+          "blk": 2.09,
+          "srv": 0.99,
+          "rcv": 33.4,
+          "err": 5.4,
+          "rest": 5
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "KOVO_W",
+      "sport": "volleyball",
       "game_key": "KOVO_W_20261231_VW_HI@VW_HYUN",
       "naver_id": "20261231023F106",
       "us_date": "2026-12-31",
@@ -173,7 +253,12 @@
           "rest": 5
         }
       },
-      "result": null
+      "result": {
+        "home_sets": 2,
+        "away_sets": 3,
+        "total_pts": 199,
+        "ml_grade": "WIN"
+      }
     },
     {
       "league": "KOVO_W",
@@ -351,37 +436,37 @@
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 2,
+    "total_graded_games": 3,
     "moneyline": {
-      "wins": 2,
+      "wins": 3,
       "losses": 0,
       "win_rate": 100.0
     }
   },
   "backtest_metrics": {
     "league": "KOVO_W",
-    "total_games": 314,
+    "total_games": 315,
     "val_games": 63,
     "val_period": {
-      "start": "2026-10-11",
-      "end": "2026-12-30"
+      "start": "2026-10-12",
+      "end": "2026-12-31"
     },
     "win_model": {
       "accuracy": 0.746,
       "elo_baseline_accuracy": 0.7143,
-      "high_conf_accuracy": 0.7576,
-      "high_conf_coverage": 0.5238
+      "high_conf_accuracy": 0.7647,
+      "high_conf_coverage": 0.5397
     },
-    "set1_win_accuracy": 0.5556,
-    "point_margin_mae": 11.85,
-    "total_points_mae": 25.32,
-    "total_points_sigma": 28.38
+    "set1_win_accuracy": 0.5714,
+    "point_margin_mae": 11.8,
+    "total_points_mae": 25.47,
+    "total_points_sigma": 28.54
   },
   "set_patterns": {
-    "sample_games": 339,
+    "sample_games": 340,
     "s1_winner_match_win_pct": 78.2,
-    "s2_trailing_bounceback_pct": 41.9,
-    "five_set_rate_pct": 24.5,
-    "avg_total_points": 170.3
+    "s2_trailing_bounceback_pct": 42.1,
+    "five_set_rate_pct": 24.7,
+    "avg_total_points": 170.4
   }
 }

@@ -2,6 +2,88 @@
   {
     "league": "KOVO_M",
     "sport": "volleyball",
+    "game_key": "KOVO_M_20270101_VM_SAM@VM_KAL",
+    "naver_id": "20270101023M107",
+    "us_date": "2027-01-01",
+    "tipoff_kst": "01/01 14:00 KST",
+    "home_team": "VM_KAL",
+    "away_team": "VM_SAM",
+    "home_ko": "대한항공",
+    "away_ko": "삼성화재",
+    "elo_home": 1589.7,
+    "elo_away": 1431.9,
+    "pred_sets": 3.87,
+    "pred_set_margin_home": 0.31,
+    "pred_point_margin_home": 2.4,
+    "pred_total": 176.9,
+    "moneyline": {
+      "home_win_prob": 0.6613,
+      "away_win_prob": 0.3387,
+      "pick_team": "VM_KAL",
+      "pick_ko": "대한항공",
+      "pick_prob": 0.6613,
+      "tier": "B"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.2888,
+      "away_minus_1_5_prob": 0.1979,
+      "pick_label": "삼성화재 +1.5",
+      "pick_prob": 0.7112,
+      "tier": "A"
+    },
+    "spread": {
+      "fair_home_point_spread": -2.5,
+      "pred_home_margin": 2.4,
+      "sigma": 10.55
+    },
+    "total": {
+      "pred_total": 176.9,
+      "sigma": 28.3
+    },
+    "set1": {
+      "pick_team": "VM_KAL",
+      "pick_ko": "대한항공",
+      "pick_prob": 0.609,
+      "pred_total": 47.0,
+      "tier": "B"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 4,
+      "h2h_avg_total": 170.3,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": -1,
+      "a_streak": 1,
+      "clash_srv_rcv_diff": -0.07,
+      "clash_blk_atk_diff": -0.18,
+      "tags": [
+        "최근 맞대결 대한항공 4승2패 (평균 170.3점)"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 53.6,
+        "blk": 2.16,
+        "srv": 1.23,
+        "rcv": 31.2,
+        "err": 6.0,
+        "rest": 3
+      },
+      "away": {
+        "atk": 53.1,
+        "blk": 2.57,
+        "srv": 1.31,
+        "rcv": 32.6,
+        "err": 5.3,
+        "rest": 5
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_M",
+    "sport": "volleyball",
     "game_key": "KOVO_M_20261231_VM_HYUN@VM_WOORI",
     "naver_id": "20261231023M105",
     "us_date": "2026-12-31",
@@ -81,7 +163,12 @@
         "rest": 5
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 0,
+      "away_sets": 3,
+      "total_pts": 140,
+      "ml_grade": "WIN"
+    }
   },
   {
     "league": "KOVO_M",
