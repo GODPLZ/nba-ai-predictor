@@ -2,6 +2,88 @@
   {
     "league": "KOVO_W",
     "sport": "volleyball",
+    "game_key": "KOVO_W_20270102_VW_HEUNG@VW_IBK",
+    "naver_id": "20270102023F110",
+    "us_date": "2027-01-02",
+    "tipoff_kst": "01/02 16:00 KST",
+    "home_team": "VW_IBK",
+    "away_team": "VW_HEUNG",
+    "home_ko": "IBK기업은행",
+    "away_ko": "흥국생명",
+    "elo_home": 1545.1,
+    "elo_away": 1478.4,
+    "pred_sets": 3.8,
+    "pred_set_margin_home": 0.33,
+    "pred_point_margin_home": 2.3,
+    "pred_total": 167.6,
+    "moneyline": {
+      "home_win_prob": 0.5871,
+      "away_win_prob": 0.4129,
+      "pick_team": "VW_IBK",
+      "pick_ko": "IBK기업은행",
+      "pick_prob": 0.5871,
+      "tier": "B"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.3007,
+      "away_minus_1_5_prob": 0.2062,
+      "pick_label": "흥국생명 +1.5",
+      "pick_prob": 0.6993,
+      "tier": "A"
+    },
+    "spread": {
+      "fair_home_point_spread": -2.5,
+      "pred_home_margin": 2.3,
+      "sigma": 13.71
+    },
+    "total": {
+      "pred_total": 167.6,
+      "sigma": 28.6
+    },
+    "set1": {
+      "pick_team": "VW_IBK",
+      "pick_ko": "IBK기업은행",
+      "pick_prob": 0.5148,
+      "pred_total": 45.4,
+      "tier": "C"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 3,
+      "h2h_avg_total": 178.0,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": 1,
+      "a_streak": -1,
+      "clash_srv_rcv_diff": 0.0,
+      "clash_blk_atk_diff": 0.0,
+      "tags": [
+        "최근 맞대결 IBK기업은행 3승3패 (평균 178.0점)"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 36.5,
+        "blk": 2.25,
+        "srv": 0.97,
+        "rcv": 31.8,
+        "err": 5.7,
+        "rest": 3
+      },
+      "away": {
+        "atk": 36.6,
+        "blk": 2.25,
+        "srv": 0.94,
+        "rcv": 34.0,
+        "err": 4.9,
+        "rest": 4
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_W",
+    "sport": "volleyball",
     "game_key": "KOVO_W_20270101_VW_SOOP@VW_GS",
     "naver_id": "20270101023F108",
     "us_date": "2027-01-01",
@@ -79,7 +161,12 @@
         "rest": 5
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 2,
+      "away_sets": 3,
+      "total_pts": 194,
+      "ml_grade": "LOSS"
+    }
   },
   {
     "league": "KOVO_W",

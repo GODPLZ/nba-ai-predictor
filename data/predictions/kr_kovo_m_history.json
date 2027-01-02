@@ -2,6 +2,89 @@
   {
     "league": "KOVO_M",
     "sport": "volleyball",
+    "game_key": "KOVO_M_20270102_VM_KB@VM_KEPCO",
+    "naver_id": "20270102023M109",
+    "us_date": "2027-01-02",
+    "tipoff_kst": "01/02 14:00 KST",
+    "home_team": "VM_KEPCO",
+    "away_team": "VM_KB",
+    "home_ko": "한국전력",
+    "away_ko": "KB손해보험",
+    "elo_home": 1589.8,
+    "elo_away": 1430.5,
+    "pred_sets": 3.85,
+    "pred_set_margin_home": 0.95,
+    "pred_point_margin_home": 5.8,
+    "pred_total": 175.9,
+    "moneyline": {
+      "home_win_prob": 0.7617,
+      "away_win_prob": 0.2383,
+      "pick_team": "VM_KEPCO",
+      "pick_ko": "한국전력",
+      "pick_prob": 0.7617,
+      "tier": "A"
+    },
+    "set_handicap": {
+      "home_minus_1_5_prob": 0.3999,
+      "away_minus_1_5_prob": 0.127,
+      "pick_label": "KB손해보험 +1.5",
+      "pick_prob": 0.6001,
+      "tier": "B"
+    },
+    "spread": {
+      "fair_home_point_spread": -6.0,
+      "pred_home_margin": 5.8,
+      "sigma": 10.68
+    },
+    "total": {
+      "pred_total": 175.9,
+      "sigma": 28.79
+    },
+    "set1": {
+      "pick_team": "VM_KEPCO",
+      "pick_ko": "한국전력",
+      "pick_prob": 0.705,
+      "pred_total": 47.1,
+      "tier": "A"
+    },
+    "signals": {
+      "h2h_n": 6,
+      "h2h_home_wins": 4,
+      "h2h_avg_total": 179.2,
+      "h_prev_5set": false,
+      "a_prev_5set": false,
+      "h_streak": 4,
+      "a_streak": 2,
+      "clash_srv_rcv_diff": 0.17,
+      "clash_blk_atk_diff": 0.28,
+      "tags": [
+        "최근 맞대결 한국전력 4승2패 (평균 179.2점)",
+        "한국전력 4연승"
+      ]
+    },
+    "team_stats": {
+      "home": {
+        "atk": 53.1,
+        "blk": 2.59,
+        "srv": 1.24,
+        "rcv": 31.9,
+        "err": 5.3,
+        "rest": 3
+      },
+      "away": {
+        "atk": 50.4,
+        "blk": 2.14,
+        "srv": 0.97,
+        "rcv": 32.8,
+        "err": 6.0,
+        "rest": 4
+      }
+    },
+    "result": null
+  },
+  {
+    "league": "KOVO_M",
+    "sport": "volleyball",
     "game_key": "KOVO_M_20270101_VM_SAM@VM_KAL",
     "naver_id": "20270101023M107",
     "us_date": "2027-01-01",
@@ -79,7 +162,12 @@
         "rest": 5
       }
     },
-    "result": null
+    "result": {
+      "home_sets": 3,
+      "away_sets": 0,
+      "total_pts": 135,
+      "ml_grade": "WIN"
+    }
   },
   {
     "league": "KOVO_M",

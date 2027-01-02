@@ -2,140 +2,426 @@
   "league": "WKBL",
   "label": "WKBL 여자농구",
   "sport": "basketball",
-  "slate_date": "2027-01-01",
-  "updated_kst": "2027-01-01 13:29 KST",
+  "slate_date": "2027-01-02",
+  "updated_kst": "2027-01-02 13:19 KST",
   "today_predictions": [
     {
       "league": "WKBL",
       "sport": "basketball",
-      "game_key": "WKBL_20270101_WKBL_KB@WKBL_WOORI",
-      "naver_id": "202701010470152",
-      "us_date": "2027-01-01",
-      "tipoff_kst": "01/01 16:00 KST",
-      "home_team": "WKBL_WOORI",
-      "away_team": "WKBL_KB",
-      "home_ko": "우리은행",
-      "away_ko": "KB스타즈",
-      "elo_home": 1489.5,
-      "elo_away": 1571.4,
+      "game_key": "WKBL_20270102_WKBL_BNK@WKBL_SAM",
+      "naver_id": "202701020470153",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 14:00 KST",
+      "home_team": "WKBL_SAM",
+      "away_team": "WKBL_BNK",
+      "home_ko": "삼성생명",
+      "away_ko": "BNK 썸",
+      "elo_home": 1471.7,
+      "elo_away": 1476.2,
       "pred_home_score": 66.2,
-      "pred_away_score": 67.0,
-      "pred_margin_home": -0.9,
-      "pred_total": 133.2,
+      "pred_away_score": 67.4,
+      "pred_margin_home": -1.2,
+      "pred_total": 133.6,
       "moneyline": {
-        "home_win_prob": 0.4654,
-        "away_win_prob": 0.5346,
-        "pick_team": "WKBL_KB",
-        "pick_ko": "KB스타즈",
-        "pick_prob": 0.5346,
+        "home_win_prob": 0.4515,
+        "away_win_prob": 0.5485,
+        "pick_team": "WKBL_BNK",
+        "pick_ko": "BNK 썸",
+        "pick_prob": 0.5485,
         "tier": "C"
       },
       "spread": {
         "fair_home_spread": 1.0,
-        "pred_home_margin": -0.9,
-        "sigma": 13.45
+        "pred_home_margin": -1.2,
+        "sigma": 13.63
       },
       "total": {
-        "pred_total": 133.2,
-        "sigma": 11.52
+        "pred_total": 133.6,
+        "sigma": 11.53
       },
       "signals": {
         "h2h_n": 6,
-        "h2h_home_wins": 1,
-        "h2h_avg_total": 124.5,
-        "h_streak": 1,
+        "h2h_home_wins": 2,
+        "h2h_avg_total": 130.2,
+        "h_streak": -1,
         "a_streak": 1,
-        "h_margin_std": 15.1,
-        "a_margin_std": 10.9,
+        "h_margin_std": 10.3,
+        "a_margin_std": 14.0,
         "naver_h2h": {},
         "tags": [
-          "최근 맞대결 우리은행 1승5패 (평균 124.5점)",
-          "공격리바운드 상성 KB스타즈 우세"
+          "최근 맞대결 삼성생명 2승4패 (평균 130.2점)"
         ]
       },
       "context": {
-        "home_rest_days": 6,
-        "away_rest_days": 5,
+        "home_rest_days": 5,
+        "away_rest_days": 3,
         "home_b2b": false,
         "away_b2b": false,
-        "exp_pace": 67.2,
+        "exp_pace": 70.0,
         "notes": []
       },
       "quarters": {
         "q1": {
-          "home": 17.3,
-          "away": 18.4,
-          "margin_home": -1.1,
-          "total": 35.7,
-          "home_win_prob": 0.4209,
-          "pick_team": "WKBL_KB",
-          "pick_ko": "KB스타즈",
-          "pick_prob": 0.5791,
-          "tier": "B",
+          "home": 17.9,
+          "away": 17.2,
+          "margin_home": 0.6,
+          "total": 35.1,
+          "home_win_prob": 0.545,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.545,
+          "tier": "C",
           "margin_sigma": 5.4,
           "total_sigma": 6.8
         },
         "q2": {
-          "home": 16.7,
-          "away": 16.1,
-          "margin_home": 0.6,
-          "total": 32.8,
-          "home_win_prob": 0.5443,
-          "pick_team": "WKBL_WOORI",
-          "pick_ko": "우리은행",
-          "pick_prob": 0.5443,
+          "home": 17.1,
+          "away": 16.9,
+          "margin_home": 0.2,
+          "total": 34.0,
+          "home_win_prob": 0.5124,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.5124,
           "tier": "C",
           "margin_sigma": 5.4,
           "total_sigma": 6.8
         },
         "q3": {
-          "home": 16.9,
-          "away": 16.9,
-          "margin_home": -0.0,
-          "total": 33.9,
-          "home_win_prob": 0.4985,
-          "pick_team": "WKBL_KB",
-          "pick_ko": "KB스타즈",
-          "pick_prob": 0.5015,
-          "tier": "C",
+          "home": 15.9,
+          "away": 17.1,
+          "margin_home": -1.2,
+          "total": 33.0,
+          "home_win_prob": 0.414,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.586,
+          "tier": "B",
           "margin_sigma": 5.4,
           "total_sigma": 6.8
         },
         "q4": {
-          "home": 15.3,
-          "away": 15.6,
-          "margin_home": -0.3,
-          "total": 30.8,
-          "home_win_prob": 0.4788,
-          "pick_team": "WKBL_KB",
-          "pick_ko": "KB스타즈",
-          "pick_prob": 0.5212,
+          "home": 15.4,
+          "away": 16.2,
+          "margin_home": -0.8,
+          "total": 31.5,
+          "home_win_prob": 0.4439,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.5561,
           "tier": "C",
           "margin_sigma": 5.7,
           "total_sigma": 7.1
         },
         "first_half": {
-          "home": 34.0,
-          "away": 34.5,
-          "margin_home": -0.5,
-          "total": 68.5,
-          "home_win_prob": 0.475,
-          "pick_team": "WKBL_KB",
-          "pick_ko": "KB스타즈",
-          "pick_prob": 0.525,
+          "home": 34.9,
+          "away": 34.1,
+          "margin_home": 0.8,
+          "total": 69.1,
+          "home_win_prob": 0.5408,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.5408,
           "tier": "C",
           "margin_sigma": 7.6,
           "total_sigma": 9.5
         },
         "second_half": {
-          "home": 32.2,
-          "away": 32.5,
-          "margin_home": -0.3,
-          "total": 64.7,
-          "home_win_prob": 0.4836,
-          "pick_team": "WKBL_KB",
-          "pick_ko": "KB스타즈",
-          "pick_prob": 0.5164,
+          "home": 31.3,
+          "away": 33.3,
+          "margin_home": -2.0,
+          "total": 64.5,
+          "home_win_prob": 0.4011,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.5989,
+          "tier": "B",
+          "margin_sigma": 7.8999999999999995,
+          "total_sigma": 9.9
+        },
+        "home_profile": {
+          "games": 20,
+          "avg_for": [
+            18.0,
+            17.1,
+            15.4,
+            15.3
+          ],
+          "avg_against": [
+            18.7,
+            16.3,
+            17.1,
+            16.2
+          ],
+          "avg_margin": [
+            -0.8,
+            0.8,
+            -1.7,
+            -0.9
+          ],
+          "for_share": [
+            0.27304509560891277,
+            0.25969405177008736,
+            0.23455935906856681,
+            0.23270149355243316
+          ],
+          "against_share": [
+            0.27378783355378444,
+            0.23840252698200518,
+            0.25012683091785876,
+            0.23768280854635157
+          ]
+        },
+        "away_profile": {
+          "games": 20,
+          "avg_for": [
+            16.3,
+            17.3,
+            17.1,
+            16.1
+          ],
+          "avg_against": [
+            17.8,
+            17.2,
+            16.8,
+            15.6
+          ],
+          "avg_margin": [
+            -1.5,
+            0.1,
+            0.3,
+            0.5
+          ],
+          "for_share": [
+            0.24378007675906896,
+            0.2591296292611176,
+            0.25572663984732047,
+            0.24136365413249303
+          ],
+          "against_share": [
+            0.2645338589891758,
+            0.25527684100214004,
+            0.24903346285308178,
+            0.2311558371556022
+          ]
+        }
+      },
+      "deep_stats": {
+        "home_last5": [
+          {
+            "date": "2026-12-28",
+            "opp": "하나은행",
+            "wl": "L",
+            "score": "63-79"
+          },
+          {
+            "date": "2026-12-25",
+            "opp": "신한은행",
+            "wl": "W",
+            "score": "70-66"
+          },
+          {
+            "date": "2026-12-20",
+            "opp": "우리은행",
+            "wl": "W",
+            "score": "68-58"
+          },
+          {
+            "date": "2026-12-18",
+            "opp": "하나은행",
+            "wl": "L",
+            "score": "81-86"
+          },
+          {
+            "date": "2026-12-14",
+            "opp": "BNK 썸",
+            "wl": "L",
+            "score": "61-72"
+          }
+        ],
+        "away_last5": [
+          {
+            "date": "2026-12-30",
+            "opp": "신한은행",
+            "wl": "W",
+            "score": "78-57"
+          },
+          {
+            "date": "2026-12-26",
+            "opp": "우리은행",
+            "wl": "L",
+            "score": "67-80"
+          },
+          {
+            "date": "2026-12-23",
+            "opp": "KB스타즈",
+            "wl": "L",
+            "score": "62-73"
+          },
+          {
+            "date": "2026-12-19",
+            "opp": "우리은행",
+            "wl": "L",
+            "score": "63-81"
+          },
+          {
+            "date": "2026-12-14",
+            "opp": "삼성생명",
+            "wl": "W",
+            "score": "72-61"
+          }
+        ],
+        "team_compare": {
+          "home": {
+            "ortg_10": 95.7,
+            "drtg_10": 102.1,
+            "netrtg_10": -6.4,
+            "efg_pct_10": 45.9,
+            "pace_10": 71.7
+          },
+          "away": {
+            "ortg_10": 99.8,
+            "drtg_10": 102.7,
+            "netrtg_10": -2.9,
+            "efg_pct_10": 46.2,
+            "pace_10": 68.0
+          }
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "WKBL",
+      "sport": "basketball",
+      "game_key": "WKBL_20270102_WKBL_HANA@WKBL_SHIN",
+      "naver_id": "202701020470154",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 16:00 KST",
+      "home_team": "WKBL_SHIN",
+      "away_team": "WKBL_HANA",
+      "home_ko": "신한은행",
+      "away_ko": "하나은행",
+      "elo_home": 1499.6,
+      "elo_away": 1491.6,
+      "pred_home_score": 66.5,
+      "pred_away_score": 67.3,
+      "pred_margin_home": -0.8,
+      "pred_total": 133.9,
+      "moneyline": {
+        "home_win_prob": 0.4751,
+        "away_win_prob": 0.5249,
+        "pick_team": "WKBL_HANA",
+        "pick_ko": "하나은행",
+        "pick_prob": 0.5249,
+        "tier": "C"
+      },
+      "spread": {
+        "fair_home_spread": 1.0,
+        "pred_home_margin": -0.8,
+        "sigma": 13.63
+      },
+      "total": {
+        "pred_total": 133.9,
+        "sigma": 11.53
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 123.2,
+        "h_streak": -3,
+        "a_streak": 2,
+        "h_margin_std": 15.7,
+        "a_margin_std": 13.3,
+        "naver_h2h": {},
+        "tags": [
+          "최근 맞대결 신한은행 5승1패 (평균 123.2점)",
+          "신한은행 3연패",
+          "공격리바운드 상성 하나은행 우세"
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 5,
+        "home_b2b": false,
+        "away_b2b": false,
+        "exp_pace": 69.6,
+        "notes": []
+      },
+      "quarters": {
+        "q1": {
+          "home": 18.2,
+          "away": 17.9,
+          "margin_home": 0.3,
+          "total": 36.1,
+          "home_win_prob": 0.5241,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5241,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q2": {
+          "home": 16.0,
+          "away": 17.7,
+          "margin_home": -1.7,
+          "total": 33.7,
+          "home_win_prob": 0.3788,
+          "pick_team": "WKBL_HANA",
+          "pick_ko": "하나은행",
+          "pick_prob": 0.6212,
+          "tier": "A",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q3": {
+          "home": 16.4,
+          "away": 16.1,
+          "margin_home": 0.3,
+          "total": 32.5,
+          "home_win_prob": 0.5251,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5251,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q4": {
+          "home": 15.9,
+          "away": 15.7,
+          "margin_home": 0.2,
+          "total": 31.5,
+          "home_win_prob": 0.514,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.514,
+          "tier": "C",
+          "margin_sigma": 5.7,
+          "total_sigma": 7.1
+        },
+        "first_half": {
+          "home": 34.2,
+          "away": 35.6,
+          "margin_home": -1.3,
+          "total": 69.8,
+          "home_win_prob": 0.43,
+          "pick_team": "WKBL_HANA",
+          "pick_ko": "하나은행",
+          "pick_prob": 0.57,
+          "tier": "B",
+          "margin_sigma": 7.6,
+          "total_sigma": 9.5
+        },
+        "second_half": {
+          "home": 32.3,
+          "away": 31.7,
+          "margin_home": 0.5,
+          "total": 64.0,
+          "home_win_prob": 0.5273,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5273,
           "tier": "C",
           "margin_sigma": 7.8999999999999995,
           "total_sigma": 9.9
@@ -143,149 +429,149 @@
         "home_profile": {
           "games": 20,
           "avg_for": [
-            17.2,
-            15.9,
-            16.6,
-            13.8
+            18.3,
+            15.8,
+            16.7,
+            16.4
           ],
           "avg_against": [
-            17.8,
-            15.6,
-            16.1,
-            15.3
+            17.4,
+            17.5,
+            16.7,
+            14.6
           ],
           "avg_margin": [
-            -0.5,
-            0.4,
-            0.5,
-            -1.5
+            0.8,
+            -1.7,
+            0.0,
+            1.8
           ],
           "for_share": [
-            0.27111371289584235,
-            0.25073165314808443,
-            0.26110067044334795,
-            0.2170539635127252
+            0.27199316777219384,
+            0.23529641569845705,
+            0.2486707240461652,
+            0.24403969248318394
           ],
           "against_share": [
-            0.27429253447201163,
-            0.24066941394675964,
-            0.24837637050627687,
-            0.23666168107495192
+            0.2634766329289542,
+            0.26469835685968696,
+            0.25159610645456953,
+            0.22022890375678922
           ]
         },
         "away_profile": {
           "games": 20,
           "avg_for": [
-            18.6,
-            16.3,
-            17.4,
-            15.6
+            17.5,
+            17.2,
+            15.1,
+            15.8
           ],
           "avg_against": [
-            16.1,
-            16.6,
-            16.1,
-            16.4
+            18.5,
+            16.8,
+            16.4,
+            15.4
           ],
           "avg_margin": [
-            2.5,
-            -0.3,
-            1.2,
-            -0.8
+            -1.0,
+            0.4,
+            -1.3,
+            0.4
           ],
           "for_share": [
-            0.27433509036141956,
-            0.24015728186723606,
-            0.25580866077026343,
-            0.22969896700108083
+            0.2668529323906279,
+            0.2620096154727317,
+            0.23017625333277927,
+            0.2409611988038611
           ],
           "against_share": [
-            0.2467251008677711,
-            0.2547791578121905,
-            0.24729553884629837,
-            0.25120020247374003
+            0.2760433225117194,
+            0.2500007418582915,
+            0.24382534624996816,
+            0.230130589380021
           ]
         }
       },
       "deep_stats": {
         "home_last5": [
           {
-            "date": "2026-12-26",
+            "date": "2026-12-30",
             "opp": "BNK 썸",
-            "wl": "W",
-            "score": "80-67"
+            "wl": "L",
+            "score": "57-78"
           },
           {
-            "date": "2026-12-20",
+            "date": "2026-12-27",
+            "opp": "KB스타즈",
+            "wl": "L",
+            "score": "67-77"
+          },
+          {
+            "date": "2026-12-25",
             "opp": "삼성생명",
             "wl": "L",
-            "score": "58-68"
+            "score": "66-70"
+          },
+          {
+            "date": "2026-12-21",
+            "opp": "하나은행",
+            "wl": "W",
+            "score": "72-47"
           },
           {
             "date": "2026-12-19",
-            "opp": "BNK 썸",
-            "wl": "W",
-            "score": "81-63"
-          },
-          {
-            "date": "2026-12-16",
-            "opp": "신한은행",
+            "opp": "KB스타즈",
             "wl": "L",
-            "score": "59-73"
-          },
-          {
-            "date": "2026-12-12",
-            "opp": "하나은행",
-            "wl": "W",
-            "score": "63-54"
+            "score": "77-80"
           }
         ],
         "away_last5": [
           {
-            "date": "2026-12-27",
-            "opp": "신한은행",
+            "date": "2026-12-28",
+            "opp": "삼성생명",
             "wl": "W",
-            "score": "77-67"
+            "score": "79-63"
           },
           {
             "date": "2026-12-26",
-            "opp": "하나은행",
-            "wl": "L",
-            "score": "54-61"
-          },
-          {
-            "date": "2026-12-23",
-            "opp": "BNK 썸",
+            "opp": "KB스타즈",
             "wl": "W",
-            "score": "73-62"
+            "score": "61-54"
           },
           {
-            "date": "2026-12-19",
+            "date": "2026-12-21",
             "opp": "신한은행",
+            "wl": "L",
+            "score": "47-72"
+          },
+          {
+            "date": "2026-12-18",
+            "opp": "삼성생명",
             "wl": "W",
-            "score": "80-77"
+            "score": "86-81"
           },
           {
             "date": "2026-12-13",
-            "opp": "하나은행",
-            "wl": "L",
-            "score": "62-83"
+            "opp": "KB스타즈",
+            "wl": "W",
+            "score": "83-62"
           }
         ],
         "team_compare": {
           "home": {
-            "ortg_10": 98.4,
-            "drtg_10": 94.4,
-            "netrtg_10": 3.9,
-            "efg_pct_10": 46.2,
-            "pace_10": 68.5
+            "ortg_10": 96.4,
+            "drtg_10": 99.4,
+            "netrtg_10": -3.0,
+            "efg_pct_10": 43.9,
+            "pace_10": 69.6
           },
           "away": {
-            "ortg_10": 107.9,
-            "drtg_10": 99.7,
-            "netrtg_10": 8.2,
-            "efg_pct_10": 45.7,
-            "pace_10": 65.0
+            "ortg_10": 98.8,
+            "drtg_10": 94.7,
+            "netrtg_10": 4.1,
+            "efg_pct_10": 46.7,
+            "pace_10": 68.7
           }
         }
       },
@@ -296,6 +582,578 @@
     {
       "league": "WKBL",
       "sport": "basketball",
+      "game_key": "WKBL_20270102_WKBL_HANA@WKBL_SHIN",
+      "naver_id": "202701020470154",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 16:00 KST",
+      "home_team": "WKBL_SHIN",
+      "away_team": "WKBL_HANA",
+      "home_ko": "신한은행",
+      "away_ko": "하나은행",
+      "elo_home": 1499.6,
+      "elo_away": 1491.6,
+      "pred_home_score": 66.5,
+      "pred_away_score": 67.3,
+      "pred_margin_home": -0.8,
+      "pred_total": 133.9,
+      "moneyline": {
+        "home_win_prob": 0.4751,
+        "away_win_prob": 0.5249,
+        "pick_team": "WKBL_HANA",
+        "pick_ko": "하나은행",
+        "pick_prob": 0.5249,
+        "tier": "C"
+      },
+      "spread": {
+        "fair_home_spread": 1.0,
+        "pred_home_margin": -0.8,
+        "sigma": 13.63
+      },
+      "total": {
+        "pred_total": 133.9,
+        "sigma": 11.53
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 5,
+        "h2h_avg_total": 123.2,
+        "h_streak": -3,
+        "a_streak": 2,
+        "h_margin_std": 15.7,
+        "a_margin_std": 13.3,
+        "naver_h2h": {},
+        "tags": [
+          "최근 맞대결 신한은행 5승1패 (평균 123.2점)",
+          "신한은행 3연패",
+          "공격리바운드 상성 하나은행 우세"
+        ]
+      },
+      "context": {
+        "home_rest_days": 3,
+        "away_rest_days": 5,
+        "home_b2b": false,
+        "away_b2b": false,
+        "exp_pace": 69.6,
+        "notes": []
+      },
+      "quarters": {
+        "q1": {
+          "home": 18.2,
+          "away": 17.9,
+          "margin_home": 0.3,
+          "total": 36.1,
+          "home_win_prob": 0.5241,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5241,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q2": {
+          "home": 16.0,
+          "away": 17.7,
+          "margin_home": -1.7,
+          "total": 33.7,
+          "home_win_prob": 0.3788,
+          "pick_team": "WKBL_HANA",
+          "pick_ko": "하나은행",
+          "pick_prob": 0.6212,
+          "tier": "A",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q3": {
+          "home": 16.4,
+          "away": 16.1,
+          "margin_home": 0.3,
+          "total": 32.5,
+          "home_win_prob": 0.5251,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5251,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q4": {
+          "home": 15.9,
+          "away": 15.7,
+          "margin_home": 0.2,
+          "total": 31.5,
+          "home_win_prob": 0.514,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.514,
+          "tier": "C",
+          "margin_sigma": 5.7,
+          "total_sigma": 7.1
+        },
+        "first_half": {
+          "home": 34.2,
+          "away": 35.6,
+          "margin_home": -1.3,
+          "total": 69.8,
+          "home_win_prob": 0.43,
+          "pick_team": "WKBL_HANA",
+          "pick_ko": "하나은행",
+          "pick_prob": 0.57,
+          "tier": "B",
+          "margin_sigma": 7.6,
+          "total_sigma": 9.5
+        },
+        "second_half": {
+          "home": 32.3,
+          "away": 31.7,
+          "margin_home": 0.5,
+          "total": 64.0,
+          "home_win_prob": 0.5273,
+          "pick_team": "WKBL_SHIN",
+          "pick_ko": "신한은행",
+          "pick_prob": 0.5273,
+          "tier": "C",
+          "margin_sigma": 7.8999999999999995,
+          "total_sigma": 9.9
+        },
+        "home_profile": {
+          "games": 20,
+          "avg_for": [
+            18.3,
+            15.8,
+            16.7,
+            16.4
+          ],
+          "avg_against": [
+            17.4,
+            17.5,
+            16.7,
+            14.6
+          ],
+          "avg_margin": [
+            0.8,
+            -1.7,
+            0.0,
+            1.8
+          ],
+          "for_share": [
+            0.27199316777219384,
+            0.23529641569845705,
+            0.2486707240461652,
+            0.24403969248318394
+          ],
+          "against_share": [
+            0.2634766329289542,
+            0.26469835685968696,
+            0.25159610645456953,
+            0.22022890375678922
+          ]
+        },
+        "away_profile": {
+          "games": 20,
+          "avg_for": [
+            17.5,
+            17.2,
+            15.1,
+            15.8
+          ],
+          "avg_against": [
+            18.5,
+            16.8,
+            16.4,
+            15.4
+          ],
+          "avg_margin": [
+            -1.0,
+            0.4,
+            -1.3,
+            0.4
+          ],
+          "for_share": [
+            0.2668529323906279,
+            0.2620096154727317,
+            0.23017625333277927,
+            0.2409611988038611
+          ],
+          "against_share": [
+            0.2760433225117194,
+            0.2500007418582915,
+            0.24382534624996816,
+            0.230130589380021
+          ]
+        }
+      },
+      "deep_stats": {
+        "home_last5": [
+          {
+            "date": "2026-12-30",
+            "opp": "BNK 썸",
+            "wl": "L",
+            "score": "57-78"
+          },
+          {
+            "date": "2026-12-27",
+            "opp": "KB스타즈",
+            "wl": "L",
+            "score": "67-77"
+          },
+          {
+            "date": "2026-12-25",
+            "opp": "삼성생명",
+            "wl": "L",
+            "score": "66-70"
+          },
+          {
+            "date": "2026-12-21",
+            "opp": "하나은행",
+            "wl": "W",
+            "score": "72-47"
+          },
+          {
+            "date": "2026-12-19",
+            "opp": "KB스타즈",
+            "wl": "L",
+            "score": "77-80"
+          }
+        ],
+        "away_last5": [
+          {
+            "date": "2026-12-28",
+            "opp": "삼성생명",
+            "wl": "W",
+            "score": "79-63"
+          },
+          {
+            "date": "2026-12-26",
+            "opp": "KB스타즈",
+            "wl": "W",
+            "score": "61-54"
+          },
+          {
+            "date": "2026-12-21",
+            "opp": "신한은행",
+            "wl": "L",
+            "score": "47-72"
+          },
+          {
+            "date": "2026-12-18",
+            "opp": "삼성생명",
+            "wl": "W",
+            "score": "86-81"
+          },
+          {
+            "date": "2026-12-13",
+            "opp": "KB스타즈",
+            "wl": "W",
+            "score": "83-62"
+          }
+        ],
+        "team_compare": {
+          "home": {
+            "ortg_10": 96.4,
+            "drtg_10": 99.4,
+            "netrtg_10": -3.0,
+            "efg_pct_10": 43.9,
+            "pace_10": 69.6
+          },
+          "away": {
+            "ortg_10": 98.8,
+            "drtg_10": 94.7,
+            "netrtg_10": 4.1,
+            "efg_pct_10": 46.7,
+            "pace_10": 68.7
+          }
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "WKBL",
+      "sport": "basketball",
+      "game_key": "WKBL_20270102_WKBL_BNK@WKBL_SAM",
+      "naver_id": "202701020470153",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 14:00 KST",
+      "home_team": "WKBL_SAM",
+      "away_team": "WKBL_BNK",
+      "home_ko": "삼성생명",
+      "away_ko": "BNK 썸",
+      "elo_home": 1471.7,
+      "elo_away": 1476.2,
+      "pred_home_score": 66.2,
+      "pred_away_score": 67.4,
+      "pred_margin_home": -1.2,
+      "pred_total": 133.6,
+      "moneyline": {
+        "home_win_prob": 0.4515,
+        "away_win_prob": 0.5485,
+        "pick_team": "WKBL_BNK",
+        "pick_ko": "BNK 썸",
+        "pick_prob": 0.5485,
+        "tier": "C"
+      },
+      "spread": {
+        "fair_home_spread": 1.0,
+        "pred_home_margin": -1.2,
+        "sigma": 13.63
+      },
+      "total": {
+        "pred_total": 133.6,
+        "sigma": 11.53
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 2,
+        "h2h_avg_total": 130.2,
+        "h_streak": -1,
+        "a_streak": 1,
+        "h_margin_std": 10.3,
+        "a_margin_std": 14.0,
+        "naver_h2h": {},
+        "tags": [
+          "최근 맞대결 삼성생명 2승4패 (평균 130.2점)"
+        ]
+      },
+      "context": {
+        "home_rest_days": 5,
+        "away_rest_days": 3,
+        "home_b2b": false,
+        "away_b2b": false,
+        "exp_pace": 70.0,
+        "notes": []
+      },
+      "quarters": {
+        "q1": {
+          "home": 17.9,
+          "away": 17.2,
+          "margin_home": 0.6,
+          "total": 35.1,
+          "home_win_prob": 0.545,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.545,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q2": {
+          "home": 17.1,
+          "away": 16.9,
+          "margin_home": 0.2,
+          "total": 34.0,
+          "home_win_prob": 0.5124,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.5124,
+          "tier": "C",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q3": {
+          "home": 15.9,
+          "away": 17.1,
+          "margin_home": -1.2,
+          "total": 33.0,
+          "home_win_prob": 0.414,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.586,
+          "tier": "B",
+          "margin_sigma": 5.4,
+          "total_sigma": 6.8
+        },
+        "q4": {
+          "home": 15.4,
+          "away": 16.2,
+          "margin_home": -0.8,
+          "total": 31.5,
+          "home_win_prob": 0.4439,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.5561,
+          "tier": "C",
+          "margin_sigma": 5.7,
+          "total_sigma": 7.1
+        },
+        "first_half": {
+          "home": 34.9,
+          "away": 34.1,
+          "margin_home": 0.8,
+          "total": 69.1,
+          "home_win_prob": 0.5408,
+          "pick_team": "WKBL_SAM",
+          "pick_ko": "삼성생명",
+          "pick_prob": 0.5408,
+          "tier": "C",
+          "margin_sigma": 7.6,
+          "total_sigma": 9.5
+        },
+        "second_half": {
+          "home": 31.3,
+          "away": 33.3,
+          "margin_home": -2.0,
+          "total": 64.5,
+          "home_win_prob": 0.4011,
+          "pick_team": "WKBL_BNK",
+          "pick_ko": "BNK 썸",
+          "pick_prob": 0.5989,
+          "tier": "B",
+          "margin_sigma": 7.8999999999999995,
+          "total_sigma": 9.9
+        },
+        "home_profile": {
+          "games": 20,
+          "avg_for": [
+            18.0,
+            17.1,
+            15.4,
+            15.3
+          ],
+          "avg_against": [
+            18.7,
+            16.3,
+            17.1,
+            16.2
+          ],
+          "avg_margin": [
+            -0.8,
+            0.8,
+            -1.7,
+            -0.9
+          ],
+          "for_share": [
+            0.27304509560891277,
+            0.25969405177008736,
+            0.23455935906856681,
+            0.23270149355243316
+          ],
+          "against_share": [
+            0.27378783355378444,
+            0.23840252698200518,
+            0.25012683091785876,
+            0.23768280854635157
+          ]
+        },
+        "away_profile": {
+          "games": 20,
+          "avg_for": [
+            16.3,
+            17.3,
+            17.1,
+            16.1
+          ],
+          "avg_against": [
+            17.8,
+            17.2,
+            16.8,
+            15.6
+          ],
+          "avg_margin": [
+            -1.5,
+            0.1,
+            0.3,
+            0.5
+          ],
+          "for_share": [
+            0.24378007675906896,
+            0.2591296292611176,
+            0.25572663984732047,
+            0.24136365413249303
+          ],
+          "against_share": [
+            0.2645338589891758,
+            0.25527684100214004,
+            0.24903346285308178,
+            0.2311558371556022
+          ]
+        }
+      },
+      "deep_stats": {
+        "home_last5": [
+          {
+            "date": "2026-12-28",
+            "opp": "하나은행",
+            "wl": "L",
+            "score": "63-79"
+          },
+          {
+            "date": "2026-12-25",
+            "opp": "신한은행",
+            "wl": "W",
+            "score": "70-66"
+          },
+          {
+            "date": "2026-12-20",
+            "opp": "우리은행",
+            "wl": "W",
+            "score": "68-58"
+          },
+          {
+            "date": "2026-12-18",
+            "opp": "하나은행",
+            "wl": "L",
+            "score": "81-86"
+          },
+          {
+            "date": "2026-12-14",
+            "opp": "BNK 썸",
+            "wl": "L",
+            "score": "61-72"
+          }
+        ],
+        "away_last5": [
+          {
+            "date": "2026-12-30",
+            "opp": "신한은행",
+            "wl": "W",
+            "score": "78-57"
+          },
+          {
+            "date": "2026-12-26",
+            "opp": "우리은행",
+            "wl": "L",
+            "score": "67-80"
+          },
+          {
+            "date": "2026-12-23",
+            "opp": "KB스타즈",
+            "wl": "L",
+            "score": "62-73"
+          },
+          {
+            "date": "2026-12-19",
+            "opp": "우리은행",
+            "wl": "L",
+            "score": "63-81"
+          },
+          {
+            "date": "2026-12-14",
+            "opp": "삼성생명",
+            "wl": "W",
+            "score": "72-61"
+          }
+        ],
+        "team_compare": {
+          "home": {
+            "ortg_10": 95.7,
+            "drtg_10": 102.1,
+            "netrtg_10": -6.4,
+            "efg_pct_10": 45.9,
+            "pace_10": 71.7
+          },
+          "away": {
+            "ortg_10": 99.8,
+            "drtg_10": 102.7,
+            "netrtg_10": -2.9,
+            "efg_pct_10": 46.2,
+            "pace_10": 68.0
+          }
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "WKBL",
+      "sport": "basketball",
       "game_key": "WKBL_20270101_WKBL_KB@WKBL_WOORI",
       "naver_id": "202701010470152",
       "us_date": "2027-01-01",
@@ -577,7 +1435,11 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "home_score": 72,
+        "away_score": 60,
+        "ml_grade": "LOSS"
+      }
     },
     {
       "league": "WKBL",
@@ -872,34 +1734,34 @@
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 1,
+    "total_graded_games": 2,
     "moneyline": {
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "win_rate": 0.0
     }
   },
   "backtest_metrics": {
     "league": "WKBL",
-    "total_games": 121,
+    "total_games": 122,
     "val_games": 25,
     "val_period": {
-      "start": "2026-12-02",
-      "end": "2026-12-30"
+      "start": "2026-12-04",
+      "end": "2027-01-01"
     },
     "win_model": {
-      "accuracy": 0.52,
+      "accuracy": 0.44,
       "elo_baseline_accuracy": 0.44,
       "high_conf_accuracy": 1.0,
       "high_conf_coverage": 0.08
     },
     "spread_model": {
-      "mae": 11.86,
-      "residual_sigma": 13.45
+      "mae": 12.2,
+      "residual_sigma": 13.63
     },
     "total_model": {
-      "mae": 10.36,
-      "residual_sigma": 11.52
+      "mae": 9.99,
+      "residual_sigma": 11.53
     }
   }
 }

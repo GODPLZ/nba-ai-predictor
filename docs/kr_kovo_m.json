@@ -2,87 +2,88 @@
   "league": "KOVO_M",
   "label": "V-리그 남자배구",
   "sport": "volleyball",
-  "slate_date": "2027-01-01",
-  "updated_kst": "2027-01-01 13:29 KST",
+  "slate_date": "2027-01-02",
+  "updated_kst": "2027-01-02 13:19 KST",
   "today_predictions": [
     {
       "league": "KOVO_M",
       "sport": "volleyball",
-      "game_key": "KOVO_M_20270101_VM_SAM@VM_KAL",
-      "naver_id": "20270101023M107",
-      "us_date": "2027-01-01",
-      "tipoff_kst": "01/01 14:00 KST",
-      "home_team": "VM_KAL",
-      "away_team": "VM_SAM",
-      "home_ko": "대한항공",
-      "away_ko": "삼성화재",
-      "elo_home": 1589.7,
-      "elo_away": 1431.9,
-      "pred_sets": 3.87,
-      "pred_set_margin_home": 0.31,
-      "pred_point_margin_home": 2.4,
-      "pred_total": 176.9,
+      "game_key": "KOVO_M_20270102_VM_KB@VM_KEPCO",
+      "naver_id": "20270102023M109",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 14:00 KST",
+      "home_team": "VM_KEPCO",
+      "away_team": "VM_KB",
+      "home_ko": "한국전력",
+      "away_ko": "KB손해보험",
+      "elo_home": 1589.8,
+      "elo_away": 1430.5,
+      "pred_sets": 3.85,
+      "pred_set_margin_home": 0.95,
+      "pred_point_margin_home": 5.8,
+      "pred_total": 175.9,
       "moneyline": {
-        "home_win_prob": 0.6613,
-        "away_win_prob": 0.3387,
-        "pick_team": "VM_KAL",
-        "pick_ko": "대한항공",
-        "pick_prob": 0.6613,
-        "tier": "B"
-      },
-      "set_handicap": {
-        "home_minus_1_5_prob": 0.2888,
-        "away_minus_1_5_prob": 0.1979,
-        "pick_label": "삼성화재 +1.5",
-        "pick_prob": 0.7112,
+        "home_win_prob": 0.7617,
+        "away_win_prob": 0.2383,
+        "pick_team": "VM_KEPCO",
+        "pick_ko": "한국전력",
+        "pick_prob": 0.7617,
         "tier": "A"
       },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.3999,
+        "away_minus_1_5_prob": 0.127,
+        "pick_label": "KB손해보험 +1.5",
+        "pick_prob": 0.6001,
+        "tier": "B"
+      },
       "spread": {
-        "fair_home_point_spread": -2.5,
-        "pred_home_margin": 2.4,
-        "sigma": 10.55
+        "fair_home_point_spread": -6.0,
+        "pred_home_margin": 5.8,
+        "sigma": 10.68
       },
       "total": {
-        "pred_total": 176.9,
-        "sigma": 28.3
+        "pred_total": 175.9,
+        "sigma": 28.79
       },
       "set1": {
-        "pick_team": "VM_KAL",
-        "pick_ko": "대한항공",
-        "pick_prob": 0.609,
-        "pred_total": 47.0,
-        "tier": "B"
+        "pick_team": "VM_KEPCO",
+        "pick_ko": "한국전력",
+        "pick_prob": 0.705,
+        "pred_total": 47.1,
+        "tier": "A"
       },
       "signals": {
         "h2h_n": 6,
         "h2h_home_wins": 4,
-        "h2h_avg_total": 170.3,
+        "h2h_avg_total": 179.2,
         "h_prev_5set": false,
         "a_prev_5set": false,
-        "h_streak": -1,
-        "a_streak": 1,
-        "clash_srv_rcv_diff": -0.07,
-        "clash_blk_atk_diff": -0.18,
+        "h_streak": 4,
+        "a_streak": 2,
+        "clash_srv_rcv_diff": 0.17,
+        "clash_blk_atk_diff": 0.28,
         "tags": [
-          "최근 맞대결 대한항공 4승2패 (평균 170.3점)"
+          "최근 맞대결 한국전력 4승2패 (평균 179.2점)",
+          "한국전력 4연승"
         ]
       },
       "team_stats": {
         "home": {
-          "atk": 53.6,
-          "blk": 2.16,
-          "srv": 1.23,
-          "rcv": 31.2,
-          "err": 6.0,
+          "atk": 53.1,
+          "blk": 2.59,
+          "srv": 1.24,
+          "rcv": 31.9,
+          "err": 5.3,
           "rest": 3
         },
         "away": {
-          "atk": 53.1,
-          "blk": 2.57,
-          "srv": 1.31,
-          "rcv": 32.6,
-          "err": 5.3,
-          "rest": 5
+          "atk": 50.4,
+          "blk": 2.14,
+          "srv": 0.97,
+          "rcv": 32.8,
+          "err": 6.0,
+          "rest": 4
         }
       },
       "result": null
@@ -92,6 +93,89 @@
     {
       "league": "KOVO_M",
       "sport": "volleyball",
+      "game_key": "KOVO_M_20270102_VM_KB@VM_KEPCO",
+      "naver_id": "20270102023M109",
+      "us_date": "2027-01-02",
+      "tipoff_kst": "01/02 14:00 KST",
+      "home_team": "VM_KEPCO",
+      "away_team": "VM_KB",
+      "home_ko": "한국전력",
+      "away_ko": "KB손해보험",
+      "elo_home": 1589.8,
+      "elo_away": 1430.5,
+      "pred_sets": 3.85,
+      "pred_set_margin_home": 0.95,
+      "pred_point_margin_home": 5.8,
+      "pred_total": 175.9,
+      "moneyline": {
+        "home_win_prob": 0.7617,
+        "away_win_prob": 0.2383,
+        "pick_team": "VM_KEPCO",
+        "pick_ko": "한국전력",
+        "pick_prob": 0.7617,
+        "tier": "A"
+      },
+      "set_handicap": {
+        "home_minus_1_5_prob": 0.3999,
+        "away_minus_1_5_prob": 0.127,
+        "pick_label": "KB손해보험 +1.5",
+        "pick_prob": 0.6001,
+        "tier": "B"
+      },
+      "spread": {
+        "fair_home_point_spread": -6.0,
+        "pred_home_margin": 5.8,
+        "sigma": 10.68
+      },
+      "total": {
+        "pred_total": 175.9,
+        "sigma": 28.79
+      },
+      "set1": {
+        "pick_team": "VM_KEPCO",
+        "pick_ko": "한국전력",
+        "pick_prob": 0.705,
+        "pred_total": 47.1,
+        "tier": "A"
+      },
+      "signals": {
+        "h2h_n": 6,
+        "h2h_home_wins": 4,
+        "h2h_avg_total": 179.2,
+        "h_prev_5set": false,
+        "a_prev_5set": false,
+        "h_streak": 4,
+        "a_streak": 2,
+        "clash_srv_rcv_diff": 0.17,
+        "clash_blk_atk_diff": 0.28,
+        "tags": [
+          "최근 맞대결 한국전력 4승2패 (평균 179.2점)",
+          "한국전력 4연승"
+        ]
+      },
+      "team_stats": {
+        "home": {
+          "atk": 53.1,
+          "blk": 2.59,
+          "srv": 1.24,
+          "rcv": 31.9,
+          "err": 5.3,
+          "rest": 3
+        },
+        "away": {
+          "atk": 50.4,
+          "blk": 2.14,
+          "srv": 0.97,
+          "rcv": 32.8,
+          "err": 6.0,
+          "rest": 4
+        }
+      },
+      "result": null
+    },
+    {
+      "league": "KOVO_M",
+      "sport": "volleyball",
       "game_key": "KOVO_M_20270101_VM_SAM@VM_KAL",
       "naver_id": "20270101023M107",
       "us_date": "2027-01-01",
@@ -169,7 +253,12 @@
           "rest": 5
         }
       },
-      "result": null
+      "result": {
+        "home_sets": 3,
+        "away_sets": 0,
+        "total_pts": 135,
+        "ml_grade": "WIN"
+      }
     },
     {
       "league": "KOVO_M",
@@ -438,37 +527,37 @@
     }
   ],
   "accuracy_summary": {
-    "total_graded_games": 3,
+    "total_graded_games": 4,
     "moneyline": {
-      "wins": 2,
+      "wins": 3,
       "losses": 1,
-      "win_rate": 66.7
+      "win_rate": 75.0
     }
   },
   "backtest_metrics": {
     "league": "KOVO_M",
-    "total_games": 306,
+    "total_games": 307,
     "val_games": 62,
     "val_period": {
       "start": "2026-10-20",
-      "end": "2026-12-31"
+      "end": "2027-01-01"
     },
     "win_model": {
       "accuracy": 0.629,
       "elo_baseline_accuracy": 0.629,
-      "high_conf_accuracy": 0.5161,
-      "high_conf_coverage": 0.5
+      "high_conf_accuracy": 0.5312,
+      "high_conf_coverage": 0.5161
     },
-    "set1_win_accuracy": 0.5,
-    "point_margin_mae": 9.23,
-    "total_points_mae": 24.73,
-    "total_points_sigma": 28.3
+    "set1_win_accuracy": 0.4839,
+    "point_margin_mae": 9.38,
+    "total_points_mae": 25.3,
+    "total_points_sigma": 28.79
   },
   "set_patterns": {
-    "sample_games": 331,
-    "s1_winner_match_win_pct": 72.8,
-    "s2_trailing_bounceback_pct": 42.6,
-    "five_set_rate_pct": 24.2,
-    "avg_total_points": 177.5
+    "sample_games": 332,
+    "s1_winner_match_win_pct": 72.9,
+    "s2_trailing_bounceback_pct": 42.5,
+    "five_set_rate_pct": 24.1,
+    "avg_total_points": 177.4
   }
 }
